@@ -86,10 +86,14 @@
     if (promo.offer) {
       const offer = el('div', 'promo-card__offer');
       offer.append(el('h3', '', promo.offer));
-      const price = el('p');
-      if (promo.usualPrice) price.append(t('Usual price: ', '原价：'), el('s', '', promo.usualPrice));
-      if (promo.usualPrice && promo.saving) price.append(' · ');
-      if (promo.saving) price.append(promo.saving);
+      const price = el('p', 'promo-card__pricing');
+      if (promo.usualPrice) {
+        const usual = el('span', '', t('Usual price: ', '原价：'));
+        usual.append(el('s', '', promo.usualPrice));
+        price.append(usual);
+      }
+      if (promo.usualPrice && promo.saving) price.append(popup ? ' · ' : ' ');
+      if (promo.saving) price.append(el('span', 'promo-card__saving', promo.saving));
       if (price.childNodes.length) offer.append(price);
       copy.append(offer);
     }
