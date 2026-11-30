@@ -161,6 +161,7 @@
   const dayTabs = $$('.day-tab');
   if (dayTabs.length) {
     let cat = new URLSearchParams(location.search).get('c') || 'all';
+    if (cat === 'sculpt') cat = 'pilates';
     const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const showDay = (d) => {
       dayTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.day === d)));

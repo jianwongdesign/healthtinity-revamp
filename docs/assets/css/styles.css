@@ -387,7 +387,7 @@ svg.fill { fill: currentColor; stroke: none; }
    ========================================================= */
 .tiles { display: grid; gap: 16px; }
 @media (min-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1040px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1040px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
 .tile { display: flex; flex-direction: column; border-radius: var(--r); overflow: hidden; background: var(--blue-panel); color: #fff; }
 .tile:hover { color: #fff; }
 .tile__img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--sky-2); position: relative; }
@@ -941,9 +941,9 @@ html:lang(zh-Hans) .marquee__track { letter-spacing: .04em; }
   .promotions .promo-carousel--multiple .promo-card { flex-basis: 83%; }
 }
 @media (min-width: 1100px) {
-  .promotions .promo-carousel:not(.promo-carousel--multiple) .promo-card:not(.promo-card--image) .promo-card__copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
-  .promotions .promo-carousel:not(.promo-carousel--multiple) .promo-card:not(.promo-card--image) .promo-card__copy > :not(.promo-card__actions) { grid-column: 1; }
-  .promotions .promo-carousel:not(.promo-carousel--multiple) .promo-card:not(.promo-card--image) .promo-card__actions { grid-column: 2; grid-row: 1 / 4; align-self: center; justify-self: start; margin: 0; flex-wrap: nowrap; }
+  .promotions .promo-carousel:not(.promo-carousel--multiple) .promo-card:not(.promo-card--image):not(.promo-card--offer) .promo-card__copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  .promotions .promo-carousel:not(.promo-carousel--multiple) .promo-card:not(.promo-card--image):not(.promo-card--offer) .promo-card__copy > :not(.promo-card__actions) { grid-column: 1; }
+  .promotions .promo-carousel:not(.promo-carousel--multiple) .promo-card:not(.promo-card--image):not(.promo-card--offer) .promo-card__actions { grid-column: 2; grid-row: 1 / 4; align-self: center; justify-self: start; margin: 0; flex-wrap: nowrap; }
 }
 @media (max-width: 759px) {
   .promo-track { gap: 14px; }
@@ -1241,4 +1241,30 @@ body[data-booking-active] .wa-fab { display: none; }
   .academy-outline summary { font-size: .9rem; padding-block: 12px; }
   .academy-courses .btn, .academy-workshops .btn { width: 100%; min-height: 44px; padding: 10px 6px; font-size: .82rem; white-space: nowrap; }
   #teacher-training, #reiki-workshops { scroll-margin-top: 90px; }
+}
+
+/* The follow-up pack sits beside the invitation on wide screens. */
+.announce[hidden] { display: none; }
+.promo-card[id], #download { scroll-margin-top: 100px; }
+.promo-card__offer { background: rgba(255,255,255,.44); padding: 18px 20px; border-radius: 14px; margin-block: 18px; }
+.promo-card__offer h3 { font-size: clamp(1.12rem, 2vw, 1.5rem); line-height: 1.25; margin: 0 0 8px; }
+.promo-card__offer p, .promo-card__terms { margin: 0; }
+.promo-card__terms { font-size: .84rem; line-height: 1.5; margin-top: 16px; }
+.promo-card__terms a { color: inherit; text-decoration: underline; }
+@media (min-width: 900px) {
+  .promotions .promo-card--offer .promo-card__copy {
+    display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+    align-items: start; column-gap: clamp(24px, 4vw, 64px);
+  }
+  .promotions .promo-card--offer .promo-card__copy > * { grid-column: 1; }
+  .promotions .promo-card--offer .promo-card__offer { grid-column: 2; grid-row: 2 / 5; margin: 0; align-self: center; }
+  .promotions .promo-card--offer .promo-card__terms { grid-column: 1 / -1; }
+}
+.coaching-goals { grid-template-columns: minmax(0, 1fr); padding: clamp(18px, 4vw, 44px); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.coaching-goals .eyebrow { display: block; margin-bottom: 12px; }
+.coaching-goals .class-details__intro > p { margin: 14px 0; }
+.coaching-goals .class-browser { display: none; }
+.coaching-goals .class-types { display: block; }
+@media (max-width: 699px) {
+  .announce [data-announcement] { line-height: 1.25; }
 }

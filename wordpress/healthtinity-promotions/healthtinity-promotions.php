@@ -20,6 +20,15 @@ function htp_fields() {
         'order' => ['number', 'Display order (lower numbers first)'],
         'badge' => ['text', 'Small label (e.g. New members)'],
         'summary' => ['textarea', 'Short description'],
+        'announcement' => ['text', 'Announcement strip'],
+        'offer' => ['text', 'Follow-up offer'],
+        'usual_price' => ['text', 'Usual price (shown crossed out)'],
+        'saving' => ['text', 'Savings text'],
+        'terms' => ['text', 'Promotion conditions'],
+        'announcement_zh' => ['text', 'Chinese announcement strip'],
+        'offer_zh' => ['text', 'Chinese follow-up offer'],
+        'saving_zh' => ['text', 'Chinese savings text'],
+        'terms_zh' => ['text', 'Chinese promotion conditions'],
         'image' => ['image', 'Promotion image'],
         'mobile_image' => ['image', 'Optional portrait / mobile image'],
         'alt' => ['text', 'Image description for accessibility'],
@@ -207,7 +216,8 @@ function htp_feed($request) {
             $zh = $request->get_param('lang') === 'zh';
             $text = function ($key) use ($meta, $zh) { return $zh && !empty($meta[$key . '_zh']) ? $meta[$key . '_zh'] : $meta[$key]; };
             $items[] = ['id' => $post->ID, 'title' => $zh && $meta['title_zh'] ? $meta['title_zh'] : $post->post_title,
-                'summary' => $text('summary'), 'badge' => $text('badge'), 'alt' => $text('alt'),
+                'announcement' => $text('announcement'), 'offer' => $text('offer'), 'usualPrice' => $meta['usual_price'],
+                'saving' => $text('saving'), 'terms' => $text('terms'), 'summary' => $text('summary'), 'badge' => $text('badge'), 'alt' => $text('alt'),
                 // Hostinger's preview proxy rewrites absolute URLs in JSON responses.
                 // Encoded companions preserve the original booking destination.
                 'urlEncoded' => base64_encode($meta['url']), 'secondaryUrlEncoded' => base64_encode($meta['secondary_url']),
@@ -230,16 +240,9 @@ register_activation_hook(__FILE__, function () {
     add_option('htp_settings', htp_defaults());
     // Seed once, never recreate content after an editor deliberately deletes it.
     if (get_option('htp_seeded')) { return; }
-    $id = wp_insert_post(['post_type' => 'ht_promotion', 'post_status' => 'publish', 'post_title' => 'New here? Your first 5 classes are $60.'], true);
+    $campaign = json_decode(file_get_contents(__DIR__ . '/december-2026.json'), true);
+    $id = wp_insert_post(['post_type' => 'ht_promotion', 'post_status' => 'publish', 'post_title' => $campaign['title']], true);
     if (is_wp_error($id)) { return; }
-    htp_save_meta($id, [
-        'enabled' => '1', 'banner' => '1', 'popup' => '1', 'order' => '10', 'badge' => 'New members',
-        'summary' => 'Download the HT Life app, grab the New Members Starter Pack and get $22 credit in your Healthtinity Wallet to use on your next purchase or a drop-in class.',
-        'button' => 'Get the Starter Pack', 'url' => 'https://healthtinity.com/package',
-        'secondary_button' => 'View schedule', 'secondary_url' => 'https://healthtinity.com/timetable',
-        'title_zh' => '新朋友？前 5 堂课只需 $60。', 'badge_zh' => '新会员',
-        'summary_zh' => '下载 HT Life 应用程序，购买新会员体验配套，即可获得 $22 额度存入 Healthtinity 钱包，可用于下次购买或单堂课程。',
-        'button_zh' => '购买体验配套', 'secondary_button_zh' => '查看课表',
-    ]);
+    htp_save_meta($id, $campaign);
     add_option('htp_seeded', 1);
 });

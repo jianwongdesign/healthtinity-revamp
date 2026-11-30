@@ -1,7 +1,7 @@
 # Editing class pages
 
-Open WordPress admin → **Classes**, then select Yoga, Mat Pilates, Therapy &
-Stretch, Tone & Sculpt or Private 1:1.
+Open WordPress admin → **Classes**, then select Yoga, Mat Pilates & Conditioning, Therapy &
+Stretch or Private 1:1.
 
 1. Edit the introduction and optional “What to expect” text.
 2. Optionally choose a replacement page photo and add an image description.
@@ -13,23 +13,21 @@ Stretch, Tone & Sculpt or Private 1:1.
 Saving publishes to the Hostinger staging and GitHub previews on their next page
 load. There is no separate draft workflow. Leaving a field blank hides that field;
 types without descriptions show a short invitation to contact the studio. No
-unconfirmed level or duration has been inserted. The 28 starting types come from
-existing schedule names and private-session offerings; verify them before launch.
+unconfirmed level or duration has been inserted. The group class types follow the schedule. Private coaching uses four goals.
 
 On mobile, visitors choose a type from the compact dropdown, or use Previous/Next,
 to view one detail card at a time. Desktop and tablet (700px and above) retain
 the original expandable class-type list. The enquiry button includes the selected type name.
 Type ordering follows the WordPress editor. With JavaScript disabled the built
-class names remain available as expandable rows.
+class names remain available as expandable rows. Private coaching presents expandable goals at every width.
 
 The fixed category names and URLs stay consistent with navigation:
 
 | Category | Path |
 | --- | --- |
 | Yoga | `classes/yoga/` |
-| Mat Pilates | `classes/mat-pilates/` |
+| Mat Pilates & Conditioning | `classes/mat-pilates/` |
 | Therapy & Stretch | `classes/therapy-stretch/` |
-| Tone & Sculpt | `classes/tone-sculpt/` |
 | Private 1:1 | `classes/private-1-to-1/` |
 
 Chinese versions use the same paths under `zh/`. Home class cards, mobile and
@@ -42,8 +40,8 @@ the matching schedule filter; Private 1:1 links to an enquiry.
 - The editor requires `edit_pages`, checks a category-specific nonce and sanitizes
   all saved fields. Image IDs must identify actual image attachments. Up to 40
   types per category. Re-activation never overwrites saved content.
-- Five options: `htc_yoga`, `htc_mat-pilates`, `htc_therapy-stretch`,
-  `htc_tone-sculpt`, `htc_private-1-to-1`. Back up the database to retain edits.
+- Four active options: `htc_yoga`, `htc_mat-pilates`, `htc_therapy-stretch`,
+  `htc_private-1-to-1`. Back up the database to retain edits.
 - Read-only feed: `/index.php?rest_route=/healthtinity/v1/classes/yoga&lang=en`.
   Unknown categories return 404; public writes are not registered. Feed responses
   are no-store. WordPress provides CORS for the GitHub preview.

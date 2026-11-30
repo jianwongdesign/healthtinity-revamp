@@ -78,9 +78,8 @@ const topupBlock = () => `
 
 const classTypes = () => [
   ['yoga', t('Yoga', '瑜伽'), t('Hatha, Vinyasa, Ashtanga, Wheel Yoga, Yin &amp; Restore, and Hot &amp; Warm flows.', '哈他、流瑜伽、阿斯汤加、瑜伽轮、阴瑜伽与修复，以及热瑜伽与温热流瑜伽。'), 'class-yoga.jpg', t('A small group class holding warrior two pose', '小班瑜伽课正在练习战士二式')],
-  ['pilates', t('Mat Pilates', '垫上普拉提'), t('Foundation, Dynamic and Warm Mat Pilates for core, posture and stability.', '基础、动态与温热垫上普拉提，强化核心、改善体态与稳定性。'), 'class-pilates.jpg', t('A Mat Pilates class doing single-leg lifts while a coach gives a cue', '垫上普拉提课，导师正在指导单腿抬举')],
+  ['pilates', t('Mat Pilates &amp; Conditioning', '垫上普拉提与体能训练'), t('Build core stability with Mat Pilates or try Barre-inspired Tone &amp; Sculpt.', '通过垫上普拉提增强核心稳定性，或体验融合芭蕾动作的紧致塑形课。'), 'pilates-conditioning.jpg', t('A Healthtinity class holding light weights overhead in a wide squat', '团体课学员宽距下蹲，双手将轻哑铃举过头顶')],
   ['therapy', t('Therapy &amp; Stretch', '理疗伸展'), t('Mobility, Full Body Stretch, Myofascial Release and Upper Body Stretch.', '关节灵活、全身伸展、筋膜放松与上半身伸展。'), 'hero.jpg', t('A Healthtinity therapy and stretch group class', 'Healthtinity 理疗伸展团体课')],
-  ['sculpt', t('Tone &amp; Sculpt', '紧致塑形'), t('Low-impact, high-energy sculpting and Barre-inspired strength.', '低冲击、高能量的塑形训练，融合芭蕾式力量练习。'), 'class-sculpt.jpg', t('A Tone and Sculpt class squatting with light dumbbells', '紧致塑形课学员手持轻哑铃深蹲')],
 ];
 
 // =====================================================================
@@ -94,9 +93,8 @@ function home() {
   // Class photos for the hero reel. Repeated so the loop is wide enough on large screens.
   const reelBase = [
     ['yoga', t('Yoga', '瑜伽'), 'class-yoga.jpg', t('A small group yoga class holding warrior two', '小班瑜伽课正在练习战士二式')],
-    ['mat-pilates', t('Mat Pilates', '垫上普拉提'), 'class-pilates.jpg', t('A Mat Pilates class doing single-leg lifts while a coach gives a cue', '垫上普拉提课，导师正在指导单腿抬举')],
+    ['mat-pilates', t('Mat Pilates &amp; Conditioning', '垫上普拉提与体能训练'), 'pilates-conditioning.jpg', t('A Healthtinity class holding light weights overhead in a wide squat', '团体课学员宽距下蹲，双手将轻哑铃举过头顶')],
     ['therapy-stretch', t('Therapy &amp; Stretch', '理疗伸展'), 'hero.jpg', t('A therapy and stretch class easing into a knee hug', '理疗伸展课学员抱膝放松')],
-    ['tone-sculpt', t('Tone &amp; Sculpt', '紧致塑形'), 'class-sculpt.jpg', t('A Tone and Sculpt class squatting with light dumbbells', '紧致塑形课学员手持轻哑铃深蹲')],
     ['private-1-to-1', t('Private 1:1', '私人一对一'), 'hero-coach.jpg', t('A coach guiding a seated side stretch', '导师指导坐姿侧伸展')],
   ];
   const reel = [...reelBase, ...reelBase];
@@ -202,7 +200,7 @@ function home() {
     <div class="section__head section__head--row reveal">
       <div>
         <h2>${t('Find what moves you.', '找到适合您的课程。')}</h2>
-        <p class="lead" style="margin:0">${t('More than 50 classes a week across four kinds of practice.', '每周超过 50 堂团体课，涵盖四大课程类别。')}</p>
+        <p class="lead" style="margin:0">${t('More than 50 classes a week across three kinds of practice.', '每周超过 50 堂团体课，涵盖三大课程类别。')}</p>
       </div>
       <a class="arrow-link" href="${r}timetable/">${t('View the weekly schedule', '查看每周课表')} ${icon.arrow}</a>
     </div>
@@ -212,7 +210,7 @@ function home() {
         <div class="tile__body"><h3>${title} ${icon.arrow}</h3><p>${d}</p></div>
       </a>`).join('')}
     </div>
-    ${mobileCarouselControls('home-class-cards', 4)}
+    ${mobileCarouselControls('home-class-cards', classTypes().length)}
     <div class="private reveal">
       <div><h3>${t('Prefer one-to-one?', '希望获得一对一指导？')}</h3><p>${t('Private coaching and therapy built around your body and goals.', '根据您的身体状况与目标，安排专属的一对一训练或理疗。')}</p></div>
       <a class="btn btn--ghost" href="${r}classes/private-1-to-1/">${t('Explore Private 1:1', '了解私人一对一')}</a>
@@ -326,7 +324,6 @@ ${pageHero({ r, title: t('Stories, news &amp; <em>gentle wisdom</em>.', '故事�
 
 function blogPost(p) {
   const r = '../../';
-  const related = L.posts().filter((x) => x.slug !== p.slug);
   return {
     path: `blog/${p.slug}/`,
     active: 'blog',
@@ -355,13 +352,7 @@ function blogPost(p) {
       <a class="btn btn--primary" href="${site.links.packages}">${t('Get the Starter Pack', '购买体验配套')}</a>
     </div>
   </div>
-</article>
-<section class="section section--sand">
-  <div class="container">
-    <div class="section__head reveal"><h2>${t('Keep <em>reading</em>.', '<em>继续阅读</em>。')}</h2></div>
-    <div class="posts">${related.map((x) => postCard(x, r)).join('')}</div>
-  </div>
-</section>`,
+</article>`,
   };
 }
 
@@ -896,6 +887,10 @@ export function allPages() {
     academyPage(),
     bookingPage(),
     ...classPages.map(classPage),
+    { path: 'classes/tone-sculpt/', redirect: '../mat-pilates/', title: t('Mat Pilates &amp; Conditioning', '垫上普拉提与体能训练') },
+    ...['pin-yi-chiang', 'zi-wei-ng', 'xenia-na', 'ariel-swee'].map(slug => ({
+      path: `team/${slug}/`, redirect: '../', title: t('Meet the team', '认识团队'),
+    })),
     blogIndex(),
     ...L.posts().map(blogPost),
     teamIndex(),

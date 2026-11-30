@@ -13,7 +13,7 @@ bypasses enable switches, draft status or schedule dates.
 ## Add or change a promotion
 
 1. Choose **Promotions → Add promotion**, or open an existing promotion.
-2. Enter its English headline, short description and optional small label.
+2. Enter the headline, description and optional label. The announcement field links the top strip to the card. Follow-up offer, usual price, savings and conditions are optional.
 3. Choose a promotion image from the WordPress media library. A separate mobile
    image is optional. Add an image description for accessibility.
 4. Use **Show full artwork** for posters with text. **Fill image area** is suitable

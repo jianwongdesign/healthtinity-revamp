@@ -169,8 +169,8 @@ export const team = [
   {
     slug: 'kai',
     name: 'Dr Kai',
-    role: 'Founder · Master Therapist & Lead Coach',
-    skills: "Founder of Singapore's First Yoga Rehab Therapy Studio | Doctor of Osteopathy | Master Therapist | Lead Coach",
+    role: 'Master Therapist & Lead Coach',
+    skills: "Doctor of Osteopathy | Master Therapist | Lead Coach",
     photo: 'kai.jpg',
     lead: true,
     bio: [
@@ -234,19 +234,6 @@ export const team = [
     ],
   },
   {
-    slug: 'pin-yi-chiang',
-    name: 'Pin Yi Chiang',
-    role: 'Yoga Instructor',
-    skills: 'Yoga Instructor',
-    photo: 'pin-yi-chiang.jpg',
-    bio: [
-      'Pin Yi is a passionate Yoga Coach dedicated to helping students build strength, flexibility, and confidence through mindful movement. Fluent in both English and Mandarin, she creates an encouraging and inclusive environment where students of all levels can feel comfortable and supported throughout their practice.',
-      'Her classes focus on proper alignment, breath awareness, mobility, balance, and functional movement, helping students develop a strong foundation while improving posture, flexibility, and overall well-being. With a calm and attentive teaching style, Pin Yi provides clear guidance and personalised modifications, ensuring every student can progress safely and effectively.',
-      "In addition to group classes, Pin Yi also offers personalised 1-to-1 private yoga sessions tailored to individual goals. Whether you're looking to improve flexibility, build strength, deepen your yoga practice, enhance mobility, or simply move with greater confidence, she will create a programme designed specifically for your needs.",
-      'Pin Yi believes yoga is a lifelong journey of self-discovery and wellness, and she is committed to helping every student move better, feel stronger, and live healthier.',
-    ],
-  },
-  {
     slug: 'hasita-j',
     name: 'Hasita J',
     role: 'Yoga, Mat Pilates & Barre Instructor',
@@ -305,30 +292,6 @@ export const team = [
       'With a warm and encouraging teaching style, Stacey creates an inclusive environment where students of all fitness levels feel supported and challenged. She places strong emphasis on proper alignment and technique, ensuring each participant moves safely while achieving maximum benefit from every session.',
       "Whether your goal is to enhance your overall fitness, improve mobility, prevent injuries, or complement your yoga practice, Stacey's classes will leave you feeling stronger, more balanced, and energized.",
     ],
-  },
-  {
-    slug: 'zi-wei-ng',
-    name: 'Zi Wei Ng',
-    role: 'Yoga Instructor',
-    skills: 'Yoga',
-    photo: 'zi-wei-ng.jpg',
-    bio: ['A recent graduate, Zi Wei has been teaching at other studios to further expand her knowledge and teaching skills. She teaches foundational yoga and hatha yoga.'],
-  },
-  {
-    slug: 'xenia-na',
-    name: 'Xenia Na',
-    role: 'Yoga & Mat Pilates Instructor',
-    skills: 'Yoga & Mat Pilates',
-    photo: null,
-    bio: ['Yoga & Mat Pilates teacher.'],
-  },
-  {
-    slug: 'ariel-swee',
-    name: 'Ariel Swee',
-    role: 'Yoga Instructor',
-    skills: 'Yoga Instructor',
-    photo: 'ariel-swee.jpg',
-    bio: ['A 200-hour yoga teacher.'],
   },
   {
     slug: 'sam-chen',
@@ -443,16 +406,14 @@ export const schedule = [
 
 export function classCategory(name) {
   if (/^Therapy/i.test(name)) return 'therapy';
-  if (/Pilates/i.test(name)) return 'pilates';
-  if (/Sculpt|Barre/i.test(name)) return 'sculpt';
+  if (/Pilates|Sculpt|Barre/i.test(name)) return 'pilates';
   return 'yoga';
 }
 export const categories = [
   ['all', 'All classes'],
   ['yoga', 'Yoga'],
-  ['pilates', 'Mat Pilates'],
+  ['pilates', 'Mat Pilates & Conditioning'],
   ['therapy', 'Therapy & Stretch'],
-  ['sculpt', 'Tone & Sculpt'],
 ];
 
 // ---------------------------------------------------------------------

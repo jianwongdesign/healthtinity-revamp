@@ -1,4 +1,4 @@
-import { site as siteEn, wa, SITE_URL, BOOK } from './data.mjs';
+import { wa, SITE_URL, BOOK } from './data.mjs';
 import { t, ar, isZh, L } from './i18n.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -47,22 +47,19 @@ export const pageHero = ({ eyebrow, title, lead, crumbs = [], r, extra = '' }) =
 
 /** Closing call-to-action band */
 export const ctaBand = (r) => {
-  if (promotionsApi) return `<section class="promotions" data-promotions-api="${esc(promotionsApi)}" aria-label="${t('Studio promotions', '工作室优惠')}" hidden></section>`;
-  const site = siteEn; return `
-<section class="section section--tight">
-  <div class="container">
-    <div class="cta-band reveal">
-      <div>
-        <h2>${t('New here? Your first 5 classes are $60.', '新朋友？前 5 堂课只需 $60。')}</h2>
-        <p>${t('Download the HT Life app, grab the New Members Starter Pack and get <strong>$22 credit</strong> in your Healthtinity Wallet to use on your next purchase or a drop-in class.', '下载 HT Life 应用程序，购买新会员体验配套，即可获得 <strong>$22 额度</strong>存入 Healthtinity 钱包，可用于下次购买或单堂课程。')}</p>
-      </div>
-      <div class="cta-band__actions">
-        <a class="btn btn--light" href="${site.links.packages}"><span class="desktop-label">${t('Get the Starter Pack', '购买体验配套')}</span><span class="mobile-label">${t('Starter Pack', '体验配套')}</span></a>
-        <a class="btn btn--outline-light" href="${r}timetable/"><span class="desktop-label">${t('View schedule', '查看课表')}</span><span class="mobile-label">${t('Schedule', '查看课表')}</span></a>
-      </div>
-    </div>
-  </div>
-</section>`; };
+  // Standalone exports use the same dated campaign as the WordPress seed.
+  let fallback = '';
+  if (!promotionsApi) {
+    const data = JSON.parse(readFileSync(new URL('../wordpress/healthtinity-promotions/december-2026.json', import.meta.url)));
+    const local = key => t(data[key], data[key + '_zh'] || data[key]);
+    const offer = Object.fromEntries(['title', 'badge', 'announcement', 'summary', 'offer', 'saving', 'terms', 'button'].map(key => [key, local(key)]));
+    Object.assign(offer, { id: 'december-2026', banner: true, url: data.url, usualPrice: data.usual_price,
+      secondaryButton: local('secondary_button'), secondaryUrl: data.secondary_url,
+      startsAt: Date.parse(data.start + '+08:00') / 1000, endsAt: Date.parse(data.end + '+08:00') / 1000 });
+    fallback = ` data-static-offer="${esc(JSON.stringify(offer))}"`;
+  }
+  return `<section id="studio-offers" class="promotions" data-promotions-api="${esc(promotionsApi)}"${fallback} data-terms-url="${r}terms/terms-and-conditions/" aria-label="${t('Studio promotions', '工作室优惠')}" hidden></section>`;
+};
 
 export function layout({ path = '', title, description, body, active = '', schema = '', file, og = {} }) {
   const site = L.site();
@@ -135,11 +132,10 @@ export function layout({ path = '', title, description, body, active = '', schem
 <body data-booking-page="${r}book/" data-booking-origin="${Buffer.from(BOOK).toString('base64')}"${active === 'book' ? ' data-booking-active="true"' : ''}${active === 'classes' ? ' data-classes-active="true"' : ''}>
   <a class="skip" href="#main">${t('Skip to content', '跳至内容')}</a>
 
-  <div class="announce">
+  <div class="announce" hidden>
     <div class="container announce__inner">
-      <span class="desktop-label"><strong>${t('New:', '新推出：')}</strong> ${t('Top Up &amp; Flow. Top up $90, get $10 bonus credit.', '储值随心练：储值 $90，额外获赠 $10。')}</span>
-      <span class="mobile-label"><strong>${t('New:', '新：')}</strong> ${t('Top up $90, get $10 bonus.', '储值 $90，赠送 $10。')}</span>
-      <a href="${r}package/#topup">${t('Learn more', '了解更多')} →</a>
+      <span data-announcement></span>
+      <a href="#studio-offers">${t('Learn more', '了解更多')} →</a>
     </div>
   </div>
 
@@ -244,11 +240,11 @@ ${ctaBand(r)}
         <a href="${site.phoneHref}">${site.phone}</a>
         <a href="mailto:${site.email}">${site.email}</a>
         </div>
-        <div class="footer__downloads">
+        <div class="footer__downloads" id="download" tabindex="-1">
         <h4>${t('Download', '下载应用')}</h4>
         <div class="apps">
-          <a href="${site.apps.ios}" target="_blank" rel="noopener">${icon.apple}<span>App Store</span></a>
-          <a href="${site.apps.android}" target="_blank" rel="noopener">${icon.googlePlay}<span>Google Play</span></a>
+          <a data-app-store="ios" href="${site.apps.ios}" target="_blank" rel="noopener">${icon.apple}<span>App Store</span></a>
+          <a data-app-store="android" href="${site.apps.android}" target="_blank" rel="noopener">${icon.googlePlay}<span>Google Play</span></a>
         </div>
         </div>
       </div>
@@ -266,7 +262,7 @@ ${ctaBand(r)}
   <script src="${A}assets/js/main.js?v=${ver.js}" defer></script>
 ${active === 'book' ? `  <script src="${A}assets/js/booking.js?v=${ver.booking}" defer></script>` : ''}
 ${active === 'classes' ? `  <script src="${A}assets/js/classes.js?v=${ver.classes}" defer></script>` : ''}
-${promotionsApi ? `  <script src="${A}assets/js/promotions.js?v=${ver.promos}" defer></script>` : ''}
+  <script src="${A}assets/js/promotions.js?v=${ver.promos}" defer></script>
 </body>
 </html>
 `.replace(/<a\b[^>]*>/g, (tag) => {

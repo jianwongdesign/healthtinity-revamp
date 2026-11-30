@@ -9,7 +9,7 @@ $assert = function ($ok, $label) use (&$checks) {
 $original = get_option('htc_yoga', null);
 $user_id = get_current_user_id();
 try {
-    $assert(count(htc_defaults()) === 5, 'Five fixed class pages');
+    $assert(count(htc_defaults()) === 4, 'Four fixed class pages');
     $assert(count(htc_payload('yoga')['types']) >= 1, 'Yoga types are available');
     $assert(is_wp_error(htc_payload('unknown')), 'Unknown categories rejected');
     $input = ['intro' => '<b>Test introduction</b>', 'expect' => "First line\nSecond line", 'image_id' => -999999,

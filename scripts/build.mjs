@@ -34,11 +34,11 @@ for (const [lang, prefix] of [['en', ''], ['zh', 'zh']]) {
     let html = destination ? `<!doctype html>
 <html lang="${lang === 'zh' ? 'zh-Hans' : 'en'}"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${lang === 'zh' ? '联系我们' : 'Contact Us'} | Healthtinity</title>
+  <title>${page.title || (lang === 'zh' ? '联系我们' : 'Contact Us')} | Healthtinity</title>
   <link rel="canonical" href="${destination.href.split('#')[0]}">
   <meta http-equiv="refresh" content="0;url=${page.redirect}">
   <script>location.replace(${JSON.stringify(page.redirect)})</script>
-</head><body><a href="${page.redirect}">${lang === 'zh' ? '查看联系方式、地图与路线' : 'View contact details, map and directions'}</a></body></html>` : layout(page);
+</head><body><a href="${page.redirect}">${page.title || (lang === 'zh' ? '查看联系方式、地图与路线' : 'View contact details, map and directions')}</a></body></html>` : layout(page);
     if (staging) html = html.replace('<head>', '<head>\n  <meta name="robots" content="noindex, nofollow, noarchive">');
     if (page.file === '404.html') html = html.replace('<head>', `<head>\n  <base href="${BASE}">`);
     const file = join(out, prefix, page.file || join(page.path, 'index.html'));

@@ -1,7 +1,7 @@
 /* Published, date-filtered promotions are managed in WordPress. */
 (() => {
   const host = document.querySelector('[data-promotions-api]');
-  if (!host?.dataset.promotionsApi) return;
+  if (!host) return;
   const zh = document.documentElement.lang.startsWith('zh');
   const t = (en, cn) => zh ? cn : en;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,6 +20,21 @@
     try { if (promo[key + 'Encoded']) value = new TextDecoder().decode(Uint8Array.from(atob(promo[key + 'Encoded']), c => c.charCodeAt(0))); } catch { /* Use the plain URL. */ }
     return window.healthtinityBookingUrl ? window.healthtinityBookingUrl(value) : value;
   };
+  const strip = document.querySelector('.announce');
+  function updateStrip(banners) {
+    const featured = banners.find(p => p.announcement);
+    strip.hidden = !featured;
+    if (featured) {
+      const label = strip.querySelector('[data-announcement]');
+      if (featured.announcement === 'Complimentary group class for new members.') {
+        label.replaceChildren(el('span', 'desktop-label', featured.announcement), el('span', 'mobile-label', 'Complimentary group class'));
+      } else {
+        label.textContent = featured.announcement;
+      }
+      strip.querySelector('a').href = '#studio-offer-' + featured.id;
+    }
+  }
+
   const storageKey = 'healthtinity-promotion-last-shown';
   // A review link can show eligible promotions immediately without clearing storage.
   const previewPopup = new URLSearchParams(location.search).get('promo') === '1';
@@ -36,8 +51,21 @@
   const endpoint = new URL(host.dataset.promotionsApi, location.origin);
   endpoint.searchParams.set('lang', zh ? 'zh' : 'en');
 
+  async function readFeed() {
+    if (!host.dataset.promotionsApi) {
+      const offer = JSON.parse(host.dataset.staticOffer);
+      const serverTime = Date.now() / 1000;
+      return {serverTime, settings: {enabled: true, banner: true}, promotions: offer.startsAt <= serverTime ? [offer] : []};
+    }
+    const response = await fetch(endpoint, {cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000)});
+    if (!response.ok) throw new Error('Promotion feed unavailable');
+    return response.json();
+  }
+
   function card(promo, popup) {
     const article = el('article', 'promo-card' + (promo.image || promo.mobileImage ? ' promo-card--image' : ''));
+    if (!popup) article.id = 'studio-offer-' + promo.id;
+    if (promo.offer) article.classList.add('promo-card--offer');
     const imageData = promo.image || promo.mobileImage;
     if (imageData && safeUrl(imageData.src, endpoint.origin)) {
       const picture = el('picture', 'promo-card__picture');
@@ -55,11 +83,23 @@
     if (promo.badge) copy.append(el('span', 'promo-card__badge', promo.badge));
     copy.append(el(popup ? 'h3' : 'h2', 'promo-card__title', promo.title));
     if (promo.summary) copy.append(el('p', 'promo-card__summary', promo.summary));
+    if (promo.offer) {
+      const offer = el('div', 'promo-card__offer');
+      offer.append(el('h3', '', promo.offer));
+      const price = el('p');
+      if (promo.usualPrice) price.append(t('Usual price: ', '原价：'), el('s', '', promo.usualPrice));
+      if (promo.usualPrice && promo.saving) price.append(' · ');
+      if (promo.saving) price.append(promo.saving);
+      if (price.childNodes.length) offer.append(price);
+      copy.append(offer);
+    }
     const actions = el('div', 'promo-card__actions');
     for (const [label, url, secondary] of [[promo.button, bookingUrl(promo, 'url'), false], [promo.secondaryButton, bookingUrl(promo, 'secondaryUrl'), true]]) {
       if (!label || !safeUrl(url)) continue;
       const link = el('a', 'btn ' + (secondary ? 'promo-card__secondary' : 'promo-card__primary'), label);
       const mobileLabel = {
+        'Claim My Free Class': 'Claim free class',
+        'View Class Schedule': 'View schedule',
         'Get the Starter Pack': 'Starter Pack',
         'View schedule': 'Schedule',
         '购买体验配套': '体验配套',
@@ -68,9 +108,26 @@
         link.setAttribute('aria-label', label);
         link.replaceChildren(el('span', 'desktop-label', label), el('span', 'mobile-label', mobileLabel));
       }
-      link.href = safeUrl(url); actions.append(link);
+      const destination = new URL(safeUrl(url));
+      if (destination.hostname === 'healthtinity.com' && destination.hash === '#download') {
+        const platform = /Android/i.test(navigator.userAgent) ? 'android'
+          : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios' : '';
+        const store = platform && document.querySelector('[data-app-store="' + platform + '"]');
+        link.href = store ? store.href : '#download';
+        link.addEventListener('click', () => { if (popup) dialog?.close(); });
+      } else {
+        link.href = destination.href;
+      }
+      actions.append(link);
     }
     if (actions.children.length) copy.append(actions);
+    if (promo.terms) {
+      const terms = el('p', 'promo-card__terms', promo.terms);
+      const link = el('a', '', t('T&Cs apply.', '适用条款与细则。'));
+      link.href = host.dataset.termsUrl;
+      terms.append(' ', link);
+      copy.append(terms);
+    }
     article.append(copy); return article;
   }
   function carousel(promos, popup = false) {
@@ -140,9 +197,7 @@
   async function refresh() {
     if (stopped || document.hidden) return;
     try {
-      const response = await fetch(endpoint, {cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000)});
-      if (!response.ok) throw new Error('Promotion feed unavailable');
-      const data = await response.json();
+      const data = await readFeed();
       if (!Array.isArray(data.promotions) || !data.settings) throw new Error('Invalid promotion feed');
       clearTimeout(popupTimer);
       const promos = data.promotions.filter(p => p && typeof p.title === 'string' && (!p.endsAt || p.endsAt > data.serverTime));
@@ -153,7 +208,12 @@
         if (banners.length) { const container = el('div', 'container'); container.append(carousel(banners)); host.append(container); }
         lastBanner = bannerKey;
       }
+      const initialBanner = host.hidden && banners.length;
       host.hidden = !banners.length;
+      if (initialBanner && (location.hash === '#studio-offers' || location.hash.startsWith('#studio-offer-'))) {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      }
+      updateStrip(banners);
       const popups = data.settings.enabled && data.settings.popup ? promos.filter(p => p.popup) : [];
       if (dialog?.open && dialog.dataset.items !== JSON.stringify(popups)) removePopup();
       if (!document.body.dataset.bookingActive && !popupShown && popups.length && (previewPopup || Date.now() - shownAt >= Math.max(1, Number(data.settings.cooldown) || 24) * 3600000)) {
@@ -166,6 +226,7 @@
       }
     } catch {
       // Never retain a potentially expired promotion after a failed refresh.
+      updateStrip([]);
       host.hidden = true; host.replaceChildren(); lastBanner = ''; clearTimeout(popupTimer); removePopup();
     }
   }

@@ -1,5 +1,14 @@
 # Healthtinity Hostinger staging
 
+## December offer and class updates — 30 November 2026
+
+- The shared announcement, promotion card and popup use the bilingual complimentary-class offer in WordPress. Staging opened early for review. The end is exclusive at midnight on 1 January 2027 Singapore time. A new installation uses the 1 December start in the campaign JSON.
+- The claim button sends iPhone and Android visitors to the HT Life store listing. Desktop visitors can choose either store. Rezerv still needs to confirm automatic credit on a new account, its 30-day validity and the S$60 pack before migration.
+- Merged Mat Pilates and Tone & Sculpt into Mat Pilates & Conditioning, keeping seven class types. The old class URL redirects and the former schedule filter still works. The new class photo comes from the client’s Group Classes folder, file “Mat Pilates2.jpg”.
+- Private coaching uses four goal-based accordions. Removed the article recommendation block, four marked team profiles and Dr Kai’s Founder title. Retired profiles lead to the team directory.
+- Verified English and Chinese staging pages at phone, tablet and desktop widths, the promotion links, class types, article removal and legacy navigation. Production migration remains pending.
+- Hostinger backup of staging, both plugins and affected WordPress records is in `~/healthtinity-backups/before-december-Kto385/`.
+
 ## Pre-migration audit — 24 November 2026
 
 - **Hold migration.** See [readiness report](reports/MIGRATION-READINESS-2026-11-24.md).
