@@ -1,5 +1,11 @@
 # Healthtinity Hostinger staging
 
+## Roster and shared offer layout — 1 December 2026
+
+- Removed Sam Chen and Jaclyn Lim from both team directories and redirected their former profiles. The eight affected weekly-guide classes retain their times without an instructor attribution. Live Rezerv bookings are managed separately.
+- Updated only the layout of the shared inline December offer. Verified English and Chinese on the staging Academy page at 320, 390, 768, 1024 and 1559 pixels. Desktop headline fits on one line, mobile actions fit side by side, and both language versions of each retired profile lead to the team directory.
+- Staging backup: `~/healthtinity-backups/before-roster-cwZfXK/staging.tgz`.
+
 ## Coach photography — 1 December 2026
 
 - Updated the nine current coaches with named portraits in the client's Healthtinity Coaches folder. Home and About use the latest studio group portrait, DSC04567.jpg. Individual profiles and share previews use versioned image URLs.

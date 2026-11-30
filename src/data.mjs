@@ -294,17 +294,6 @@ export const team = [
     ],
   },
   {
-    slug: 'sam-chen',
-    name: 'Sam Chen',
-    role: 'Yoga & Barre Instructor',
-    skills: 'Yoga & Barre',
-    photo: 'sam-chen.jpg',
-    bio: [
-      'Samantha is an experienced and well-loved instructor known for her versatility, energy and engaging teaching style. Skilled across a wide range of yoga practices, she brings a dynamic and fun personality into every class while making students feel comfortable and motivated.',
-      "A firm favourite among our members, Samantha's classes are always lively, enjoyable and rewarding. Join her class and experience why she is one of the hot favourites at our studio!",
-    ],
-  },
-  {
     slug: 'angie-choo',
     name: 'Angie Choo',
     role: 'Yoga & Mat Pilates Instructor',
@@ -314,18 +303,6 @@ export const team = [
       'Angie Choo is an experienced Yoga and Pilates instructor who previously taught at True Fitness Singapore.',
       'Her teaching background includes Pilates, Hatha Yoga and Yoga Therapy. She is known for her clear guidance and well-rounded approach to movement, with an emphasis on alignment, mobility, strength and body awareness.',
       'With experience teaching a wide range of students, Angie brings a calm, structured and approachable style to her classes.',
-    ],
-  },
-  {
-    slug: 'jaclyn-lim',
-    name: 'Jaclyn Lim',
-    role: 'Yoga & Mat Pilates Instructor',
-    skills: 'Yoga, Mat Pilates',
-    photo: 'jaclyn-lim.jpg',
-    bio: [
-      'Yoga first found me when I needed a way to slow down, reconnect, and come home to myself. What began as a practice has become a steady source of strength, calm, and joy in my life.',
-      'I teach because I want others to experience the strength, calm, and joy that yoga has brought into my life. I love creating a warm, welcoming space where every student can breathe, move with curiosity, and feel at ease in their own body.',
-      'I practise to feel at home in myself—to return to my breath, reconnect with my body, and carry that sense of belonging into everyday life.',
     ],
   },
 ];
@@ -346,8 +323,8 @@ export const schedule = [
     C('8:30pm', 'Yin & Restore 阴瑜伽与修复', 'Cindy Tan'),
   ]},
   { day: 'Tue', full: 'Tuesday', classes: [
-    C('7:45am', 'Hatha Yoga 哈他瑜伽', 'Sam Chen'),
-    C('9:00am', 'Warm Tone & Sculpt 温热紧致塑形', 'Sam Chen'),
+    C('7:45am', 'Hatha Yoga 哈他瑜伽'),
+    C('9:00am', 'Warm Tone & Sculpt 温热紧致塑形'),
     C('11:15am', 'Yoga Foundation 瑜伽基础 · Off Peak', 'Cindy Tan'),
     C('12:30pm', 'Mat Pilates 垫上普拉提 · Off Peak', 'Cindy Tan'),
     C('4:45pm', 'Warm Hatha 温热哈达 · Off Peak', 'Daniel Ding'),
@@ -356,8 +333,8 @@ export const schedule = [
     C('8:30pm', 'Therapy: Upper Body Stretch 上半身舒缓伸展', 'Daniel Ding'),
   ]},
   { day: 'Wed', full: 'Wednesday', classes: [
-    C('7:45am', 'Hot Detox 热排毒', 'Sam Chen'),
-    C('9:00am', 'Wheel Yoga 瑜伽轮', 'Sam Chen'),
+    C('7:45am', 'Hot Detox 热排毒'),
+    C('9:00am', 'Wheel Yoga 瑜伽轮'),
     C('11:15am', 'Mat Pilates 垫上普拉提 · Off Peak', 'Ethan Lim'),
     C('12:30pm', 'Therapy: Full Body Stretch 全身舒缓伸展 · Off Peak', 'Ethan Lim'),
     C('4:45pm', 'Yoga Foundation 瑜伽基础 · Off Peak', 'Jade Lim'),
@@ -394,10 +371,10 @@ export const schedule = [
     C('2:15pm', 'Ashtanga Primary Series 阿斯汤加瑜伽初级序列', 'Jade Lim', 90),
   ]},
   { day: 'Sun', full: 'Sunday', classes: [
-    C('8:00am', 'Gentle Flow 温和流瑜伽', 'Sam Chen'),
-    C('9:15am', 'Wheel Yoga 瑜伽轮', 'Sam Chen'),
-    C('10:30am', 'Therapy: Full Body Stretch 全身舒缓伸展', 'Sam Chen'),
-    C('11:45am', 'Hot Tone & Sculpt 热紧致塑形', 'Sam Chen'),
+    C('8:00am', 'Gentle Flow 温和流瑜伽'),
+    C('9:15am', 'Wheel Yoga 瑜伽轮'),
+    C('10:30am', 'Therapy: Full Body Stretch 全身舒缓伸展'),
+    C('11:45am', 'Hot Tone & Sculpt 热紧致塑形'),
     C('1:00pm', 'Core Flow 核心流动', 'Mary Low'),
     C('2:15pm', 'Hatha Yoga 哈他瑜伽', 'Zi Wei Ng'),
     C('3:30pm', 'Gentle Flow 温和流瑜伽', 'Zi Wei Ng'),

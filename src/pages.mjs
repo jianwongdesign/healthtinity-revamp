@@ -169,7 +169,7 @@ function home() {
           <span>${site.room} · 246J Upper Thomson Rd</span>
         </div>
         ${schedule.map((d, i) => `<ol class="today__list" data-today-day="${d.day}"${i ? ' hidden' : ''}>
-          ${d.classes.map((c) => `<li class="today__row" data-time="${c.time}"><span class="today__time">${c.time}</span><span class="today__class">${esc(className(c.name).name)}<small>${t('with', '导师：')} ${esc(c.coach)}</small></span><a href="${site.links.schedule}">${t('Book', '预约')}</a></li>`).join('')}
+          ${d.classes.map((c) => `<li class="today__row" data-time="${c.time}"><span class="today__time">${c.time}</span><span class="today__class">${esc(className(c.name).name)}${c.coach ? `<small>${t('with', '导师：')} ${esc(c.coach)}</small>` : ''}</span><a href="${site.links.schedule}">${t('Book', '预约')}</a></li>`).join('')}
         </ol>`).join('')}
         <a class="arrow-link" href="${r}timetable/">${t('See the full week', '查看整周课表')} ${icon.arrow}</a>
       </div>
@@ -667,7 +667,7 @@ ${pageHero({ r, title: t('This week at <em>the studio</em>.', '本周<em>课表<
           <div class="sched__info">
             <span class="sched__cat sched__cat--${cat}">${categories.find(([k]) => k === cat)[1]}</span>${n.flag ? `<span class="sched__flag">${n.flag}</span>` : ''}
             <h3>${esc(n.name)}</h3>
-            <p>${t('with', '导师：')} ${slug ? `<a href="${r}team/${slug}/">${esc(c.coach)}</a>` : esc(c.coach)} · ${site.room}</p>
+            <p>${c.coach ? `${t('with', '导师：')} ${slug ? `<a href="${r}team/${slug}/">${esc(c.coach)}</a>` : esc(c.coach)} · ` : ''}${site.room}</p>
           </div>
           <a class="btn btn--ghost btn--sm" href="${site.links.schedule}">${t('Book', '预约')}</a>
         </li>`;
@@ -884,7 +884,7 @@ export function allPages() {
     bookingPage(),
     ...classPages.map(classPage),
     { path: 'classes/tone-sculpt/', redirect: '../mat-pilates/', title: t('Mat Pilates &amp; Conditioning', '垫上普拉提与体能训练') },
-    ...['pin-yi-chiang', 'zi-wei-ng', 'xenia-na', 'ariel-swee'].map(slug => ({
+    ...['pin-yi-chiang', 'zi-wei-ng', 'xenia-na', 'ariel-swee', 'sam-chen', 'jaclyn-lim'].map(slug => ({
       path: `team/${slug}/`, redirect: '../', title: t('Meet the team', '认识团队'),
     })),
     blogIndex(),
