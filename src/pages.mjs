@@ -1,6 +1,6 @@
 import { site as siteEn, wa, topups, schedule, classCategory } from './data.mjs';
 import { terms, privacy } from './legal.mjs';
-import { esc, icon, initials, pageHero, contactFormActions, mobileCarouselControls } from './layout.mjs';
+import { assetVersion, esc, icon, initials, pageHero, contactFormActions, mobileCarouselControls } from './layout.mjs';
 import { t, ar, isZh, L, className } from './i18n.mjs';
 import { readFileSync } from 'node:fs';
 import { classPages, classPage } from './classes.mjs';
@@ -15,18 +15,14 @@ const zaobaoLogo = readFileSync(new URL('./assets/img/press/zaobao.svg', import.
 
 const site = siteEn; // links, phone, address: same in both languages
 const money = (n) => n.toLocaleString('en-SG');
+const teamPhoto = (file) => `assets/img/team/${file}?v=${assetVersion('img/team/' + file)}`;
 const avatar = (m, r, cls = '') =>
   m.photo
-    ? `<img class="${cls}" src="${ar(r)}assets/img/team/${m.photo}" alt="${esc(m.name)}" loading="lazy" width="560" height="560">`
+    ? `<img class="${cls}" src="${ar(r)}${teamPhoto(m.photo)}" alt="${esc(m.name)}" loading="lazy" width="560" height="560">`
     : `<div class="${cls} avatar-fallback" aria-hidden="true">${initials(m.name)}</div>`;
 
-// Use the actual instructor portraits until an official group photograph is supplied.
 const teamGroup = r => `<figure class="team-group">
-  <div class="team-group__portraits">
-    ${L.team().map(m => m.photo
-      ? `<img src="${ar(r)}assets/img/team/${m.photo}" alt="${esc(m.name)}" loading="lazy" width="560" height="700">`
-      : `<div class="team-group__placeholder" role="img" aria-label="${esc(m.name)}"><span aria-hidden="true">${initials(m.name)}</span><small>${esc(m.name)}</small></div>`).join('')}
-  </div>
+  <img src="${ar(r)}${teamPhoto('studio-team.jpg')}" alt="${t('Healthtinity coaches together at the studio', 'Healthtinity 导师们在工作室的合影')}" loading="lazy" width="1440" height="960">
   <figcaption>${t('The Healthtinity instructor team', 'Healthtinity 导师团队')}</figcaption>
 </figure>`;
 
@@ -443,7 +439,7 @@ function teamMember(m) {
     og: {
       title: t(`${m.name} · ${m.role} at Healthtinity`, `${m.name} · Healthtinity ${m.role}`),
       description: snippet(m.bio[0]),
-      image: m.photo ? `assets/img/team/${m.photo}` : null,
+      image: m.photo ? teamPhoto(m.photo) : null,
       width: m.photo ? 560 : null,
       height: m.photo ? 560 : null,
       alt: m.photo ? t(`${m.name}, ${m.role} at Healthtinity`, `Healthtinity ${m.role} ${m.name}`) : null,

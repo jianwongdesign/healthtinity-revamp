@@ -1,5 +1,11 @@
 # Healthtinity Hostinger staging
 
+## Coach photography — 1 December 2026
+
+- Updated the nine current coaches with named portraits in the client's Healthtinity Coaches folder. Home and About use the latest studio group portrait, DSC04567.jpg. Individual profiles and share previews use versioned image URLs.
+- Dr Kai, Sam Chen and Jaclyn Lim retain their existing portraits pending a named match. DSC04517.jpg has no coach label. Coach Cindy.jpg has no corresponding team profile.
+- Verified the ten staged images against the local exports and checked English and Chinese pages on phone, tablet and desktop. Staging backup is in `~/healthtinity-backups/before-coach-photos-HJOWEg/staging.tgz`.
+
 ## December offer and class updates — 30 November 2026
 
 - The shared announcement, promotion card and popup use the bilingual complimentary-class offer in WordPress. Staging opened early for review. The end is exclusive at midnight on 1 January 2027 Singapore time. A new installation uses the 1 December start in the campaign JSON.

@@ -5,8 +5,8 @@ import { createHash } from 'node:crypto';
 import { classPages, classLabel } from './classes.mjs';
 
 // Content hash per asset, so each deploy busts browser/CDN caches when a file changes
-const v = (f) => createHash('md5').update(readFileSync(new URL(`./assets/${f}`, import.meta.url))).digest('hex').slice(0, 8);
-const ver = { css: v('css/styles.css'), js: v('js/main.js'), promos: v('js/promotions.js'), classes: v('js/classes.js'), booking: v('js/booking.js') };
+export const assetVersion = (f) => createHash('md5').update(readFileSync(new URL(`./assets/${f}`, import.meta.url))).digest('hex').slice(0, 8);
+const ver = { css: assetVersion('css/styles.css'), js: assetVersion('js/main.js'), promos: assetVersion('js/promotions.js'), classes: assetVersion('js/classes.js'), booking: assetVersion('js/booking.js') };
 const promotionsApi = process.env.PROMOTIONS_API ?? (process.env.STAGING === '1'
   ? '/index.php?rest_route=/healthtinity/v1/promotions'
   : 'https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/promotions');
