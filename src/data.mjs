@@ -53,13 +53,26 @@ export const wa = (text) => `${site.whatsapp}?text=${encodeURIComponent(text)}`;
 // ---------------------------------------------------------------------
 export const packages = [
   {
-    name: 'Starter Pack',
-    sub: 'Trial: 5 Group Classes',
+    name: 'New Member Starter Pack',
+    appOffer: true,
+    sub: 'HT Life app offer · 5 group classes',
     price: 60,
     credits: '5 class credits',
     validity: 'Valid for 30 days from date of purchase',
     perks: ['Perfect first step for new members', 'Bonus $22 HT Wallet credit when you buy in the HT Life app'],
     badge: 'New members',
+  },
+  {
+    name: '5 Class Pack',
+    price: 165,
+    credits: '5 class credits',
+    validity: 'Valid for 30 days from date of purchase',
+  },
+  {
+    name: '8 Class Pack',
+    price: 240,
+    credits: '8 class credits',
+    validity: 'Valid for 40 days from date of purchase',
   },
   {
     name: '15 Class Pack',
@@ -88,7 +101,7 @@ export const packages = [
   },
   {
     name: '60 + 20 Class Pack',
-    price: 1328,
+    price: 1500,
     credits: '80 class credits',
     validity: 'Valid for 12 months from date of first booking',
     perks: ['20 bonus classes', 'Shareable', 'Best value per class'],
@@ -113,6 +126,14 @@ export const membershipsUpfront = [
     billing: 'One-time payment',
     validity: 'Valid for 7 months',
     perks: ['Unlimited group classes', '1 bonus month'],
+  },
+  {
+    name: '8 + 4 Months Unlimited',
+    sub: 'Non-shareable',
+    price: 1999,
+    billing: 'One-time payment',
+    validity: 'Valid for 12 months',
+    perks: ['Unlimited group classes'],
   },
 ];
 
@@ -474,7 +495,7 @@ export const posts = [
 export const faqs = [
   ['How do I book a class?', 'All classes must be booked through the Healthtinity booking website or application. Bookings open seven days in advance and close one hour before the class begins. Your place is secured only after the booking is shown as confirmed in your account.'],
   ['How early should I arrive?', 'Please arrive at least 10 minutes before the class begins so that you have enough time to check in and prepare. Late entry may be refused for safety reasons and to avoid disrupting the class. A refused late entry will be treated as a late cancellation or no-show.'],
-  ["What is Healthtinity's cancellation policy?", 'You must cancel your booking through the application at least five hours before the class begins. Cancellations made within five hours of the starting time will be considered late cancellations.'],
+  ["What is Healthtinity's cancellation policy?", 'Cancel in the HT Life app at least 10 hours before classes that start before 10am, or at least 5 hours before classes that start at 10am or later. Cancellations after the applicable deadline count as late. Check the app for the latest cancellation policy.', 'download'],
   ['I am a beginner. Which class should I choose?', 'Beginners are welcome at Healthtinity. Please check the class description and choose a class appropriate for your current experience and fitness level. If you are unsure, contact us before booking and our team can help you select a suitable class.'],
   ['Do I need to bring my own equipment?', 'Healthtinity provides the standard equipment needed for its regular classes unless the class description states otherwise. Please wear suitable exercise clothing and bring a towel and water bottle. Customers may bring their own mat if they prefer.'],
   ['Is there a minimum age?', 'Participants must be at least 16 years old to attend group classes. Participants under 18 must have permission from a parent or legal guardian before purchasing or attending any class.'],

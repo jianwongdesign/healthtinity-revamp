@@ -165,7 +165,7 @@ export function layout({ path = '', title, description, body, active = '', schem
         </div>
         <a href="${r}timetable/"${a('timetable')}>${t('Schedule', '课表')}</a>
         <a href="${r}contact-us/"${a('contact')}>${t('Contact Us', '联系我们')}</a>
-        <a href="${r}academy/"${a('academy')}>${t('Academy', '学院')}</a>
+        <a href="${r}academy/"${a('academy')}>${t('Training &amp; Education', '培训与进修')}</a>
       </nav>
       <div class="nav__cta">
         ${langSwitch()}
@@ -188,7 +188,7 @@ export function layout({ path = '', title, description, body, active = '', schem
       <a href="${r}corporate-wellness/">${t('Corporate Wellness', '企业健康活动')}</a>
       <a href="${r}timetable/">${t('Group class schedule', '团体课课表')}</a>
       <a href="${r}contact-us/">${t('Contact us', '联系我们')}</a>
-      <a href="${r}academy/"${a('academy')}>${t('Academy', '学院')}</a>
+      <a href="${r}academy/"${a('academy')}>${t('Training &amp; Education', '培训与进修')}</a>
       <a href="${r}faqs/">${t('FAQ', '常见问题')}</a>
       <a class="btn btn--primary" href="${site.links.schedule}">${t('Book a class', '预约课程')}</a>
     </div>
@@ -219,7 +219,7 @@ ${ctaBand(r)}
         <a href="${r}about-us/">${t('About Us', '关于我们')}</a>
         <a href="${r}team/">${t('Our team', '我们的团队')}</a>
         <a href="${r}contact-us/">${t('Contact us', '联系我们')}</a>
-        <a href="${r}academy/">${t('Academy', '学院')}</a>
+        <a href="${r}academy/">${t('Training &amp; Education', '培训与进修')}</a>
         <a href="${r}faqs/">${t('FAQ', '常见问题')}</a>
       </div>
       <div>

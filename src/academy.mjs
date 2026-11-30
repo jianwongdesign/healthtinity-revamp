@@ -34,20 +34,11 @@ const courses = () => [
   },
 ];
 
-const reikiCourses = () => [
-  { id: 'reiki-1', title: t('Reiki Level 1', '灵气一级'), fee: '450', duration: t('1 weekend', '1 个周末'),
-    intro: t('An introductory workshop covering Reiki history and foundations, basic meditation, traditional hands-on practice and a Level 1 attunement. The original outline includes a practical assessment.', '入门工作坊介绍灵气的历史与基础、基本冥想、传统手部练习及一级点化。原课程大纲包含实操评估。'),
-    entry: t('For those interested in learning the basics of Reiki.', '适合希望了解灵气基础的学员。') },
-  { id: 'reiki-2', title: t('Reiki Level 2', '灵气二级'), fee: '650', duration: t('2 weekends', '2 个周末'),
-    intro: t('An intermediate workshop exploring further Reiki techniques and the traditional use of Reiki symbols.', '进阶工作坊，进一步学习灵气练习技巧与传统灵气符号的运用。'),
-    entry: t('The original requirements specify Level 1 proficiency for students from other schools, or 50 hours of personal practice for in-house students. Confirm eligibility with our team.', '原入学要求：外校学员需具备一级能力；本校学员需完成 50 小时个人练习。具体资格请向我们确认。') },
-];
-
 export function academyPage() {
   const r = '../';
   const yoga = courses();
-  const reiki = reikiCourses();
-  const all = [...yoga, ...reiki];
+  const rehab = { id: 'yoga-rehab-level-1', title: t('50-Hour Yoga Rehab Therapy – Level 1', '50 小时瑜伽康复训练（一级）') };
+  const all = [...yoga, rehab];
   const photos = [
     ['workshop-demonstration.webp', t('Therapy workshop demonstration', '理疗工作坊动作示范'), t('Participants observe a seated movement demonstration on the studio floor', '学员围坐在工作室内观看动作示范')],
     ['workshop-practice.webp', t('Putting theory into practice', '将理论用于练习'), t('Participants practise in pairs around the studio during a therapy workshop', '理疗工作坊学员在工作室内分组练习')],
@@ -56,10 +47,15 @@ export function academyPage() {
   const enquire = c => `<a class="btn btn--primary" href="#academy-enquiry" data-course-enquiry="${esc(c.title)}">${t('Enquire about this course', '咨询此课程')} ${icon.arrow}</a>`;
   const facts = c => `<dl class="academy-facts"><div><dt>${t('Previously listed fee', '原公布学费')}</dt><dd>S$${c.fee}</dd></div><div><dt>${t('Listed duration', '原公布课时安排')}</dt><dd>${c.duration}</dd></div></dl>`;
   return {
-    path: 'academy/', active: 'academy', title: t('Academy — Yoga Teacher Training & Reiki', '学院 — 瑜伽导师培训与灵气课程'),
-    description: t('Explore Healthtinity Academy: 200-hour Hatha & Vinyasa training, 300-hour multi-style yoga teacher training and Reiki workshops. Enquire about the next intake.', '了解 Healthtinity 学院的 200 小时哈他与流瑜伽导师培训、300 小时多风格进阶培训及灵气工作坊。欢迎咨询下一期开课安排。'),
+    path: 'academy/', active: 'academy', title: t('Training & Education — Healthtinity Academy', '培训与进修 — Healthtinity 学院'),
+    description: t('Explore 200-hour and 300-hour yoga teacher training, the 50-hour Yoga Rehab Therapy Level 1 foundation course, and continuing education at Healthtinity.', '了解 Healthtinity 学院的 200 与 300 小时瑜伽导师培训、50 小时瑜伽康复训练一级基础课程及进修工作坊。'),
     body: `
-${pageHero({ r, title: t('Deepen your practice. Learn to teach.', '深化练习，学习教学。'), lead: t('Explore yoga teacher training and Reiki workshops at Healthtinity Academy, from foundational study to advanced teaching practice.', '在 Healthtinity 学院，从基础学习到进阶教学，探索瑜伽导师培训与灵气工作坊。'), crumbs: [[t('Academy', '学院')]], extra: `<div class="actions"><a class="btn btn--primary" href="#teacher-training"><span class="desktop-label">${t('Explore the courses', '浏览课程')}</span><span class="mobile-label">${t('View courses', '浏览课程')}</span></a><a class="btn btn--ghost" href="#academy-enquiry"><span class="desktop-label">${t('Ask about the next intake', '咨询下一期开课安排')}</span><span class="mobile-label">${t('Next intake', '咨询开课')}</span></a></div>` })}
+${pageHero({ r, title: t('Training &amp; Education', '培训与进修'), lead: t('Explore yoga teacher training, movement education and rehabilitation-based coaching at Healthtinity Academy.', '在 Healthtinity 学院探索瑜伽导师培训、动作教育与康复运动指导。'), crumbs: [[t('Training & Education', '培训与进修')]], extra: `<div class="actions"><a class="btn btn--primary" href="#academy-courses-nav"><span class="desktop-label">${t('Explore the courses', '浏览课程')}</span><span class="mobile-label">${t('View courses', '浏览课程')}</span></a><a class="btn btn--ghost" href="#academy-enquiry"><span class="desktop-label">${t('Ask about the next intake', '咨询下一期开课安排')}</span><span class="mobile-label">${t('Next intake', '咨询开课')}</span></a></div>` })}
+<nav class="container class-nav academy-nav" id="academy-courses-nav" aria-label="${t('Training programmes', '培训课程')}">
+  <a href="#yoga-200">${yoga[0].title}</a>
+  <a href="#${rehab.id}">${rehab.title}</a>
+  <a href="#academy-photos">${t('Continuing Education &amp; Workshops', '持续进修与工作坊')}</a>
+</nav>
 <section class="section section--flush" id="teacher-training">
   <div class="container">
     <div class="section__head"><h2>${t('Yoga teacher training', '瑜伽导师培训')}</h2><p class="lead">${t('Choose a foundation in Hatha and Vinyasa, or build on your experience with multi-style training.', '从哈他与流瑜伽的基础培训开始，或通过多风格课程深化现有的练习与教学经验。')}</p><p class="academy-note">${t('Fees and durations below are from our previous course listings. Contact us to confirm current fees, course arrangements and the next intake.', '以下学费与课时安排来自以往课程资料。最新费用、课程安排及下一期开课日期，请联系我们确认。')}</p></div>
@@ -76,15 +72,24 @@ ${pageHero({ r, title: t('Deepen your practice. Learn to teach.', '深化练习�
     <p class="academy-trainer">${t('Yoga training in the original programme is led by Kai.', '原瑜伽培训课程由 Kai 带领。')} <a class="arrow-link" href="${r}team/kai/">${t('Meet Dr Kai', '认识 Dr Kai')} ${icon.arrow}</a></p>
   </div>
 </section>
-<section class="section section--sand" id="reiki-workshops"><div class="container">
-  <div class="section__head"><h2>${t('Reiki workshops', '灵气工作坊')}</h2><p class="lead">${t('Explore the foundations and traditional practices of Reiki through two levels of study.', '通过两个级别的学习，了解灵气的基础与传统练习方法。')}</p></div>
-  <div class="academy-workshops mobile-carousel" id="academy-reiki-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Reiki workshops', '灵气工作坊')}">${reiki.map(c=>`<article id="${c.id}"><h3>${c.title}</h3><p class="academy-course__intro">${c.intro}</p>${facts(c)}<p>${c.entry}</p>${enquire(c)}</article>`).join('')}</div>
-  ${mobileCarouselControls('academy-reiki-cards', reiki.length)}
-  <p class="fineprint">${t('Workshop fees, duration, instructor and entry requirements will be confirmed for the next intake.', '下一期工作坊的学费、课时、导师及入学要求将另行确认。')}</p>
-</div></section>
+<section class="section section--sand" id="${rehab.id}" aria-labelledby="rehab-course-title">
+  <div class="container about-story">
+    <div>
+      <p class="eyebrow">${t('Foundation · 50-Hour Professional Training Programme', '基础课程 · 50 小时专业培训')}</p>
+      <h2 id="rehab-course-title">${t('Yoga Rehab Therapy – Level 1', '瑜伽康复训练（一级）')}</h2>
+      <p class="lead">${t('Beyond Yoga. Understanding Movement. Restoring Function.', '超越体式，理解动作，恢复功能。')}</p>
+    </div>
+    <div>
+      <p>${t('Discover a more purposeful approach to yoga through anatomy, functional movement and rehabilitation principles.', '通过解剖学、功能性动作及康复训练原则，学习更有针对性的瑜伽练习方法。')}</p>
+      <p>${t('At Healthtinity, we believe that yoga goes beyond flexibility, strength and physical postures. It is also a powerful movement practice that can support physical recovery, improve movement quality and promote long-term well-being.', '在 Healthtinity，我们相信瑜伽的意义不止于柔韧性、力量与体式。作为一种运动练习，瑜伽也能支持身体恢复、改善动作质量，并促进长期身心健康。')}</p>
+      <p>${t('Drawing on our experience in physio-informed yoga rehabilitation since 2019, this course bridges traditional yoga practices with modern movement science. Learn to adapt movement coaching to people with different abilities and movement limitations.', '本课程结合我们自 2019 年以来借鉴物理治疗知识开展瑜伽康复练习的经验，将传统瑜伽与现代运动科学相结合，帮助您根据练习者不同的能力和动作限制调整指导方式。')}</p>
+      <div class="actions">${enquire(rehab)}</div>
+    </div>
+  </div>
+</section>
 <section class="section section--tight" id="academy-photos" aria-labelledby="academy-photos-title">
   <div class="container">
-    <div class="section__head"><h2 id="academy-photos-title">${t('Workshops and graduation', '工作坊与毕业合影')}</h2></div>
+    <div class="section__head"><h2 id="academy-photos-title">${t('Continuing Education &amp; Workshops', '持续进修与工作坊')}</h2><p class="lead">${t('Explore our past workshops below, or enquire about upcoming sessions.', '浏览以往的工作坊照片，或咨询下一期工作坊的安排。')} <a href="#academy-enquiry">${t('Ask about workshops', '咨询工作坊')}</a></p></div>
     <div class="academy-gallery mobile-carousel" id="academy-photo-gallery" data-mobile-carousel tabindex="0" role="region" aria-labelledby="academy-photos-title">
       ${photos.map(([file, caption, alt]) => `<figure><img src="${ar(r)}assets/img/academy/${file}" alt="${esc(alt)}" width="800" height="600" loading="lazy"><figcaption>${caption}</figcaption></figure>`).join('')}
     </div>
@@ -97,7 +102,7 @@ ${pageHero({ r, title: t('Deepen your practice. Learn to teach.', '深化练习�
     <h2 id="academy-form-title">${t('Course enquiry', '课程咨询')}</h2>
     <div class="form__row"><label>${t('Name', '姓名')}<input name="name" autocomplete="name" required></label><label>${t('Email address', '电邮地址')}<input name="email" type="email" autocomplete="email" required></label></div>
     <label>${t('Mobile number (optional)', '手机号码（选填）')}<input name="mobile" type="tel" autocomplete="tel" placeholder="+65"></label>
-    <label>${t('Course of interest', '感兴趣的课程')}<select name="subject" required><option value="">${t('Select a course', '请选择课程')}</option>${all.map(c=>`<option value="${esc(c.title)}">${c.title}${c.style ? ' — '+c.style : ''}</option>`).join('')}<option>${t('Academy — help me choose', '学院课程 — 请帮我选择')}</option></select></label>
+    <label>${t('Course of interest', '感兴趣的课程')}<select name="subject" required><option value="">${t('Select a course', '请选择课程')}</option>${all.map(c=>`<option value="${esc(c.title)}">${c.title}${c.style ? ' — '+c.style : ''}</option>`).join('')}<option>${t('Continuing Education &amp; Workshops', '持续进修与工作坊')}</option><option>${t('Academy — help me choose', '学院课程 — 请帮我选择')}</option></select></label>
     <label>${t('Your experience & questions', '您的经验与问题')}<textarea name="message" rows="5" required placeholder="${t('Share your practice or teaching experience, and what you would like to know.', '请简单介绍您的练习或教学经验，以及想了解的课程信息。')}"></textarea></label>
     ${contactFormActions()}
     <p class="fineprint">${t('Your enquiry opens in WhatsApp or your email app for you to send.', '填写后，将打开 WhatsApp 或您的电邮应用，由您确认发送。')}</p>

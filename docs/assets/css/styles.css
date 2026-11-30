@@ -985,7 +985,7 @@ html:lang(zh-Hans) .marquee__track { letter-spacing: .04em; }
 .academy-workshops article { padding: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; display: flex; flex-direction: column; }
 .academy-workshops article > p:first-of-type { flex: 1; }
 .academy-workshops h3 { margin-bottom: 16px; }
-#academy-enquiry { scroll-margin-top: 90px; }
+#academy-enquiry, #academy-courses-nav, #yoga-200, #yoga-rehab-level-1, #academy-photos { scroll-margin-top: 90px; }
 @media (min-width: 700px) {
   .academy-courses, .academy-workshops { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 }
@@ -1244,7 +1244,7 @@ body[data-booking-active] .wa-fab { display: none; }
   .academy-facts dd { font-size: clamp(1rem, 4.8vw, 1.2rem); white-space: nowrap; }
   .academy-outline summary { font-size: .9rem; padding-block: 12px; }
   .academy-courses .btn, .academy-workshops .btn { width: 100%; min-height: 44px; padding: 10px 6px; font-size: .82rem; white-space: nowrap; }
-  #teacher-training, #reiki-workshops { scroll-margin-top: 90px; }
+
 }
 
 /* The follow-up pack sits beside the invitation on wide screens. */

@@ -1,5 +1,12 @@
 # Healthtinity Hostinger staging
 
+## Training, studio copy and Rezerv catalogue — 1 December 2026
+
+- English and Chinese Academy navigation now includes the 50-hour Yoga Rehab Therapy Level 1 foundation course and Continuing Education & Workshops. Reiki was removed. The 300-hour teacher training remains available. The new course accepts enquiries; its fee and intake date have not been supplied.
+- The About page uses the client's new studio introduction. The schedule places Tone & Sculpt under Mat Pilates & Conditioning. The FAQ and terms reflect the client's 10-hour cancellation deadline for classes starting before 10am and 5-hour deadline from 10am onwards.
+- Checked the public Rezerv catalogue at https://www.healthtinity.com/package. Added the S$165 and S$240 packs and the S$1,999 upfront membership, and corrected the 80-credit pack to S$1,500. The separate S$60 new-member offer points to HT Life. Confirm in-app fulfilment and Rezerv cancellation settings before migration.
+- Verified both languages on staging from 320 to 1440px, including rehab course preselection, package cards and app links. Staging backup: `~/healthtinity-backups/before-training-catalogue-9rl53Y/staging.tgz`.
+
 ## Desktop text wrapping — 1 December 2026
 
 - The shared December offer headings now fill their desktop columns before wrapping. Article titles use the full desktop page header. The homepage hero keeps its requested wrap.

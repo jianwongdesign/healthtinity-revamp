@@ -28,7 +28,7 @@ const teamGroup = r => `<figure class="team-group">
 
 const faqList = (items) => `
 <div class="faq">
-  ${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
+  ${items.map(([q, a, target]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}${target === 'download' ? ` <a href="#download">${t('Get the HT Life app', '下载 HT Life 应用程序')}</a>` : ''}</p></details>`).join('\n  ')}
 </div>`;
 
 const getting = () => L.site().getting;
@@ -47,16 +47,16 @@ const snippet = (text) => {
 // ---------------------------------------------------------------------
 const priceCard = (p, href, cta = t('Buy now', '立即购买')) => `
 <article class="price${p.featured ? ' price--hot' : ''} reveal">
-  ${p.badge ? `<span class="ribbon">${esc(p.badge)}</span>` : ''}
+${p.badge ? `<span class="ribbon">${esc(p.badge)}</span>` : ''}
   <h3>${esc(p.name)}</h3>
-  ${p.sub ? `<p class="price__sub">${esc(p.sub)}</p>` : ''}
+${p.sub ? `<p class="price__sub">${esc(p.sub)}</p>` : ''}
   <p class="price__amt"><sup>S$</sup>${money(p.price)}${p.per ? `<small>/ ${p.per}</small>` : ''}</p>
   <p class="price__meta">${esc(p.credits || p.billing || t('One-time payment', '一次性付款'))}${p.credits ? t(' · One-time payment', ' · 一次性付款') : ''}</p>
   <ul>
     <li>${esc(p.validity)}</li>
-    ${(p.perks || []).map((x) => `<li>${esc(x)}</li>`).join('')}
+${(p.perks || []).map((x) => `<li>${esc(x)}</li>`).join('')}
   </ul>
-  ${p.note ? `<p class="price__note">${esc(p.note)}</p>` : ''}
+${p.note ? `<p class="price__note">${esc(p.note)}</p>` : ''}
   <a class="btn ${p.featured ? 'btn--light' : 'btn--ghost'} btn--block" href="${href}">${cta}</a>
 </article>`;
 
@@ -122,7 +122,7 @@ function home() {
       <h1>${words.map((w, i) => `<span class="hero__word" style="--i:${i}">${w}</span>`).join(t(' ', ''))}</h1>
       <p class="hero__lead">${t('Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, taught in English and Mandarin and led by Dr Kai, Doctor of Osteopathy.', '在 Upper Thomson，与我们一起练习瑜伽、垫上普拉提，或体验瑜伽康复疗法。由整骨医学博士 Dr Kai 带领的导师团队，提供英语及华语教学。')}</p>
       <div class="actions">
-        <a class="btn btn--primary" href="${site.links.packages}">${t('Start with 5 classes for $60', '$60 体验 5 堂课')} ${icon.arrow}</a>
+        <a class="btn btn--primary" href="#download">${t('Start with 5 classes for $60', '$60 体验 5 堂课')} ${icon.arrow}</a>
         <a class="wa-link" href="${wa(t("Hi Healthtinity! I'm new and would like to find out which class suits me.", '您好 Healthtinity！我想首次报名上课，请问哪些课程适合我？'))}" target="_blank" rel="noopener">${icon.wa} ${t('WhatsApp us', 'WhatsApp 咨询')}</a>
       </div>
     </div>
@@ -154,12 +154,12 @@ function home() {
           <li class="is-stamped"><img src="${A}assets/img/logo-180.png" alt="" width="40" height="40"></li><li>2</li><li>3</li><li>4</li><li>5</li>
         </ol>
         <ul class="stamp__perks">
-          <li>${icon.check} <span>${t('Any group class: Yoga, Mat Pilates, Therapy, Tone &amp; Sculpt', '任何团体课：瑜伽、垫上普拉提、理疗、紧致塑形')}</span></li>
+          <li>${icon.check} <span>${t('Any group class: Yoga, Mat Pilates &amp; Conditioning, or Therapy &amp; Stretch', '任何团体课：瑜伽、垫上普拉提与体能训练、理疗伸展')}</span></li>
           <li>${icon.check} <span>${t('Plus <strong>$22 credit</strong> in your Healthtinity Wallet', '另送 <strong>$22 额度</strong>存入 Healthtinity 钱包')}</span></li>
           <li>${icon.check} <span>${t('Book in the HT Life app, up to 7 days ahead', '在 HT Life 应用程序预约，最多可提前 7 天')}</span></li>
         </ul>
         <div class="actions">
-          <a class="btn btn--primary" href="${site.links.packages}">${t('Get the Starter Pack', '购买体验配套')} ${icon.arrow}</a>
+          <a class="btn btn--primary" href="#download">${t('Get the Starter Pack', '购买体验配套')} ${icon.arrow}</a>
           <a class="arrow-link" href="${r}package/">${t('All packages', '所有配套')}</a>
         </div>
       </div>
@@ -221,8 +221,8 @@ function home() {
       <a class="arrow-link" href="${r}package/">${t('Compare all options', '比较所有方案')} ${icon.arrow}</a>
     </div>
     <div class="pricing mobile-carousel" id="home-price-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Explore pricing options', '浏览价格方案')}">
-      ${priceCard(packages[0], site.links.packages, t('Get started', '立即开始'))}
-      ${priceCard(packages[3], site.links.packages, t('Choose pack', '选择配套'))}
+      ${priceCard(packages.find(p => p.appOffer), '#download', t('Get started', '立即开始'))}
+      ${priceCard(packages.find(p => p.featured), site.links.packages, t('Choose pack', '选择配套'))}
       ${priceCard({ ...membershipsRecurring[2], featured: false, badge: null }, site.links.memberships, t('See memberships', '查看会员方案'))}
     </div>
     ${mobileCarouselControls('home-price-cards', 3)}
@@ -345,7 +345,7 @@ function blogPost(p) {
     <div class="prose">${isZh() ? p.body : p.body.replace(/\s*\(联合早报\)/g, '')}</div>
     <div class="post-cta">
       <div><strong>${t('Ready to try a class?', '准备好来上课了吗？')}</strong><span>${t('New members: 5 classes for $60.', '新会员：$60 体验 5 堂课。')}</span></div>
-      <a class="btn btn--primary" href="${site.links.packages}">${t('Get the Starter Pack', '购买体验配套')}</a>
+      <a class="btn btn--primary" href="#download">${t('Get the Starter Pack', '购买体验配套')}</a>
     </div>
   </div>
 </article>`,
@@ -361,13 +361,14 @@ function aboutPage() {
     path: 'about-us/', active: 'about', title: t('About Us', '关于我们'),
     description: t('Get to know Healthtinity, our Upper Thomson studio and the instructors behind our Yoga, Mat Pilates and Rehab Therapy classes.', '认识 Healthtinity、我们的 Upper Thomson 工作室，以及瑜伽、垫上普拉提与康复疗法导师。'),
     body: `
-${pageHero({ r, title: t('A neighbourhood studio. A team that knows you.', '邻里工作室，懂您的导师团队。'), lead: t('Yoga, Mat Pilates and Rehab Therapy at Upper Thomson, Singapore. Helping people move better since 2019.', '位于新加坡 Upper Thomson，提供瑜伽、垫上普拉提与康复疗法。自 2019 年起，陪伴大家动得更好。'), crumbs: [[t('About Us', '关于我们')]] })}
+${pageHero({ r, title: t('About Healthtinity', '关于 Healthtinity'), lead: t('Established in 2019, Healthtinity is a boutique Yoga, Pilates and movement wellness studio in Upper Thomson, Singapore.', 'Healthtinity 成立于 2019 年，是一家位于新加坡 Upper Thomson 的精品瑜伽、普拉提与运动健康工作室。'), crumbs: [[t('About Us', '关于我们')]] })}
 <section class="section">
   <div class="container about-story">
-    <div><h2>${t('Movement, with people at its heart.', '以人为本，用心练习。')}</h2></div>
+    <div><h2>${t('Move Better. Feel Better. Live Better.', '动得更好，感受更好，生活更好。')}</h2></div>
     <div>
-      <p class="lead">${t('Healthtinity is a boutique Yoga, Pilates and Rehab Therapy studio at 246J Upper Thomson Road. We bring group classes and personalised one-to-one sessions together in a welcoming neighbourhood space.', 'Healthtinity 是位于 246J Upper Thomson Road 的精品瑜伽、普拉提与康复疗法工作室。我们在温暖的邻里空间里，提供团体课程与个性化一对一练习。')}</p>
-      <p>${t('Our instructors teach in English and Mandarin, across Yoga, Mat Pilates, Therapy & Stretch, and Tone & Sculpt. The team is led by Dr Kai, a Doctor of Osteopathy, alongside our senior rehab coach and instructors.', '我们的导师以英语及华语授课，涵盖瑜伽、垫上普拉提、理疗伸展与紧致塑形。团队由整骨医学博士 Dr Kai 带领，与资深康复教练及导师共同为学员提供指导。')}</p>
+      <p class="lead">${t('We offer a diverse range of group classes, personalised 1:1 movement coaching, corporate wellness and professional teacher training programmes.', '我们提供多种团体课、个性化一对一运动指导、企业健康活动及专业导师培训课程。')}</p>
+      <p>${t('Rooted in physio-informed movement principles, we emphasise small-group classes, hands-on guidance and personalised attention to help individuals build strength, improve mobility and move with confidence.', '我们以借鉴物理治疗知识的运动原则为基础，注重小班教学、实操指导及个人化关注，帮助每位学员增强力量、改善活动能力，更自信地运动。')}</p>
+      <p>${t('We believe movement is for everyone, regardless of age, experience or fitness level.', '我们相信，无论年龄、经验或体能水平如何，每个人都可以享受运动。')}</p>
       <div class="actions"><a class="arrow-link" href="${r}classes/yoga/">${t('Explore our classes', '浏览我们的课程')} ${icon.arrow}</a><a class="arrow-link" href="${r}classes/private-1-to-1/">${t('Discover Private 1:1', '了解私人一对一')} ${icon.arrow}</a></div>
     </div>
   </div>
@@ -509,7 +510,7 @@ ${pageHero({ r, title: t('Class <em>packages</em>.', '课程<em>配套</em>。')
 <section class="section section--flush">
   <div class="container">
     <div class="pricing pricing--packs mobile-carousel" id="package-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Browse class packages', '浏览课程配套')}">
-      ${L.packages().map((p) => priceCard(p, site.links.packages)).join('')}
+      ${L.packages().map((p) => p.appOffer ? priceCard(p, '#download', t('Get the HT Life app', '下载 HT Life 应用程序')) : priceCard(p, site.links.packages)).join('')}
     </div>
     ${mobileCarouselControls('package-cards', L.packages().length)}
     ${topupBlock()}
@@ -544,7 +545,7 @@ ${pageHero({ r, title: t('Unlimited <em>memberships</em>.', '无限上课<em>会
 <section class="section section--flush">
   <div class="container">
     <div class="group-head reveal"><h2>${t('Upfront payment', '一次性付款')}</h2><p class="muted">${t('Pay once, practise unlimited.', '付款一次，无限练习。')}</p></div>
-    <div class="pricing pricing--2 mobile-carousel" id="membership-upfront-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Browse upfront memberships', '浏览一次性付款会员方案')}">
+    <div class="pricing mobile-carousel" id="membership-upfront-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Browse upfront memberships', '浏览一次性付款会员方案')}">
       ${L.membershipsUpfront().map((p) => priceCard(p, site.links.memberships)).join('')}
     </div>
     ${mobileCarouselControls('membership-upfront-cards', L.membershipsUpfront().length)}
@@ -637,12 +638,12 @@ function timetable() {
     active: 'timetable',
     og: {
       title: t(`This week at Healthtinity: ${total} classes`, `Healthtinity 本周课表：${total} 堂课`),
-      description: t('Yoga, Mat Pilates, Therapy & Stretch and Tone & Sculpt, morning to evening, 7 days a week at Upper Thomson. Book up to 7 days ahead in the HT Life app.', '瑜伽、垫上普拉提、理疗伸展与紧致塑形，每周 7 天从早到晚在 Upper Thomson 开课。可在 HT Life 应用程序提前 7 天预约。'),
+      description: t('Yoga, Mat Pilates & Conditioning, and Therapy & Stretch, morning to evening, 7 days a week at Upper Thomson. Book up to 7 days ahead in the HT Life app.', '瑜伽、垫上普拉提与体能训练、理疗伸展，每周 7 天从早到晚在 Upper Thomson 开课。可在 HT Life 应用程序提前 7 天预约。'),
     },
     title: t('Group Class Schedule', '团体课课表'),
     description: t(`Weekly Yoga, Mat Pilates and Therapy class schedule at Healthtinity, Upper Thomson. ${total} classes a week.`, `Healthtinity（Upper Thomson）每周瑜伽、垫上普拉提与理疗课表，每周 ${total} 堂课。`),
     body: `
-${pageHero({ r, title: t('This week at <em>the studio</em>.', '本周<em>课表</em>。'), lead: t(`${total} classes a week across Yoga, Mat Pilates, Therapy &amp; Stretch and Tone &amp; Sculpt. Bookings open 7 days ahead and close 1 hour before class.`, `每周 ${total} 堂课，涵盖瑜伽、垫上普拉提、理疗伸展与紧致塑形。预约于 7 天前开放，课程开始前 1 小时截止。`), crumbs: [[t('Schedule', '课表')]], extra: `<div class="actions schedule-actions"><a class="btn btn--primary" href="${site.links.schedule}"><span class="desktop-label">${t('Book on live schedule', '在线预约')}</span><span class="mobile-label">${t('Book a class', '在线预约')}</span></a><a class="btn btn--ghost" href="${site.apps.ios}" target="_blank" rel="noopener"><span class="desktop-label">${t('Get the HT Life app', '下载 HT Life 应用程序')}</span><span class="mobile-label">${t('Get the app', '下载应用')}</span></a></div>` })}
+${pageHero({ r, title: t('This week at <em>the studio</em>.', '本周<em>课表</em>。'), lead: t(`${total} classes a week across Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch. Bookings open 7 days ahead and close 1 hour before class.`, `每周 ${total} 堂课，涵盖瑜伽、垫上普拉提与体能训练、理疗伸展。预约于 7 天前开放，课程开始前 1 小时截止。`), crumbs: [[t('Schedule', '课表')]], extra: `<div class="actions schedule-actions"><a class="btn btn--primary" href="${site.links.schedule}"><span class="desktop-label">${t('Book on live schedule', '在线预约')}</span><span class="mobile-label">${t('Book a class', '在线预约')}</span></a><a class="btn btn--ghost" href="${site.apps.ios}" target="_blank" rel="noopener"><span class="desktop-label">${t('Get the HT Life app', '下载 HT Life 应用程序')}</span><span class="mobile-label">${t('Get the app', '下载应用')}</span></a></div>` })}
 <section class="section section--flush">
   <div class="container">
     <div class="sched-controls">

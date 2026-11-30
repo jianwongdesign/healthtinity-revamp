@@ -25,22 +25,18 @@ The original intakes were in 2023. Do not reinstate their dates, remaining seats
 early-bird offers, deposits, instalments or inclusions without client confirmation.
 The old address (230A) is not used; the current site's 246J address is retained.
 
-Reference values are visibly labelled as previously listed, not current offers:
+The teacher-training cards label these historical fees and durations:
 
 | Course | Previously listed fee | Listed duration |
 | --- | --- | --- |
 | 200-hour Hatha & Vinyasa | S$3,250 | 10 weeks |
 | 300-hour Multi-style | S$5,400 | 13 weeks |
-| Reiki Level 1 | S$450 | 1 weekend |
-| Reiki Level 2 | S$650 | 2 weekends |
 
 The 300-hour S$5,400 was itself a 2023 early-bird rate on the detailed source;
 it is retained only as a clearly historical listing value, not an active offer.
 The old 200-hour World Yoga Alliance (India) recognition and certificate claims
 need current confirmation. No present accreditation claim is published.
-Reiki is described as traditional practice; unsupported energy amplification or
-health outcome claims are not repeated. The old source names Robin as instructor;
-current workshop instructor is left for confirmation.
+The client replaced both Reiki workshops with a 50-hour Yoga Rehab Therapy Level 1 foundation course on 1 December 2026. Its fee and next intake are available by enquiry. Continuing Education & Workshops links to the enquiry form.
 
 ## Enquiry form
 
