@@ -8,7 +8,8 @@ import { site } from './data.mjs';
 const courses = () => [
   {
     id: 'yoga-200', title: t('200-hour Yoga Teacher Training', '200 小时瑜伽导师培训'),
-    style: t('Hatha & Vinyasa', '哈他瑜伽与流瑜伽'), fee: '3,250', duration: t('10 weeks', '10 周'), image: 'yoga-200.jpg',
+    style: t('Hatha & Vinyasa', '哈他瑜伽与流瑜伽'), fee: '3,250', duration: t('10 weeks', '10 周'), image: 'teacher-training-study.webp',
+    alt: t('Yoga trainees review written material together at the studio', '瑜伽学员在工作室一起研读培训资料'),
     intro: t('Build a foundation for teaching Hatha and Vinyasa yoga, with guided practice, alignment, anatomy and lesson planning.', '从哈他瑜伽与流瑜伽开始，学习体式练习、身体顺位、解剖知识与课程编排，为瑜伽教学打好基础。'),
     modules: [
       [t('Yoga philosophy', '瑜伽哲学'), t('History of yoga; the Vedas, Upanishads, Bhagavad Gita and Patanjali Sutras; Gunas, Koshas, Prana and Doshas; the four paths and eight limbs of yoga.', '瑜伽历史；吠陀、奥义书、薄伽梵歌与帕坦伽利瑜伽经；三德、五鞘、生命能量与三种体质；瑜伽四大路径与八支瑜伽。')],
@@ -20,7 +21,8 @@ const courses = () => [
   },
   {
     id: 'yoga-300', title: t('300-hour Yoga Teacher Training', '300 小时瑜伽导师培训'),
-    style: t('Multi-style', '多风格进阶培训'), fee: '5,400', duration: t('13 weeks', '13 周'), image: 'yoga-300.jpg',
+    style: t('Multi-style', '多风格进阶培训'), fee: '5,400', duration: t('13 weeks', '13 周'), image: 'teacher-training-practice.webp',
+    alt: t('Yoga trainees practise balances and a split together outdoors', '瑜伽学员在户外一起练习平衡体式和劈叉'),
     intro: t('For yoga instructors and experienced practitioners who want to deepen their practice and teaching. Explore multiple styles, functional anatomy, sequencing and classroom leadership.', '适合希望深化练习与教学的瑜伽导师及有经验的练习者。内容涵盖多种瑜伽风格、功能解剖学、课程编排与课堂带领技巧。'),
     modules: [
       [t('Yin yoga & restorative practice', '阴瑜伽与修复练习'), t('Yin and yang principles, more than 20 Yin asanas, modifications and class structure; meridian theory, trigger points and myofascial release.', '阴阳原理、20 多种阴瑜伽体式、体式调整与课堂编排；经络理论、触发点与筋膜放松。')],
@@ -46,6 +48,11 @@ export function academyPage() {
   const yoga = courses();
   const reiki = reikiCourses();
   const all = [...yoga, ...reiki];
+  const photos = [
+    ['workshop-demonstration.webp', t('Therapy workshop demonstration', '理疗工作坊动作示范'), t('Participants observe a seated movement demonstration on the studio floor', '学员围坐在工作室内观看动作示范')],
+    ['workshop-practice.webp', t('Putting theory into practice', '将理论用于练习'), t('Participants practise in pairs around the studio during a therapy workshop', '理疗工作坊学员在工作室内分组练习')],
+    ['academy-graduates.webp', t('Academy graduates', '学院毕业学员'), t('Five graduates pose together at the studio', '五位毕业学员在工作室合影')],
+  ];
   const enquire = c => `<a class="btn btn--primary" href="#academy-enquiry" data-course-enquiry="${esc(c.title)}">${t('Enquire about this course', '咨询此课程')} ${icon.arrow}</a>`;
   const facts = c => `<dl class="academy-facts"><div><dt>${t('Previously listed fee', '原公布学费')}</dt><dd>S$${c.fee}</dd></div><div><dt>${t('Listed duration', '原公布课时安排')}</dt><dd>${c.duration}</dd></div></dl>`;
   return {
@@ -58,7 +65,7 @@ ${pageHero({ r, title: t('Deepen your practice. Learn to teach.', '深化练习�
     <div class="section__head"><h2>${t('Yoga teacher training', '瑜伽导师培训')}</h2><p class="lead">${t('Choose a foundation in Hatha and Vinyasa, or build on your experience with multi-style training.', '从哈他与流瑜伽的基础培训开始，或通过多风格课程深化现有的练习与教学经验。')}</p><p class="academy-note">${t('Fees and durations below are from our previous course listings. Contact us to confirm current fees, course arrangements and the next intake.', '以下学费与课时安排来自以往课程资料。最新费用、课程安排及下一期开课日期，请联系我们确认。')}</p></div>
     <div class="academy-courses mobile-carousel" id="academy-yoga-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Yoga teacher training courses', '瑜伽导师培训课程')}">
     ${yoga.map(c => `<article class="academy-course" id="${c.id}">
-      <img class="academy-course__image" src="${ar(r)}assets/img/academy/${c.image}" alt="${esc(c.title + ' — ' + c.style)}" width="1000" height="740" loading="lazy">
+      <img class="academy-course__image" src="${ar(r)}assets/img/academy/${c.image}" alt="${esc(c.alt)}" width="1120" height="700" loading="lazy">
       <div class="academy-course__content"><h3>${c.title}</h3><p class="academy-course__style">${c.style}</p><p class="academy-course__intro">${c.intro}</p>${facts(c)}
         <details class="academy-outline"><summary>${t('View the course outline', '查看课程大纲')}</summary><div>${c.modules.map(([title, text])=>`<h4>${title}</h4><p>${text}</p>`).join('')}<h4>${t('Assessment', '评估方式')}</h4><p>${c.assessment}</p></div></details>
         <div class="actions">${enquire(c)}</div>
@@ -75,6 +82,15 @@ ${pageHero({ r, title: t('Deepen your practice. Learn to teach.', '深化练习�
   ${mobileCarouselControls('academy-reiki-cards', reiki.length)}
   <p class="fineprint">${t('Workshop fees, duration, instructor and entry requirements will be confirmed for the next intake.', '下一期工作坊的学费、课时、导师及入学要求将另行确认。')}</p>
 </div></section>
+<section class="section section--tight" id="academy-photos" aria-labelledby="academy-photos-title">
+  <div class="container">
+    <div class="section__head"><h2 id="academy-photos-title">${t('Workshops and graduation', '工作坊与毕业合影')}</h2></div>
+    <div class="academy-gallery mobile-carousel" id="academy-photo-gallery" data-mobile-carousel tabindex="0" role="region" aria-labelledby="academy-photos-title">
+      ${photos.map(([file, caption, alt]) => `<figure><img src="${ar(r)}assets/img/academy/${file}" alt="${esc(alt)}" width="800" height="600" loading="lazy"><figcaption>${caption}</figcaption></figure>`).join('')}
+    </div>
+    ${mobileCarouselControls('academy-photo-gallery', photos.length)}
+  </div>
+</section>
 <section class="section" id="academy-enquiry"><div class="container contact">
   <div class="academy-enquiry__intro"><h2>${t('Let’s talk about your next step.', '一起规划您的下一步。')}</h2><p class="lead">${t('Tell us which course interests you and a little about your experience. Our team can help with suitability, intake dates, fees and application details.', '告诉我们您感兴趣的课程及练习经验。我们可以为您解答课程选择、开课日期、学费与报名流程等问题。')}</p><p>${t('Ask us about the current syllabus, teaching team, assessment and certificate requirements before enrolling.', '报名前，欢迎向我们了解最新课程大纲、导师安排、评估与证书要求。')}</p><a class="info-card" href="${site.whatsapp}" target="_blank" rel="noopener"><span class="info-card__icon info-card__icon--wa">${icon.wa}</span><div><strong>WhatsApp</strong><span>${site.phone}</span></div></a></div>
   <form class="form" data-contact-form data-wa="${site.whatsapp}" data-email="${site.email}" aria-labelledby="academy-form-title">

@@ -1,6 +1,6 @@
 # Academy content and enquiries
 
-Updated 21 November 2026. Page source: `src/academy.mjs` (English and Chinese).
+Updated 1 December 2026. Page source: `src/academy.mjs` (English and Chinese).
 This remains a static site page, not a WordPress admin content editor.
 
 ## Source and content decisions
@@ -15,10 +15,11 @@ Read the course index and all four linked detail pages:
 - `/courses/reiki-level-2`
 
 All paths are on the Wix site above. Yoga curriculum and assessments are
-condensed and translated. Programme images were sourced from those same pages:
-
-- `src/assets/img/academy/yoga-200.jpg`: Wix media `a5035a_7aa852ceae2944b78a14ca5c7d80caa8~mv2.jpeg`
-- `src/assets/img/academy/yoga-300.jpg`: Wix media `a5035a_be20ba984046408cb9bfd03a5aa82c9f~mv2.jpg`
+condensed and translated. Photographs on the English and Chinese pages come from the client's Academy Drive folder.
+The course cards use general teacher-training photographs: `Ytt5.jpg` for study and
+`YTT2.jpg` for outdoor practice. The filenames do not establish a specific cohort.
+The workshop and graduation gallery uses `Therapy workshop2.jpg`, `Therapyworkshop4.jpg`
+and `graduates.jpg`, in that order. Web-sized exports are under `src/assets/img/academy/`.
 
 The original intakes were in 2023. Do not reinstate their dates, remaining seats,
 early-bird offers, deposits, instalments or inclusions without client confirmation.
