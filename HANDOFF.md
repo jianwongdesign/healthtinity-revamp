@@ -1,5 +1,11 @@
 # Healthtinity Hostinger staging
 
+## Desktop text wrapping — 1 December 2026
+
+- The shared December offer headings now fill their desktop columns before wrapping. Article titles use the full desktop page header. The homepage hero keeps its requested wrap.
+- Checked all 61 English and Chinese content pages, including the 404 page, on staging at 1024, 1280 and 1600px. No premature line breaks or horizontal page overflow were detected in the browser checks. Also checked the homepage and article layout at 390 and 768px.
+- Staging backup: `~/healthtinity-backups/before-desktop-wrap-jACniH/staging.tgz`.
+
 ## Roster and shared offer layout — 1 December 2026
 
 - Removed Sam Chen and Jaclyn Lim from both team directories and redirected their former profiles. The eight affected weekly-guide classes retain their times without an instructor attribution. Live Rezerv bookings are managed separately.

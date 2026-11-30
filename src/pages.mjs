@@ -334,7 +334,7 @@ function blogPost(p) {
     body: `
 <article>
   <section class="page-hero page-hero--post">
-    <div class="container container--narrow">
+    <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="${r}">${t('Home', '首页')}</a> <span>/</span> <a href="${r}blog/">${t('Articles', '文章')}</a> <span>/</span> <span aria-current="page">${esc(p.category)}</span></nav>
       <div class="post__meta"><span class="tag tag--soft">${esc(p.category)}</span><span>${t('By', '作者：')} ${esc(p.author)} · ${esc(p.date)}</span></div>
       <h1>${esc(p.title)}</h1>

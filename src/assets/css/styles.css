@@ -70,6 +70,9 @@ p { margin: 0 0 1em; }
 .container { width: min(100% - 32px, var(--container)); margin-inline: auto; }
 @media (min-width: 720px) { .container { width: min(100% - 64px, var(--container)); } }
 .container--narrow { width: min(100% - 32px, 760px); margin-inline: auto; }
+@media (max-width: 959px) {
+  .page-hero--post > .container { width: min(100% - 32px, 760px); }
+}
 
 .skip { position: absolute; left: -9999px; top: 8px; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
 .skip:focus { left: 8px; }
@@ -1262,7 +1265,6 @@ body[data-booking-active] .wa-fab { display: none; }
 .promotions .promo-card--offer .promo-card__title {
   font-size: clamp(1.65rem, 3.1vw, 2.65rem);
   line-height: 1.12;
-  text-wrap: balance;
 }
 .promotions .promo-card--offer .promo-card__summary { font-size: 1rem; line-height: 1.55; }
 .promotions .promo-card--offer .promo-card__offer {
@@ -1274,7 +1276,10 @@ body[data-booking-active] .wa-fab { display: none; }
 .promotions .promo-card--offer .promo-card__offer h3 {
   margin-bottom: 4px;
   font-size: clamp(1.08rem, 1.6vw, 1.35rem);
-  text-wrap: balance;
+}
+@media (max-width: 959px) {
+  .promotions .promo-card--offer .promo-card__title,
+  .promotions .promo-card--offer .promo-card__offer h3 { text-wrap: balance; }
 }
 .promotions .promo-card__pricing {
   display: flex;
