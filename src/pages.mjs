@@ -116,9 +116,11 @@ function home() {
   <img class="hero__bg" src="${A}assets/img/hero-studio.jpg" srcset="${A}assets/img/hero-studio-1200.jpg 1200w, ${A}assets/img/hero-studio.jpg 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high">
   <div class="hero__panel">
     <div class="hero__copy">
-      <a class="hero__tag" href="${r}blog/yoga-for-better-sleep-in-singapore-healthtinity-featured-in-lianhe-zaobao/">
-        <span>${t('Featured in', '媒体报道')}</span><span class="hero__tag-logo">${zaobaoLogo}</span><span class="hero__tag-more">${t('Read the feature', '阅读报道')} ${icon.arrow}</span>
-      </a>
+      <div class="hero__tag">
+        <span>${t('Featured in', '媒体报道')}</span>
+        <a class="hero__tag-logo" href="${r}blog/yoga-for-better-sleep-in-singapore-healthtinity-featured-in-lianhe-zaobao/" aria-label="${t('Read the Lianhe Zaobao feature', '阅读《联合早报》报道')}">${zaobaoLogo}</a>
+        <span>Kiss92</span><span>97.2FM</span>
+      </div>
       <h1>${words.map((w, i) => `<span class="hero__word" style="--i:${i}">${w}</span>`).join(t(' ', ''))}</h1>
       <p class="hero__lead">${t('Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, taught in English and Mandarin and led by Dr Kai, Doctor of Osteopathy.', '在 Upper Thomson，与我们一起练习瑜伽、垫上普拉提，或体验瑜伽康复疗法。由整骨医学博士 Dr Kai 带领的导师团队，提供英语及华语教学。')}</p>
       <div class="actions">
@@ -308,8 +310,8 @@ ${pageHero({ r, title: t('Stories, news &amp; <em>gentle wisdom</em>.', '故事�
     <div class="posts posts--spaced">
       ${rest.map((p) => postCard(p, r)).join('')}
       <div class="press-card reveal">
-        <h3>${t('Lianhe Zaobao', '《联合早报》')}</h3>
-        <p class="muted">${t('Healthtinity shared gentle yoga practices for better sleep and relaxation in a September 2026 feature.', 'Healthtinity 在 2026 年 9 月的专题报道中，分享了有助睡眠与放松的温和瑜伽练习。')}</p>
+        <h3>${t('In the media', '媒体报道')}</h3>
+        <p class="muted">${t('Healthtinity shared gentle yoga practices for better sleep and relaxation in Lianhe Zaobao in September 2026. The studio has also been featured on Kiss92 and 97.2FM.', 'Healthtinity 于 2026 年 9 月在《联合早报》分享有助睡眠与放松的温和瑜伽练习，也曾受 Kiss92 和 97.2FM 电台报道。')}</p>
       </div>
     </div>
   </div>
@@ -600,6 +602,18 @@ ${pageHero({ r, title: t('Corporate <em>wellness</em>.', '企业<em>健康活动
     ${mobileCarouselControls('corporate-price-cards', 2)}
     </div>
     <p class="fineprint">${t('Contact us to confirm availability, session duration and the quote for your group.', '请联系我们，确认可预约时间、课程时长及团体报价。')}</p>
+  </div>
+</section>
+<section class="section section--sand">
+  <div class="container corporate-clients">
+    <div>
+      <h2>${t('Teams we’ve worked with', '我们服务过的机构')}</h2>
+      <ul>${['SLS Bearings', 'AIA', 'Prudential', 'Pei Chun School', 'Breast Cancer Foundation', 'Singapore General Hospital', 'DBS', 'Tennex Sports'].map(name => `<li>${esc(name)}</li>`).join('')}</ul>
+    </div>
+    <div class="corporate-clients__photos">
+      <figure><img loading="lazy" src="${ar(r)}assets/img/corporate/sls-bearings.webp" width="800" height="800" alt="${t('A group practising lunges on mats during an SLS Bearings session', 'SLS Bearings 活动中，参加者在垫上练习弓步')}"><figcaption>SLS Bearings</figcaption></figure>
+      <figure><img loading="lazy" src="${ar(r)}assets/img/corporate/pei-chun.webp" width="800" height="800" alt="${t('Pei Chun School participants balancing in tree pose', 'Pei Chun School 活动的参加者在练习树式平衡')}"><figcaption>Pei Chun School</figcaption></figure>
+    </div>
   </div>
 </section>`,
   };

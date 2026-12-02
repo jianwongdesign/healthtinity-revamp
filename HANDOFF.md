@@ -1,5 +1,11 @@
 # Healthtinity Hostinger staging
 
+## Registration, media and corporate clients — 2 December 2026
+
+- Healthtinity confirmed on 1 December that registration in HT Life immediately credits a new account with one complimentary group class. The bilingual December banner and popup explain the automatic credit and direct customers to the app to register and book. This is client confirmation. The website check covered the copy and store handoffs; it did not create a member account. The cancellation settings and separate S$60 follow-up pack still need an operational check before migration.
+- Home and Articles list the three client-confirmed outlets. Only the Zaobao feature has a matching article link. No identifiable radio photographs were found in the shared folder. Corporate Wellness lists the eight supplied organisations and uses the client’s labelled SLS1.jpg and PEICHUN .jpg workshop photos.
+- Staging backup (site, campaign metadata and seed): `~/healthtinity-backups/before-signup-media-S9vjGz/`.
+
 ## Training, studio copy and Rezerv catalogue — 1 December 2026
 
 - English and Chinese Academy navigation now includes the 50-hour Yoga Rehab Therapy Level 1 foundation course and Continuing Education & Workshops. Reiki was removed. The 300-hour teacher training remains available. The new course accepts enquiries; its fee and intake date have not been supplied.

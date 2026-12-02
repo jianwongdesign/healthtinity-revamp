@@ -210,14 +210,15 @@ svg.fill { fill: currentColor; stroke: none; }
   color: var(--navy); font-family: var(--font-display); font-weight: 600; font-size: .9rem;
   transition: background .2s, border-color .2s;
 }
-.hero__tag:hover { color: var(--navy); background: #fff; border-color: var(--blue-panel); }
+.hero__tag-logo:hover { outline: 2px solid var(--blue-panel); }
 .hero__tag-logo { display: inline-flex; background: #fff; color: #111; border-radius: 999px; padding: 4px 12px; box-shadow: inset 0 0 0 1px var(--line); }
 .hero__tag-logo .press__svg { width: 74px; height: auto; display: block; }
 .hero__tag-logo .zb-brand { fill: var(--c); }
-.hero__tag-more { display: inline-flex; align-items: center; gap: 4px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(15,43,70,.35); }
-.hero__tag-more svg { width: 14px; height: 14px; }
-.hero__tag:hover .hero__tag-more { color: var(--blue-deep); }
-@media (max-width: 479px) { .hero__tag-more { display: none; } }
+@media (max-width: 400px) {
+  .hero__tag { gap: 7px; padding-inline: 8px; font-size: .8rem; }
+  .hero__tag-logo { padding-inline: 6px; }
+  .hero__tag-logo .press__svg { width: 62px; }
+}
 
 /* The reel: tilted class photos drifting right across the studio floor */
 .reel {
@@ -446,6 +447,14 @@ a.card { display: block; color: var(--navy); }
 
 .topup { margin-top: 28px; border-radius: var(--r-lg); padding: 32px 26px; background: var(--navy); color: #fff; display: grid; gap: 24px; align-items: center; }
 .corporate-wellness { display: grid; gap: 24px; }
+.corporate-clients { display: grid; gap: 28px; align-items: start; }
+.corporate-clients ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; padding: 0; margin: 20px 0 0; list-style: none; }
+.corporate-clients li { padding: 10px 0; border-top: 1px solid var(--line); }
+.corporate-clients__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.corporate-clients figure { margin: 0; }
+.corporate-clients img { width: 100%; height: auto; border-radius: var(--r); }
+.corporate-clients figcaption { margin-top: 6px; font-weight: 600; }
+@media (min-width: 960px) { .corporate-clients { grid-template-columns: 1fr 1fr; gap: 48px; } }
 .corporate-wellness__intro > :last-child { margin-bottom: 0; }
 .corporate-wellness__offers { min-width: 0; }
 .corporate-wellness__plans { grid-template-columns: minmax(0, 1fr); }

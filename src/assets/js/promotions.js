@@ -103,6 +103,8 @@
       const link = el('a', 'btn ' + (secondary ? 'promo-card__secondary' : 'promo-card__primary'), label);
       const mobileLabel = {
         'Claim My Free Class': 'Claim free class',
+        'Get the HT Life app': 'Get the app',
+        '下载 HT Life 应用程序': '下载应用',
         'View Class Schedule': 'View schedule',
         'Get the Starter Pack': 'Starter Pack',
         'View schedule': 'Schedule',
