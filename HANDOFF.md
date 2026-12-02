@@ -1,5 +1,10 @@
 # Healthtinity Hostinger staging
 
+## Radio feature logos — 2 December 2026
+
+- English and Chinese Home and Articles show the three outlet logos together. The Kiss92 artwork comes from [SPH Audio](https://audio.sph.com.sg/kiss92/), and the LOVE 972 artwork comes from [Mediacorp’s audio brands](https://www.mediacorp.sg/corporate/brands/audio). Local copies retain the station artwork with trimmed margins.
+- Verified all logos load on staging, the Zaobao article link opens, and the row fits from 320 to 1440px. Staging backup: `~/healthtinity-backups/before-radio-logos-v8Dwg1/staging.tgz`.
+
 ## Full Level 1 course outline — 2 December 2026
 
 - Added the client’s complete 50-hour foundation course outline in English and Chinese, with learning outcomes, audience, teaching approach, format and venue. Register Your Interest selects Level 1 on the enquiry form.

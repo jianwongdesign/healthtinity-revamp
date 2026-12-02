@@ -2,16 +2,15 @@ import { site as siteEn, wa, topups, schedule, classCategory } from './data.mjs'
 import { terms, privacy } from './legal.mjs';
 import { assetVersion, esc, icon, initials, pageHero, contactFormActions, mobileCarouselControls } from './layout.mjs';
 import { t, ar, isZh, L, className } from './i18n.mjs';
-import { readFileSync } from 'node:fs';
 import { classPages, classPage } from './classes.mjs';
 import { academyPage } from './academy.mjs';
 import { bookingPage } from './booking.mjs';
 
-// Official Lianhe Zaobao logo (Wikipedia: File:Lianhe_Zaobao_new_logo.svg); mono by default, brand colours on hover
-const zaobaoLogo = readFileSync(new URL('./assets/img/press/zaobao.svg', import.meta.url), 'utf8')
-  .replace('<svg ', '<svg class="press__svg" role="img" aria-label="Lianhe Zaobao" ')
-  .replace(/fill="black"/g, 'fill="currentColor"')
-  .replace(/fill="(#A80034|#E90044)"/g, 'class="zb-brand" style="--c:$1" fill="currentColor"');
+const pressLogos = r => `<span class="press-logos">
+  <a href="${r}blog/yoga-for-better-sleep-in-singapore-healthtinity-featured-in-lianhe-zaobao/" aria-label="${t('Read the Lianhe Zaobao feature', '阅读《联合早报》报道')}"><img src="${ar(r)}assets/img/press/zaobao.svg" alt="Lianhe Zaobao" width="251" height="78"></a>
+  <img src="${ar(r)}assets/img/press/kiss92.svg" alt="Kiss92 FM" width="86" height="34">
+  <img src="${ar(r)}assets/img/press/love972.jpg" alt="LOVE 972" width="510" height="138">
+</span>`;
 
 const site = siteEn; // links, phone, address: same in both languages
 const money = (n) => n.toLocaleString('en-SG');
@@ -118,8 +117,7 @@ function home() {
     <div class="hero__copy">
       <div class="hero__tag">
         <span>${t('Featured in', '媒体报道')}</span>
-        <a class="hero__tag-logo" href="${r}blog/yoga-for-better-sleep-in-singapore-healthtinity-featured-in-lianhe-zaobao/" aria-label="${t('Read the Lianhe Zaobao feature', '阅读《联合早报》报道')}">${zaobaoLogo}</a>
-        <span>Kiss92</span><span>97.2FM</span>
+        ${pressLogos(r)}
       </div>
       <h1>${words.map((w, i) => `<span class="hero__word" style="--i:${i}">${w}</span>`).join(t(' ', ''))}</h1>
       <p class="hero__lead">${t('Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, taught in English and Mandarin and led by Dr Kai, Doctor of Osteopathy.', '在 Upper Thomson，与我们一起练习瑜伽、垫上普拉提，或体验瑜伽康复疗法。由整骨医学博士 Dr Kai 带领的导师团队，提供英语及华语教学。')}</p>
@@ -311,6 +309,7 @@ ${pageHero({ r, title: t('Stories, news &amp; <em>gentle wisdom</em>.', '故事�
       ${rest.map((p) => postCard(p, r)).join('')}
       <div class="press-card reveal">
         <h3>${t('In the media', '媒体报道')}</h3>
+        ${pressLogos(r)}
         <p class="muted">${t('Healthtinity shared gentle yoga practices for better sleep and relaxation in Lianhe Zaobao in September 2026. The studio has also been featured on Kiss92 and 97.2FM.', 'Healthtinity 于 2026 年 9 月在《联合早报》分享有助睡眠与放松的温和瑜伽练习，也曾受 Kiss92 和 97.2FM 电台报道。')}</p>
       </div>
     </div>

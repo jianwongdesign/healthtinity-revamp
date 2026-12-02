@@ -210,14 +210,15 @@ svg.fill { fill: currentColor; stroke: none; }
   color: var(--navy); font-family: var(--font-display); font-weight: 600; font-size: .9rem;
   transition: background .2s, border-color .2s;
 }
-.hero__tag-logo:hover { outline: 2px solid var(--blue-panel); }
-.hero__tag-logo { display: inline-flex; background: #fff; color: #111; border-radius: 999px; padding: 4px 12px; box-shadow: inset 0 0 0 1px var(--line); }
-.hero__tag-logo .press__svg { width: 74px; height: auto; display: block; }
-.hero__tag-logo .zb-brand { fill: var(--c); }
-@media (max-width: 400px) {
-  .hero__tag { gap: 7px; padding-inline: 8px; font-size: .8rem; }
-  .hero__tag-logo { padding-inline: 6px; }
-  .hero__tag-logo .press__svg { width: 62px; }
+.press-logos { display: inline-flex; align-items: center; gap: 12px; padding: 5px 10px; background: white; border-radius: 999px; }
+.press-logos a { display: block; border-radius: 4px; }
+.press-logos a:hover { outline: 2px solid var(--blue-panel); }
+.press-logos img { height: 23px; width: auto; max-width: none; display: block; }
+.press-card .press-logos { align-self: flex-start; margin-block: 4px 16px; }
+@media (max-width: 479px) {
+  .hero__tag { gap: 5px; padding-inline: 7px; font-size: .8rem; }
+  .press-logos { gap: 7px; padding-inline: 6px; }
+  .press-logos img { height: 18px; }
 }
 
 /* The reel: tilted class photos drifting right across the studio floor */
