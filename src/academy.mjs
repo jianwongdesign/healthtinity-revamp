@@ -38,13 +38,38 @@ export function academyPage() {
   const r = '../';
   const yoga = courses();
   const rehab = { id: 'yoga-rehab-level-1', title: t('50-Hour Yoga Rehab Therapy – Level 1', '50 小时瑜伽康复训练（一级）') };
+  const learningOutcomes = [
+    t('Applied anatomy and biomechanics', '应用解剖学与生物力学'),
+    t('Understanding posture and movement patterns', '理解姿势与动作模式'),
+    t('Fundamentals of functional movement', '功能性动作基础'),
+    t('Understanding common musculoskeletal conditions', '认识常见的肌肉骨骼问题'),
+    t('Movement screening and observation', '动作筛查与观察'),
+    t('Yoga modifications and therapeutic applications', '瑜伽体式调整及其在康复练习中的应用'),
+    t('Mobility, stability and muscular activation', '活动度、稳定性与肌肉激活'),
+    t('Safe hands-on adjustments and corrections', '安全的手法辅助与动作纠正'),
+    t('Designing personalised movement programmes', '设计个性化运动方案'),
+    t('Practical case studies and teaching applications', '案例研习与教学应用'),
+  ];
+  const participants = [
+    t('Certified yoga instructors looking to advance their teaching skills', '希望提升教学能力的持证瑜伽导师'),
+    t('Pilates instructors and fitness professionals', '普拉提导师与健身专业人士'),
+    t('Personal trainers and movement coaches', '私人教练与运动指导员'),
+    t('Wellness professionals', '健康与身心保健领域的从业者'),
+    t('Yoga practitioners interested in deepening their understanding of anatomy and therapeutic movement', '希望深入了解解剖学与康复运动的瑜伽练习者'),
+  ];
+  const trainingFeatures = [
+    [t('Physio-Informed Approach', '借鉴物理治疗知识'), t('Bridging yoga with functional anatomy, biomechanics and rehabilitation principles.', '将瑜伽与功能解剖学、生物力学及康复训练原则结合。')],
+    [t('Practical, Hands-On Learning', '注重实操'), t('Develop practical skills beyond textbook knowledge through guided movement exercises and case-based learning.', '通过导师带领的动作练习与案例学习，将书本知识转化为实操技能。')],
+    [t('Small Group Learning', '小班学习'), t('A personalised learning environment with individual guidance and feedback.', '在小班环境中获得个性化指导与反馈。')],
+    [t('Real-World Applications', '实际应用'), t('Learn how to adapt movement practices to accommodate different physical abilities, mobility restrictions and individual needs.', '学习根据不同的体能、活动限制与个人需要调整练习。')],
+  ];
   const all = [...yoga, rehab];
   const photos = [
     ['workshop-demonstration.webp', t('Therapy workshop demonstration', '理疗工作坊动作示范'), t('Participants observe a seated movement demonstration on the studio floor', '学员围坐在工作室内观看动作示范')],
     ['workshop-practice.webp', t('Putting theory into practice', '将理论用于练习'), t('Participants practise in pairs around the studio during a therapy workshop', '理疗工作坊学员在工作室内分组练习')],
     ['academy-graduates.webp', t('Academy graduates', '学院毕业学员'), t('Five graduates pose together at the studio', '五位毕业学员在工作室合影')],
   ];
-  const enquire = c => `<a class="btn btn--primary" href="#academy-enquiry" data-course-enquiry="${esc(c.title)}">${t('Enquire about this course', '咨询此课程')} ${icon.arrow}</a>`;
+  const enquire = (c, label = t('Enquire about this course', '咨询此课程')) => `<a class="btn btn--primary" href="#academy-enquiry" data-course-enquiry="${esc(c.title)}">${label} ${icon.arrow}</a>`;
   const facts = c => `<dl class="academy-facts"><div><dt>${t('Previously listed fee', '原公布学费')}</dt><dd>S$${c.fee}</dd></div><div><dt>${t('Listed duration', '原公布课时安排')}</dt><dd>${c.duration}</dd></div></dl>`;
   return {
     path: 'academy/', active: 'academy', title: t('Training & Education — Healthtinity Academy', '培训与进修 — Healthtinity 学院'),
@@ -78,12 +103,33 @@ ${pageHero({ r, title: t('Training &amp; Education', '培训与进修'), lead: t
       <p class="eyebrow">${t('Foundation · 50-Hour Professional Training Programme', '基础课程 · 50 小时专业培训')}</p>
       <h2 id="rehab-course-title">${t('Yoga Rehab Therapy – Level 1', '瑜伽康复训练（一级）')}</h2>
       <p class="lead">${t('Beyond Yoga. Understanding Movement. Restoring Function.', '超越体式，理解动作，恢复功能。')}</p>
+      <h3>${t('Course Information', '课程信息')}</h3>
+      <dl class="rehab-course-facts">
+        <dt>${t('Programme', '课程')}</dt><dd>${t('Yoga Rehab Therapy – Level 1', '瑜伽康复训练（一级）')}</dd>
+        <dt>${t('Duration', '时数')}</dt><dd>${t('50 hours', '50 小时')}</dd>
+        <dt>${t('Format', '形式')}</dt><dd>${t('Theory and practical training', '理论学习与实操训练')}</dd>
+        <dt>${t('Venue', '地点')}</dt><dd>${t('Healthtinity, Upper Thomson, Singapore', 'Healthtinity，新加坡 Upper Thomson')}</dd>
+      </dl>
     </div>
     <div>
       <p>${t('Discover a more purposeful approach to yoga through anatomy, functional movement and rehabilitation principles.', '通过解剖学、功能性动作及康复训练原则，学习更有针对性的瑜伽练习方法。')}</p>
       <p>${t('At Healthtinity, we believe that yoga goes beyond flexibility, strength and physical postures. It is also a powerful movement practice that can support physical recovery, improve movement quality and promote long-term well-being.', '在 Healthtinity，我们相信瑜伽的意义不止于柔韧性、力量与体式。作为一种运动练习，瑜伽也能支持身体恢复、改善动作质量，并促进长期身心健康。')}</p>
-      <p>${t('Drawing on our experience in physio-informed yoga rehabilitation since 2019, this course bridges traditional yoga practices with modern movement science. Learn to adapt movement coaching to people with different abilities and movement limitations.', '本课程结合我们自 2019 年以来借鉴物理治疗知识开展瑜伽康复练习的经验，将传统瑜伽与现代运动科学相结合，帮助您根据练习者不同的能力和动作限制调整指导方式。')}</p>
-      <div class="actions">${enquire(rehab)}</div>
+      <p>${t('Drawing on our experience in physio-informed yoga rehabilitation since 2019, this course bridges traditional yoga practices with modern movement science, providing participants with practical knowledge and skills to work with individuals of varying physical abilities and movement limitations.', '本课程结合我们自 2019 年以来借鉴物理治疗知识开展瑜伽康复练习的经验，将传统瑜伽与现代运动科学相结合，帮助您根据练习者不同的能力和动作限制调整指导方式。')}</p>
+      <div class="rehab-course-outline">
+        <details class="academy-outline"><summary>${t('What You Will Learn', '您将学到什么')}</summary>
+          <ul>${learningOutcomes.map(item => `<li>${item}</li>`).join('')}</ul>
+        </details>
+        <details class="academy-outline"><summary>${t('Who Is This Course For?', '这门课适合谁？')}</summary>
+          <ul>${participants.map(item => `<li>${item}</li>`).join('')}</ul>
+        </details>
+        <details class="academy-outline"><summary>${t('Why Train With Healthtinity?', '为什么选择 Healthtinity？')}</summary>
+          ${trainingFeatures.map(([heading, text]) => `<h4>${heading}</h4><p>${text}</p>`).join('')}
+        </details>
+      </div>
+      <h3>${t('Move Beyond Conventional Teaching', '拓展传统教学方式')}</h3>
+      <p>${t('Develop the knowledge, confidence and practical skills to teach movement with greater understanding, precision and purpose.', '掌握相关知识与实操技能，建立信心，以更深入的理解、更精准的指导与更清晰的目标开展运动教学。')}</p>
+      <p>${t('Take the next step in your professional movement education journey.', '迈出运动教育专业进修的下一步。')}</p>
+      <div class="actions">${enquire(rehab, t('Register Your Interest', '登记课程意向'))}</div>
     </div>
   </div>
 </section>

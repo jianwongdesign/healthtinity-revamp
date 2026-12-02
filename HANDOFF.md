@@ -1,5 +1,10 @@
 # Healthtinity Hostinger staging
 
+## Full Level 1 course outline — 2 December 2026
+
+- Added the client’s complete 50-hour foundation course outline in English and Chinese, with learning outcomes, audience, teaching approach, format and venue. Register Your Interest selects Level 1 on the enquiry form.
+- Verified expandable sections and course selection on staging at 320, 768 and 1440px. Rechecked the FAQ, schedule, About and pricing pages in both languages and compared the public Rezerv catalogue again. Staging backup: `~/healthtinity-backups/before-course-outline-2BTywd/staging.tgz`.
+
 ## Registration, media and corporate clients — 2 December 2026
 
 - Healthtinity confirmed on 1 December that registration in HT Life immediately credits a new account with one complimentary group class. The bilingual December banner and popup explain the automatic credit and direct customers to the app to register and book. This is client confirmation. The website check covered the copy and store handoffs; it did not create a member account. The cancellation settings and separate S$60 follow-up pack still need an operational check before migration.

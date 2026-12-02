@@ -982,6 +982,12 @@ html:lang(zh-Hans) .marquee__track { letter-spacing: .04em; }
 .academy-facts > div + div { border-left: 1px solid var(--line); padding-left: 16px; }
 .academy-facts dt { color: var(--navy-soft); font-size: .85rem; }
 .academy-facts dd { margin: 6px 0 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+.rehab-course-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 12px 0 0; }
+.rehab-course-facts dt { font-weight: 600; }
+.rehab-course-facts dd { margin: 0; }
+.rehab-course-outline { margin-block: 20px 28px; }
+.rehab-course-outline details + details { border-top: 0; }
+.rehab-course-outline ul { padding-inline-start: 1.3em; margin: 0 0 18px; }
 .academy-outline { border-block: 1px solid var(--line); }
 .academy-outline summary { cursor: pointer; padding-block: 16px; color: var(--blue-text); font-weight: 600; }
 .academy-outline h4 { margin: 20px 0 8px; }
