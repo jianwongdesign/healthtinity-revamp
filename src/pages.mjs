@@ -25,6 +25,20 @@ const teamGroup = r => `<figure class="team-group">
   <figcaption>${t('The Healthtinity instructor team', 'Healthtinity 导师团队')}</figcaption>
 </figure>`;
 
+function homeTeamCollage(r) {
+  const featured = ['hasita-j', 'daniel-ding', 'jade-lim', 'angie-choo'];
+  const coaches = L.team().filter(m => m.photo && featured.includes(m.slug));
+  return `<div class="team-collage">
+    ${teamGroup(r)}
+    <div class="team-collage__portraits">
+      ${coaches.map(m => `<a class="team-collage__portrait" href="${r}team/${m.slug}/">
+        <img src="${ar(r)}${teamPhoto(m.photo)}" alt="" loading="lazy" width="560" height="560">
+        <span>${esc(m.name)} ${icon.arrow}</span>
+      </a>`).join('')}
+    </div>
+  </div>`;
+}
+
 const faqList = (items) => `
 <div class="faq">
   ${items.map(([q, a, target]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}${target === 'download' ? ` <a href="#download">${t('Get the HT Life app', '下载 HT Life 应用程序')}</a>` : ''}</p></details>`).join('\n  ')}
@@ -185,7 +199,7 @@ function home() {
       <div><h2>${t('Meet the people behind your practice.', '认识陪伴您练习的团队。')}</h2>
       <p class="lead">${t('Get to know our studio and the instructors who guide every class.', '了解我们的工作室，以及每堂课背后用心指导的导师。')}</p></div>
     </div>
-    ${teamGroup(r)}
+    ${homeTeamCollage(r)}
     <div class="actions actions--center">
       <a class="btn btn--primary" href="${r}about-us/">${t('About Us', '关于我们')} ${icon.arrow}</a>
       <a class="btn btn--ghost" href="${r}team/">${t('Meet the Instructors', '认识导师团队')} ${icon.arrow}</a>

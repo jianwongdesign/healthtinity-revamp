@@ -1,5 +1,10 @@
 # Healthtinity Hostinger staging
 
+## Homepage team collage — 7 December 2026
+
+- The group photo fills the homepage content width. Portraits of Hasita J, Daniel Ding, Jade Lim and Angie Choo link to their profiles in the current language. The portraits form one row on tablet and desktop and two rows on phones.
+- Checked five images and four profile destinations on English and Chinese staging, with layout checks at 320, 390, 768 and 1440px. Staging backup is in `~/healthtinity-backups/before-team-collage-Knq1KS/`.
+
 ## Starter Pack and studio photography — 7 December 2026
 
 - The client corrected the usual price of the five-class offer to S$165. The December banner and popup now show S$60 and a saving of S$105 in both languages. The S$22 Starter Pack wallet benefit has ended. Home and Packages use the corrected benefits.
