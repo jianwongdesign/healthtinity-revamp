@@ -1,5 +1,11 @@
 # Healthtinity Hostinger staging
 
+## Starter Pack and studio photography — 7 December 2026
+
+- The client corrected the usual price of the five-class offer to S$165. The December banner and popup now show S$60 and a saving of S$105 in both languages. The S$22 Starter Pack wallet benefit has ended. Home and Packages use the corrected benefits.
+- The Yoga card, class page, reel and bilingual share artwork use the supplied DSC09632.jpg.jpeg. The homepage background uses Studio room.jpg, with a portrait version for phones. Private coaching uses frozen shoulder 4.jpg from the client's 1:1 Coaching / Rehab folder. The older separate Pilates and conditioning images also have real replacements from Mat Pilates.jpg and Tone & Sculpt.HEIC. The existing Mat Pilates & Conditioning and Therapy & Stretch photos already match Mat Pilates2.jpg and hero banner1.jpg from the client.
+- Staging backup of the site, campaign metadata and seed is in `~/healthtinity-backups/before-pricing-photos-wVDS8e/`. The client manages fulfilment in HT Life and Rezerv.
+
 ## Radio feature logos — 2 December 2026
 
 - English and Chinese Home and Articles show the three outlet logos together. The Kiss92 artwork comes from [SPH Audio](https://audio.sph.com.sg/kiss92/), and the LOVE 972 artwork comes from [Mediacorp’s audio brands](https://www.mediacorp.sg/corporate/brands/audio). Local copies retain the station artwork with trimmed margins.

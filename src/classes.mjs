@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { t, isZh, ar } from './i18n.mjs';
-import { esc, icon } from './layout.mjs';
+import { esc, icon, photoUrl } from './layout.mjs';
 import { wa } from './data.mjs';
 
 export const classPages = JSON.parse(readFileSync(new URL('../wordpress/healthtinity-classes/defaults.json', import.meta.url), 'utf8'));
@@ -29,7 +29,7 @@ export function classPage(c) {
         ${c.category === 'private' ? '' : `<a class="btn btn--outline-light" href="${enquiry}">${t('Help me choose', '帮我选择课程')}</a>`}
       </div>
     </div>
-    <img class="class-hero__image" data-class-image src="${ar(r)}assets/img/${c.image}" alt="${esc(title)}" width="1200" height="900">
+    <img class="class-hero__image" data-class-image src="${ar(r)}${photoUrl(c.image)}" alt="${esc(title)}" width="1200" height="900">
   </section>
   <nav class="class-nav container" aria-label="${t('Explore classes', '浏览课程')}">
     ${classPages.map(item => `<a href="../${item.slug}/"${item.slug === c.slug ? ' aria-current="page"' : ''}>${esc(classLabel(item))}</a>`).join('')}

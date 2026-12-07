@@ -26,7 +26,7 @@ export const zhCategories = {
 // Pricing (same order as data.mjs)
 // ---------------------------------------------------------------------
 export const zhPackages = [
-  { name: '新会员体验配套', sub: 'HT Life 应用专享 · 5 堂团体课', credits: '5 堂课程额度', validity: '自购买日起 30 天内有效', perks: ['新会员的最佳第一步', '在 HT Life 应用程序购买，额外获得 $22 HT 钱包额度'], badge: '新会员' },
+  { name: '新会员体验配套', sub: 'HT Life 应用专享 · 5 堂团体课', credits: '5 堂课程额度', validity: '自购买日起 30 天内有效', perks: ['新会员的最佳第一步'], badge: '新会员' },
   { name: '5 堂课程配套', credits: '5 堂课程额度', validity: '自购买日起 30 天内有效' },
   { name: '8 堂课程配套', credits: '8 堂课程额度', validity: '自购买日起 40 天内有效' },
   { name: '15 堂课程配套', sub: '2026 年终假期优惠', credits: '15 堂课程额度', validity: '自购买日起 4 个月内有效', perks: ['假期限定优惠'], badge: '假期优惠' },

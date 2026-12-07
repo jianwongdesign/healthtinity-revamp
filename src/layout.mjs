@@ -6,6 +6,7 @@ import { classPages, classLabel } from './classes.mjs';
 
 // Content hash per asset, so each deploy busts browser/CDN caches when a file changes
 export const assetVersion = (f) => createHash('md5').update(readFileSync(new URL(`./assets/${f}`, import.meta.url))).digest('hex').slice(0, 8);
+export const photoUrl = file => `assets/img/${file}?v=${assetVersion('img/' + file)}`;
 const ver = { css: assetVersion('css/styles.css'), js: assetVersion('js/main.js'), promos: assetVersion('js/promotions.js'), classes: assetVersion('js/classes.js'), booking: assetVersion('js/booking.js') };
 const promotionsApi = process.env.PROMOTIONS_API ?? (process.env.STAGING === '1'
   ? '/index.php?rest_route=/healthtinity/v1/promotions'
@@ -80,7 +81,7 @@ export function layout({ path = '', title, description, body, active = '', schem
   const share = {
     title: og.title || fullTitle,
     description: og.description || description,
-    image: abs(og.image || `assets/img/og/share-${t('en', 'zh')}.jpg`),
+    image: abs(og.image || photoUrl(`og/share-${t('en', 'zh')}.jpg`)),
     width: og.width || 1200,
     height: og.height || 630,
     alt: og.alt || t('Healthtinity: coaches who know your name. Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, Singapore.', 'Healthtinity：用心指导，陪您一起进步。新加坡 Upper Thomson 的瑜伽、垫上普拉提与瑜伽康复疗法。'),

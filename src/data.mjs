@@ -59,7 +59,7 @@ export const packages = [
     price: 60,
     credits: '5 class credits',
     validity: 'Valid for 30 days from date of purchase',
-    perks: ['Perfect first step for new members', 'Bonus $22 HT Wallet credit when you buy in the HT Life app'],
+    perks: ['Perfect first step for new members'],
     badge: 'New members',
   },
   {

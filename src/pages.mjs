@@ -1,6 +1,6 @@
 import { site as siteEn, wa, topups, schedule, classCategory } from './data.mjs';
 import { terms, privacy } from './legal.mjs';
-import { assetVersion, esc, icon, initials, pageHero, contactFormActions, mobileCarouselControls } from './layout.mjs';
+import { photoUrl, esc, icon, initials, pageHero, contactFormActions, mobileCarouselControls } from './layout.mjs';
 import { t, ar, isZh, L, className } from './i18n.mjs';
 import { classPages, classPage } from './classes.mjs';
 import { academyPage } from './academy.mjs';
@@ -14,7 +14,7 @@ const pressLogos = r => `<span class="press-logos">
 
 const site = siteEn; // links, phone, address: same in both languages
 const money = (n) => n.toLocaleString('en-SG');
-const teamPhoto = (file) => `assets/img/team/${file}?v=${assetVersion('img/team/' + file)}`;
+const teamPhoto = (file) => photoUrl('team/' + file);
 const avatar = (m, r, cls = '') =>
   m.photo
     ? `<img class="${cls}" src="${ar(r)}${teamPhoto(m.photo)}" alt="${esc(m.name)}" loading="lazy" width="560" height="560">`
@@ -72,7 +72,7 @@ const topupBlock = () => `
 </div>`;
 
 const classTypes = () => [
-  ['yoga', t('Yoga', '瑜伽'), t('Hatha, Vinyasa, Ashtanga, Wheel Yoga, Yin &amp; Restore, and Hot &amp; Warm flows.', '哈他、流瑜伽、阿斯汤加、瑜伽轮、阴瑜伽与修复，以及热瑜伽与温热流瑜伽。'), 'class-yoga.jpg', t('A small group class holding warrior two pose', '小班瑜伽课正在练习战士二式')],
+  ['yoga', t('Yoga', '瑜伽'), t('Hatha, Vinyasa, Ashtanga, Wheel Yoga, Yin &amp; Restore, and Hot &amp; Warm flows.', '哈他、流瑜伽、阿斯汤加、瑜伽轮、阴瑜伽与修复，以及热瑜伽与温热流瑜伽。'), 'class-yoga.jpg', t('A Healthtinity yoga class practising lunges with arms raised', 'Healthtinity 瑜伽班学员双臂上举，练习弓步')],
   ['pilates', t('Mat Pilates &amp; Conditioning', '垫上普拉提与体能训练'), t('Build core stability with Mat Pilates or try Barre-inspired Tone &amp; Sculpt.', '通过垫上普拉提增强核心稳定性，或体验融合芭蕾动作的紧致塑形课。'), 'pilates-conditioning.jpg', t('A Healthtinity class holding light weights overhead in a wide squat', '团体课学员宽距下蹲，双手将轻哑铃举过头顶')],
   ['therapy', t('Therapy &amp; Stretch', '理疗伸展'), t('Mobility, Full Body Stretch, Myofascial Release and Upper Body Stretch.', '关节灵活、全身伸展、筋膜放松与上半身伸展。'), 'hero.jpg', t('A Healthtinity therapy and stretch group class', 'Healthtinity 理疗伸展团体课')],
 ];
@@ -87,10 +87,10 @@ function home() {
   const membershipsRecurring = L.membershipsRecurring();
   // Class photos for the hero reel. Repeated so the loop is wide enough on large screens.
   const reelBase = [
-    ['yoga', t('Yoga', '瑜伽'), 'class-yoga.jpg', t('A small group yoga class holding warrior two', '小班瑜伽课正在练习战士二式')],
+    ['yoga', t('Yoga', '瑜伽'), 'class-yoga.jpg', t('A Healthtinity yoga class practising lunges with arms raised', 'Healthtinity 瑜伽班学员双臂上举，练习弓步')],
     ['mat-pilates', t('Mat Pilates &amp; Conditioning', '垫上普拉提与体能训练'), 'pilates-conditioning.jpg', t('A Healthtinity class holding light weights overhead in a wide squat', '团体课学员宽距下蹲，双手将轻哑铃举过头顶')],
     ['therapy-stretch', t('Therapy &amp; Stretch', '理疗伸展'), 'hero.jpg', t('A therapy and stretch class easing into a knee hug', '理疗伸展课学员抱膝放松')],
-    ['private-1-to-1', t('Private 1:1', '私人一对一'), 'hero-coach.jpg', t('A coach guiding a seated side stretch', '导师指导坐姿侧伸展')],
+    ['private-1-to-1', t('Private 1:1', '私人一对一'), 'hero-coach.jpg', t('A participant practising an arm movement in front of the studio mirror', '学员在工作室镜子前练习手臂动作')],
   ];
   const reel = [...reelBase, ...reelBase];
   // Headline split into words (EN) or phrases (ZH) for the staggered rise
@@ -112,7 +112,10 @@ function home() {
     })}</script>`,
     body: `
 <section class="hero">
-  <img class="hero__bg" src="${A}assets/img/hero-studio.jpg" srcset="${A}assets/img/hero-studio-1200.jpg 1200w, ${A}assets/img/hero-studio.jpg 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high">
+  <picture>
+    <source media="(max-width: 640px)" srcset="${A}${photoUrl('hero-studio-mobile.jpg')}">
+    <img class="hero__bg" src="${A}${photoUrl('hero-studio.jpg')}" srcset="${A}${photoUrl('hero-studio-1200.jpg')} 1200w, ${A}${photoUrl('hero-studio.jpg')} 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high">
+  </picture>
   <div class="hero__panel">
     <div class="hero__copy">
       <div class="hero__tag">
@@ -128,7 +131,7 @@ function home() {
     </div>
     <div class="reel">
       <div class="reel__track">
-        ${[...reel, ...reel].map(([c, label, img, alt], i) => { const dup = i >= reelBase.length; return `<a class="reel__card" href="${r}classes/${c}/"${dup ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${A}assets/img/hero-reel/${img}" alt="${dup ? '' : alt}" width="480" height="640"${i < 3 ? ' fetchpriority="high"' : ''}><span class="reel__name">${label}</span></a>`; }).join('')}
+        ${[...reel, ...reel].map(([c, label, img, alt], i) => { const dup = i >= reelBase.length; return `<a class="reel__card" href="${r}classes/${c}/"${dup ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${A}${photoUrl('hero-reel/' + img)}" alt="${dup ? '' : alt}" width="480" height="640"${i < 3 ? ' fetchpriority="high"' : ''}><span class="reel__name">${label}</span></a>`; }).join('')}
       </div>
     </div>
   </div>
@@ -155,7 +158,6 @@ function home() {
         </ol>
         <ul class="stamp__perks">
           <li>${icon.check} <span>${t('Any group class: Yoga, Mat Pilates &amp; Conditioning, or Therapy &amp; Stretch', '任何团体课：瑜伽、垫上普拉提与体能训练、理疗伸展')}</span></li>
-          <li>${icon.check} <span>${t('Plus <strong>$22 credit</strong> in your Healthtinity Wallet', '另送 <strong>$22 额度</strong>存入 Healthtinity 钱包')}</span></li>
           <li>${icon.check} <span>${t('Book in the HT Life app, up to 7 days ahead', '在 HT Life 应用程序预约，最多可提前 7 天')}</span></li>
         </ul>
         <div class="actions">
@@ -202,7 +204,7 @@ function home() {
     </div>
     <div class="tiles mobile-carousel" id="home-class-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Explore class categories', '浏览课程类别')}">
       ${classTypes().map(([c, title, d, img, alt]) => `<a class="tile reveal" href="${r}classes/${classPages.find(item => item.category === c).slug}/">
-        <div class="tile__img"><img src="${A}assets/img/${img}" alt="${alt}" loading="lazy" width="1200" height="900">${c === 'therapy' ? `<span class="tag">${t('Most loved', '最受欢迎')}</span>` : ''}</div>
+        <div class="tile__img"><img src="${A}${photoUrl(img)}" alt="${alt}" loading="lazy" width="1200" height="900">${c === 'therapy' ? `<span class="tag">${t('Most loved', '最受欢迎')}</span>` : ''}</div>
         <div class="tile__body"><h3>${title} ${icon.arrow}</h3><p>${d}</p></div>
       </a>`).join('')}
     </div>
@@ -518,7 +520,7 @@ ${pageHero({ r, title: t('Class <em>packages</em>.', '课程<em>配套</em>。')
     <div class="compare reveal">
       <h2>${t('Which option is right for <em>me</em>?', '哪个方案<em>适合我</em>？')}</h2>
       <div class="compare__grid">
-        <div><h3>${t('Just starting out', '刚开始练习')}</h3><p>${t('Try the <strong>Starter Pack</strong>: 5 classes in 30 days for $60, plus $22 wallet credit in the HT Life app.', '试试<strong>新会员体验配套</strong>：30 天内 5 堂课只需 $60，另送 $22 HT Life 钱包额度。')}</p></div>
+        <div><h3>${t('Just starting out', '刚开始练习')}</h3><p>${t('Try the <strong>Starter Pack</strong>: 5 classes in 30 days for $60 in the HT Life app.', '试试<strong>新会员体验配套</strong>：30 天内 5 堂课只需 $60，可在 HT Life 应用程序内购买。')}</p></div>
         <div><h3>${t('Coming 1–2× a week', '每周来 1–2 次')}</h3><p>${t('A <strong>class pack</strong> gives you bonus classes and flexible validity from your first booking.', '<strong>课程配套</strong>附赠额外课程，有效期从首次预约起计算，更灵活。')}</p></div>
         <div><h3>${t('Coming 3×+ a week', '每周来 3 次以上')}</h3><p>${t(`Go <strong>unlimited</strong> with a <a href="${r}membership/">membership</a>, from $162/month.`, `选择<a href="${r}membership/">会员方案</a>，<strong>无限上课</strong>，每月 $162 起。`)}</p></div>
         <div><h3>${t('Prefer no commitment', '不想有任何承诺')}</h3><p>${t('<strong>Top Up &amp; Flow</strong>: load your wallet, get bonus credit and book as you go.', '<strong>储值随心练</strong>：为钱包储值，获赠额外额度，想上就预约。')}</p></div>
