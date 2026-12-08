@@ -445,9 +445,9 @@ function teamMember(m) {
       <div class="profile__photo reveal">${avatar(m, r, 'profile__img')}</div>
       <div class="profile__copy reveal">
         <p class="role">${esc(m.role)}</p>
-        <h1>${esc(m.name)}</h1>
-        ${m.headline ? `<p class="lead">${esc(m.headline)}</p>` : `<p class="lead">${esc(m.skills)}</p>`}
-        <p class="profile__skills"><strong>${t('Skilled in', '专长')}</strong> ${esc(m.skills)}</p>
+        <h1>${esc(m.name)}</h1>${m.headline ? `
+        <p class="lead">${esc(m.headline)}</p>` : ''}${m.skills ? `
+        <p class="profile__skills"><strong>${t('Skilled in', '专长')}</strong> ${esc(m.skills)}</p>` : ''}
         <div class="actions">
           <a class="btn btn--primary" href="${site.links.schedule}">${t('Book a class', '预约课程')}</a>
           <a class="btn btn--ghost" href="${wa(t(`Hi Healthtinity! I'd like to enquire about a private session with ${m.name}.`, `您好 Healthtinity！我想咨询与 ${m.name} 的私人课程。`))}" target="_blank" rel="noopener" aria-label="${t('Enquire about 1:1', '咨询一对一课程')}"><span class="desktop-label">${t('Enquire about 1:1', '咨询一对一课程')}</span><span class="mobile-label">${t('Private 1:1', '私人课程')}</span></a>
@@ -462,11 +462,11 @@ function teamMember(m) {
       <h2>${t('Bio', '简介')}</h2>
       ${m.bio.map((p) => `<p>${esc(p)}</p>`).join('\n')}
       ${m.quote ? `<blockquote>${t('“', '「')}${esc(m.quote)}${t('”', '」')}<cite>— ${esc(first)}</cite></blockquote>` : ''}
-    </div>
+    </div>${m.specialties?.length || coachClasses.length ? `
     <aside class="profile-aside">
       ${m.specialties ? `<div class="aside-card"><h3>${t('Specialties', '专长领域')}</h3><ul class="checklist checklist--sm">${m.specialties.map((s) => `<li>${icon.check} ${esc(s)}</li>`).join('')}</ul></div>` : ''}
       ${coachClasses.length ? `<div class="aside-card"><h3>${t('Weekly classes', '每周课程')}</h3><ul class="mini-sched">${coachClasses.map((c) => `<li><span>${L.day(c.d)} · ${c.time}</span>${esc(className(c.name).name.replace(/^Therapy:\s*/, t('Therapy: ', '')))}</li>`).join('')}</ul><a class="arrow-link" href="${r}timetable/">${t('Full schedule', '完整课表')} ${icon.arrow}</a></div>` : ''}
-    </aside>
+    </aside>` : ''}
   </div>
 </section>
 <section class="section section--sand">

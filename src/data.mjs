@@ -258,7 +258,6 @@ export const team = [
     slug: 'pei-qing-yeo',
     name: 'Pei Qing Yeo',
     role: 'Yoga & Mat Pilates Instructor',
-    skills: 'Yoga & Mat Pilates Teacher',
     photo: 'pei-qing-yeo.jpg',
     bio: [
       'Pei Qing is a dedicated Yoga and Mat Pilates instructor who believes movement should be accessible, enjoyable, and empowering for everyone. Fluent in both English and Mandarin, she creates a warm and welcoming environment where students of all backgrounds can practise with confidence.',
