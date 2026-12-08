@@ -11,7 +11,10 @@ import { SITE_URL } from '../src/data.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const staging = process.env.STAGING === '1';
-const out = join(root, staging ? '.staging-build' : 'docs');
+const production = process.env.PRODUCTION === '1';
+if (production && staging) throw new Error('Choose one build target.');
+const out = join(root, production ? '.production-build' : staging ? '.staging-build' : 'docs');
+const publicUrls = [];
 const BASE = process.env.BASE || '/healthtinity-revamp/';
 if (staging && (!process.env.SITE_URL || !process.env.BASE)) {
   throw new Error('Staging requires SITE_URL and BASE (both ending in /).');
@@ -39,6 +42,7 @@ for (const [lang, prefix] of [['en', ''], ['zh', 'zh']]) {
   <meta http-equiv="refresh" content="0;url=${page.redirect}">
   <script>location.replace(${JSON.stringify(page.redirect)})</script>
 </head><body><a href="${page.redirect}">${page.title || (lang === 'zh' ? '查看联系方式、地图与路线' : 'View contact details, map and directions')}</a></body></html>` : layout(page);
+    if (production && !page.redirect && !page.file) publicUrls.push(new URL((prefix ? prefix + '/' : '') + page.path, SITE_URL).href);
     if (staging) html = html.replace('<head>', '<head>\n  <meta name="robots" content="noindex, nofollow, noarchive">');
     if (page.file === '404.html') html = html.replace('<head>', `<head>\n  <base href="${BASE}">`);
     const file = join(out, prefix, page.file || join(page.path, 'index.html'));
@@ -49,6 +53,11 @@ for (const [lang, prefix] of [['en', ''], ['zh', 'zh']]) {
 }
 setLang('en');
 await writeFile(join(out, '.nojekyll'), '');
+if (production) {
+  const urls = publicUrls.map(url => `  <url><loc>${url}</loc></url>`).join('\n');
+  await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  await writeFile(join(out, 'robots.txt'), `User-agent: *\nDisallow: /staging/\nDisallow: /wp-admin/\nSitemap: ${SITE_URL}sitemap.xml\n`);
+}
 if (staging) {
   await writeFile(join(out, '.htaccess'), `Options -Indexes
 DirectoryIndex index.html
@@ -63,4 +72,4 @@ ErrorDocument 404 ${BASE}404.html
 `);
   await writeFile(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 }
-console.log(`Built ${count} pages → ${staging ? '.staging-build' : 'docs'}/`);
+console.log(`Built ${count} pages → ${production ? '.production-build' : staging ? '.staging-build' : 'docs'}/`);

@@ -1,6 +1,6 @@
 # Healthtinity: Website Revamp
 
-**Migration status (24 Nov 2026): HOLD.** See [current readiness audit](reports/MIGRATION-READINESS-2026-11-24.md). Older descriptions below are historical and are not evidence of working checkout or production readiness.
+**Migration status (8 December 2026).** The release is installed at the Hostinger web root. Public DNS still serves Rezerv. See the [cutover handoff](HANDOFF.md) for HTTPS status, DNS records and rollback. The [November audit](reports/MIGRATION-READINESS-2026-11-24.md) is historical.
 
 A full redesign of [healthtinity.com](https://healthtinity.com), Singapore's first boutique Yoga, Pilates & Rehab Therapy studio at Upper Thomson.
 
@@ -75,7 +75,7 @@ scripts/build.mjs # static site generator
 docs/             # built site (served by GitHub Pages)
 ```
 
-**At launch on healthtinity.com:** change `BOOK` in `src/data.mjs` to the booking subdomain (e.g. `https://book.healthtinity.com`) and build with `BASE=/ SITE_URL=https://healthtinity.com/ npm run build`. `SITE_URL` sets the full addresses used in link previews (Open Graph) and canonical tags.
+**Production build.** Run `npm run build:production` to generate `.production-build/` with root-domain canonical URLs, the Rezerv booking subdomain, same-origin WordPress feeds, robots.txt and sitemap.xml. The GitHub Pages and staging builds have separate output directories.
 
 **Link previews:** share text lives in each page's `og` field in `src/pages.mjs` (both languages). Default share cards are `src/assets/img/og/share-en.jpg` and `share-zh.jpg` (1200×630); coach pages use the coach photo.
 

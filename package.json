@@ -6,6 +6,7 @@
   "description": "Healthtinity website revamp: static site generator (no dependencies)",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:production": "PRODUCTION=1 BASE=/ SITE_URL=https://healthtinity.com/ BOOKING_URL=https://book.healthtinity.com PROMOTIONS_API=/index.php?rest_route=/healthtinity/v1/promotions CLASSES_API=/index.php?rest_route=/healthtinity/v1/classes/ node scripts/build.mjs",
     "dev": "node scripts/build.mjs && python3 -m http.server 4321 --directory docs"
   }
 }

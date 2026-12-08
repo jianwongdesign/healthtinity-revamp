@@ -1,5 +1,14 @@
 # Healthtinity Hostinger staging
 
+## Main-domain cutover — 8 December 2026
+
+The redesigned site is installed at the Hostinger web root. DNS still points visitors to Rezerv. Both main-domain SNI handshakes against the Hostinger origin failed before the switch. The temporary Hostinger hostname serves the release over HTTPS.
+
+- Build with `npm run build:production`. Upload the contents of `.production-build/` to `domains/healthtinity.com/public_html/` without deleting existing WordPress or staging files. The root hosting rules include `scripts/production-htaccess.conf` above the existing WordPress block. Use the same release for subsequent uploads.
+- Checked all 60 canonical English and Chinese marketing pages directly against the origin using the real Host header. Their HTTP responses matched the production build. Verified root and Chinese booking links, the sitemap, robots, 404, legacy article and package redirects, WordPress login, class and promotion feeds, and staging noindex. The branded Rezerv package catalogue opens its login form. No member transaction was performed.
+- When the HTTPS cutover is agreed, use Wix DNS. The root A record is currently `3.0.109.119` (TTL 1800). The destination origin tested is `72.60.238.181`. The current www CNAME is `shops.rezerv.co` (TTL 3600). Point www to `healthtinity.com` for the marketing site. Keep the separate `book` CNAME on `shops.rezerv.co` and preserve the Wix nameservers and Google Workspace mail records. Verify both domains with normal TLS validation and retest the booking portal. Hostinger Lifetime SSL requires pointed DNS. A certificate imported in advance is the alternative to a managed-SSL cutover window.
+- For DNS rollback, restore the previous root A and www CNAME above. The private backup at `~/healthtinity-backups/pre-cutover-20261208-k7jsp7/` includes the original web root, previous .htaccess and database export. To revert the origin, move the newly installed top-level release files/directories outside the web root and restore the previous .htaccess. The original WordPress files and database were retained during rollout.
+
 ## Homepage team collage — 7 December 2026
 
 - The group photo fills the homepage content width. Portraits of Hasita J, Daniel Ding, Jade Lim and Angie Choo link to their profiles in the current language. The portraits form one row on tablet and desktop and two rows on phones.
