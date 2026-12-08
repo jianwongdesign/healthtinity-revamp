@@ -152,27 +152,23 @@ function home() {
 </div>
 
 ${groupSchedule()}
-<section class="section" id="start">
-  <div class="container welcome">
-    <div class="section__head reveal">
-      <h2>${t('Your first week, sorted.', '从五堂体验课开始。')}</h2>
-      <p class="lead">${t('Five classes to try anything on the schedule, from gentle therapy stretches to Hot Vinyasa. Beginners are always welcome.', '用五堂课探索适合自己的练习，从温和的理疗伸展到热流瑜伽，都可以选择。没有经验也欢迎加入。')}</p>
+<section class="starter-pack" id="start" aria-labelledby="starter-pack-title">
+  <div class="container starter-pack__card">
+    <div class="starter-pack__offer">
+      <p class="stamp__kind">${t('New Members Starter Pack', '新会员体验配套')}</p>
+      <h2 id="starter-pack-title">${t('5 classes for $60', '5 堂课 · $60')}</h2>
+      <ol class="stamp__dots" aria-label="${t('Five classes', '五堂课')}">
+        <li class="is-stamped"><img src="${A}assets/img/logo-180.png" alt="" width="40" height="40"></li><li>2</li><li>3</li><li>4</li><li>5</li>
+      </ol>
     </div>
-      <div class="stamp reveal">
-        <p class="stamp__kind">${t('New Members Starter Pack', '新会员体验配套')}</p>
-        <p class="stamp__offer">${t('5 classes · $60', '5 堂课 · $60')}</p>
-        <ol class="stamp__dots" aria-label="${t('Five classes', '五堂课')}">
-          <li class="is-stamped"><img src="${A}assets/img/logo-180.png" alt="" width="40" height="40"></li><li>2</li><li>3</li><li>4</li><li>5</li>
-        </ol>
-        <ul class="stamp__perks">
-          <li>${icon.check} <span>${t('Any group class: Yoga, Mat Pilates &amp; Conditioning, or Therapy &amp; Stretch', '任何团体课：瑜伽、垫上普拉提与体能训练、理疗伸展')}</span></li>
-          <li>${icon.check} <span>${t('Book in the HT Life app, up to 7 days ahead', '在 HT Life 应用程序预约，最多可提前 7 天')}</span></li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn--primary" href="#download">${t('Get the Starter Pack', '购买体验配套')} ${icon.arrow}</a>
-          <a class="arrow-link" href="${r}package/">${t('All packages', '所有配套')}</a>
-        </div>
+    <div class="starter-pack__details">
+      <p>${t('Try Yoga, Mat Pilates &amp; Conditioning, or Therapy &amp; Stretch. Beginners are welcome.', '体验瑜伽、垫上普拉提与体能训练，或理疗伸展。欢迎初学者参加。')}</p>
+      <p>${t('Book in the HT Life app up to 7 days ahead.', '可通过 HT Life 应用程序提前最多 7 天预约。')}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#download">${t('Get the Starter Pack', '购买体验配套')} ${icon.arrow}</a>
+        <a class="arrow-link" href="${r}package/">${t('All packages', '所有配套')}</a>
       </div>
+    </div>
   </div>
 </section>
 
