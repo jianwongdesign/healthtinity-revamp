@@ -39,19 +39,19 @@ export function classPage(c) {
       <div class="class-details__intro">
 ${c.category === 'private' ? `
         <span class="eyebrow">${t('1:1 Personal Coaching', '一对一个人指导')}</span>
-        <h2>${t('Personalised movement. Meaningful progress.', '量身定制的运动，看得见的进步。')}</h2>
-        <p>${t('Our 1:1 Personal Coaching integrates Yoga, Pilates, functional movement and movement-based rehabilitation techniques to address your individual needs and goals.', '我们的一对一个人指导融合瑜伽、普拉提、功能性动作与运动康复技巧，针对您的个人需求与目标制定练习。')}</p>
-        <p>${t('Whether you are looking to build strength, improve flexibility, enhance mobility, work on postural imbalances or regain confidence in movement, every session is thoughtfully tailored to your abilities and progress.', '无论您希望增强力量、改善柔韧性、提升关节活动度、调整姿势失衡，还是重拾运动信心，每一堂课都会根据您的能力和进度细心安排。')}</p>
-        <p>${t('Move with purpose, build confidence and develop a stronger, more resilient body.', '有目标地练习，逐步建立信心，让身体更强健、更有韧性。')}</p>
+        <h2 data-directory-heading>${t('Personalised movement. Meaningful progress.', '量身定制的运动，看得见的进步。')}</h2>
+        <p data-directory-copy>${t('Our 1:1 Personal Coaching integrates Yoga, Pilates, functional movement and movement-based rehabilitation techniques to address your individual needs and goals.', '我们的一对一个人指导融合瑜伽、普拉提、功能性动作与运动康复技巧，针对您的个人需求与目标制定练习。')}</p>
+        <p data-directory-copy>${t('Whether you are looking to build strength, improve flexibility, enhance mobility, work on postural imbalances or regain confidence in movement, every session is thoughtfully tailored to your abilities and progress.', '无论您希望增强力量、改善柔韧性、提升关节活动度、调整姿势失衡，还是重拾运动信心，每一堂课都会根据您的能力和进度细心安排。')}</p>
+        <p data-directory-copy>${t('Move with purpose, build confidence and develop a stronger, more resilient body.', '有目标地练习，逐步建立信心，让身体更强健、更有韧性。')}</p>
         <a class="arrow-link" href="${enquiry}">${t('Talk to our team', '咨询我们的团队')} ${icon.arrow}</a>` : `
         <div class="class-directory__desktop">
-        <h2>${t('Find your kind of movement.', '找到适合您的练习。')}</h2>
-        <p class="lead">${t('Explore the different class types below. Not sure where to start? Ask our team for guidance.', '了解以下不同类型的课程。不知道从哪里开始？欢迎向我们的团队咨询。')}</p>
+        <h2 data-directory-heading>${t('Find your kind of movement.', '找到适合您的练习。')}</h2>
+        <p class="lead" data-directory-copy>${t('Explore the different class types below. Not sure where to start? Ask our team for guidance.', '了解以下不同类型的课程。不知道从哪里开始？欢迎向我们的团队咨询。')}</p>
         <a class="arrow-link" href="${enquiry}">${t('Talk to our team', '咨询我们的团队')} ${icon.arrow}</a>
         </div>
         <div class="class-directory__mobile">
-        <h2>${t('Find your class.', '找到适合您的课程。')}</h2>
-        <p class="lead">${t('Choose a type to explore. Our team can help you find the right fit.', '选择课程类型，了解更多。我们也可以协助您选择。')}</p>
+        <h2 data-directory-heading>${t('Find your class.', '找到适合您的课程。')}</h2>
+        <p class="lead" data-directory-copy>${t('Choose a type to explore. Our team can help you find the right fit.', '选择课程类型，了解更多。我们也可以协助您选择。')}</p>
         </div>`}
         <div data-class-expect-section hidden><h3>${t('What to expect', '课程体验')}</h3><p data-class-expect></p></div>
       </div>

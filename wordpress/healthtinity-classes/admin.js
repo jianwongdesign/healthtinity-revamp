@@ -10,6 +10,9 @@
     if (event.target.matches('[data-htc-name]')) {
       event.target.closest('.htc-type').querySelector('[data-htc-title]').textContent = event.target.value.trim() || 'New entry';
     }
+    if (event.target.name?.endsWith('[description]')) {
+      event.target.closest('.htc-type').querySelector('[data-htc-missing]').hidden = Boolean(event.target.value.trim());
+    }
     changed();
   });
   form.addEventListener('invalid', event => {

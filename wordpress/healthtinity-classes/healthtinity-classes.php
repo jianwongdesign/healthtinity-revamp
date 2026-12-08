@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Healthtinity Classes
  * Description: Bilingual introductions and class types for Healthtinity service pages.
- * Version: 1.1.0
+ * Version: 1.2.0
  */
 if (!defined('ABSPATH')) { exit; }
 
@@ -29,6 +29,11 @@ function htc_clean($input) {
         $value = isset($input[$key]) && is_scalar($input[$key]) ? (string)$input[$key] : '';
         $clean[$key] = sanitize_textarea_field($value);
     }
+    foreach (['directory_heading', 'directory_heading_zh', 'directory_copy', 'directory_copy_zh'] as $key) {
+        if (isset($input[$key]) && is_string($input[$key])) {
+            $clean[$key] = str_starts_with($key, 'directory_heading') ? sanitize_text_field($input[$key]) : sanitize_textarea_field($input[$key]);
+        }
+    }
     $id = isset($input['image_id']) && is_scalar($input['image_id']) ? absint($input['image_id']) : 0;
     $clean['image_id'] = $id && wp_attachment_is_image($id) ? $id : 0;
     $clean['types'] = [];
@@ -47,7 +52,8 @@ function htc_store($slug, $input, $nonce) {
     if (!current_user_can('edit_pages')) { return new WP_Error('forbidden', 'You cannot edit class pages.'); }
     if (!isset(htc_defaults()[$slug])) { return new WP_Error('invalid_class', 'Unknown class page.'); }
     if (!wp_verify_nonce($nonce, 'htc_save_' . $slug)) { return new WP_Error('invalid_nonce', 'The editing session expired. Reload and try again.'); }
-    update_option('htc_' . $slug, htc_clean($input), false);
+    $saved = get_option('htc_' . $slug, []);
+    update_option('htc_' . $slug, array_merge($saved, htc_clean($input)), false);
     return true;
 }
 add_action('admin_post_htc_save', function () {
@@ -65,8 +71,8 @@ add_action('admin_menu', function () {
 add_action('admin_enqueue_scripts', function ($hook) {
     if ($hook !== 'toplevel_page_ht-classes') { return; }
     wp_enqueue_media();
-    wp_enqueue_script('htc-admin', plugins_url('admin.js', __FILE__), ['media-views'], '1.1.0', true);
-    wp_enqueue_style('htc-admin', plugins_url('admin.css', __FILE__), [], '1.1.0');
+    wp_enqueue_script('htc-admin', plugins_url('admin.js', __FILE__), ['media-views'], '1.2.0', true);
+    wp_enqueue_style('htc-admin', plugins_url('admin.css', __FILE__), [], '1.2.0');
 });
 function htc_field($key, $label, $value, $multiline = false, $prefix = 'htc', $placeholder = '') {
     $id = sanitize_html_class($prefix . '-' . $key);
@@ -78,7 +84,7 @@ function htc_field($key, $label, $value, $multiline = false, $prefix = 'htc', $p
     echo '</label>';
 }
 function htc_type_fields($row, $index) {
-    echo '<details class="htc-type"><summary><strong data-htc-title>' . esc_html($row['name'] ?? 'New entry') . '</strong></summary><div class="htc-entry"><div class="htc-columns">';
+    echo '<details class="htc-type"><summary><strong data-htc-title>' . esc_html($row['name'] ?? 'New entry') . '</strong> <span class="description" data-htc-missing' . (trim($row['description'] ?? '') !== '' ? ' hidden' : '') . '> · Uses contact message</span></summary><div class="htc-entry"><div class="htc-columns">';
     foreach (['name' => 'Name (English)', 'name_zh' => 'Name (Chinese, optional)', 'description' => 'Description (English)', 'description_zh' => 'Description (Chinese, optional)', 'level' => 'Level / suitable for (English)', 'level_zh' => 'Level / suitable for (Chinese)', 'duration' => 'Duration (English)', 'duration_zh' => 'Duration (Chinese)'] as $key => $label) {
         htc_field($key, $label, $row[$key] ?? '', str_starts_with($key, 'description'), 'htc[types][' . $index . ']', str_starts_with($key, 'description') ? 'Describe the class, its focus and what participants can expect.' : '');
     }
@@ -101,6 +107,11 @@ function htc_admin() {
     echo '<h2>Dropdown entries</h2><p>Open a name to edit its website dropdown. Enter an English description to replace the contact message. Chinese fields use the English text when left blank.</p><div data-htc-types>';
     foreach ($data['types'] as $index => $row) { htc_type_fields($row, $index); }
     echo '</div><template id="htc-type-template">'; htc_type_fields([], '__INDEX__'); echo '</template><p><button type="button" class="button" data-htc-add>Add entry</button></p>';
+    echo '<details class="htc-settings"><summary>Dropdown section heading and introduction</summary><p>Custom wording appears above or beside the list on desktop and mobile. Leave both languages blank to use the original wording. Separate paragraphs with a blank line.</p><div class="htc-columns">';
+    foreach (['directory_heading' => 'Heading (English)', 'directory_heading_zh' => 'Heading (Chinese)', 'directory_copy' => 'Introduction (English)', 'directory_copy_zh' => 'Introduction (Chinese)'] as $key => $label) {
+        htc_field($key, $label, $data[$key] ?? '', str_starts_with($key, 'directory_copy'));
+    }
+    echo '</div></details>';
     echo '<details class="htc-settings"><summary>Page introduction and photo</summary><h2>Introduction</h2><div class="htc-columns">';
     foreach (['intro' => 'Introduction (English)', 'intro_zh' => 'Introduction (Chinese)', 'expect' => 'What to expect (English, optional)', 'expect_zh' => 'What to expect (Chinese, optional)'] as $key => $label) { htc_field($key, $label, $data[$key], true); }
     echo '</div><h2>Page photo</h2><p>Optional: replace the existing class photo. Removing your selection restores the original photo.</p><div data-htc-media><input type="hidden" name="htc[image_id]" value="' . absint($data['image_id']) . '"><div data-htc-preview>';
@@ -121,6 +132,7 @@ function htc_payload($slug, $lang = 'en') {
         if ($src) { $image = ['src' => wp_make_link_relative($src[0]), 'alt' => $pick($data, 'image_alt') ?: $pick($data, 'title')]; }
     }
     return ['slug' => $slug, 'intro' => $pick($data, 'intro'), 'expect' => $pick($data, 'expect'), 'image' => $image,
+        'directory_heading' => $pick($data, 'directory_heading'), 'directory_copy' => $pick($data, 'directory_copy'),
         'types' => array_map(function ($row) use ($pick) { return ['name' => $pick($row, 'name'), 'description' => $pick($row, 'description'), 'level' => $pick($row, 'level'), 'duration' => $pick($row, 'duration')]; }, $data['types'])];
 }
 add_action('rest_api_init', function () {

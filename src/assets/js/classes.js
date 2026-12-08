@@ -96,6 +96,15 @@
     return response.json();
   }).then(data => {
     if (typeof data.intro !== 'string' || !Array.isArray(data.types)) return;
+    for (const heading of page.querySelectorAll('[data-directory-heading]')) {
+      if (data.directory_heading) heading.textContent = data.directory_heading;
+      if (!data.directory_copy) continue;
+      const originals = heading.parentElement.querySelectorAll('[data-directory-copy]');
+      if (!originals.length) continue;
+      const paragraphs = data.directory_copy.split(/\n\s*\n/).map(text => make('p', text, originals[0].className));
+      originals[0].before(...paragraphs);
+      originals.forEach(node => node.remove());
+    }
     const intro = page.querySelector('[data-class-intro]');
     intro.textContent = data.intro; intro.hidden = !data.intro;
     const expect = page.querySelector('[data-class-expect]');

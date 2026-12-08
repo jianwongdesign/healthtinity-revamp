@@ -1,9 +1,9 @@
 # Editing service dropdowns
 
 1. In WordPress, open **Services** and choose the category tab.
-2. Click a dropdown name to edit its description, level or duration. The English name is required. Chinese fields use the English text when blank. A blank description displays the contact invitation.
+2. Click a dropdown name to edit its description, level or duration. The English name is required. Chinese fields use the English text when blank. Rows marked **Uses contact message** still need an English description.
 3. Use **Add entry**, **Move up**, **Move down** or **Remove entry** to change the list.
-4. Click **Save service** to publish. Use **View English page** or **View Chinese page** to check the public result. The **Page introduction and photo** section contains the other page fields.
+4. Click **Save service** to publish. Use **View English page** or **View Chinese page** to check the public result. Use **Dropdown section heading and introduction** to change the text beside the list. These fields accept English and Chinese. Leave both languages blank to restore the original desktop and mobile wording. **Page introduction and photo** controls the hero.
 
 On mobile, visitors choose a type from the compact dropdown, or use Previous/Next,
 to view one detail card at a time. Desktop and tablet (700px and above) retain
@@ -40,7 +40,7 @@ the matching schedule filter; Private 1:1 links to an enquiry.
   fallback; saved WordPress changes do not rewrite that static HTML or its SEO
   metadata. The live site reads the same-origin WordPress feed.
 - Run `wp eval-file tests/classes-integration.php` (use a private server copy):
-  20 checks cover sanitization, nonce/capability enforcement, translations,
+  The checks cover sanitization, nonce/capability enforcement, translations,
   save/read round trips, empty types and the read-only API. Fixture edits are
   restored in `finally`.
 

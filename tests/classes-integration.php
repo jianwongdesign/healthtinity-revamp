@@ -29,6 +29,16 @@ try {
     $assert(is_wp_error(htc_store('yoga', $input, 'invalid')), 'Invalid nonce rejected');
     $assert(is_wp_error(htc_store('unknown', $input, wp_create_nonce('htc_save_unknown'))), 'Unknown save target rejected');
     $assert(htc_store('yoga', $input, wp_create_nonce('htc_save_yoga')) === true, 'Authorized save accepted');
+    $input['directory_heading'] = '<b>Explore the studio</b>';
+    $input['directory_copy'] = "First paragraph.\n\nNext paragraph.";
+    $input['directory_copy_zh'] = '中文简介';
+    htc_store('yoga', $input, wp_create_nonce('htc_save_yoga'));
+    $assert(htc_payload('yoga', 'zh')['directory_heading'] === 'Explore the studio', 'Heading sanitized and translated via English fallback');
+    $assert(htc_payload('yoga')['directory_copy'] === $input['directory_copy'] && htc_payload('yoga', 'zh')['directory_copy'] === '中文简介', 'Paragraphs and Chinese section copy preserved');
+    unset($input['directory_copy']);
+    $input['directory_heading'] = '';
+    htc_store('yoga', $input, wp_create_nonce('htc_save_yoga'));
+    $assert(htc_payload('yoga')['directory_heading'] === '' && htc_payload('yoga')['directory_copy'] !== '', 'Explicit clear restores default while omitted fields retain saved text');
     $en = htc_payload('yoga'); $zh = htc_payload('yoga', 'zh');
     $assert($en['intro'] === 'Test introduction' && $en['types'][0]['duration'] === '60 minutes', 'Saved editor content reaches public payload');
     $assert($zh['types'][0]['name'] === '测试课程', 'Chinese translation selected');
