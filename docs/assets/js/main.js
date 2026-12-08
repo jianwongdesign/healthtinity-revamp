@@ -101,6 +101,7 @@
   const appStore = /Android/i.test(navigator.userAgent) ? 'android'
     : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios' : '';
   const storeLink = appStore && document.querySelector(`[data-app-store="${appStore}"]`);
+  if (storeLink) $$('[data-offer-store]').forEach(link => { link.hidden = link.dataset.offerStore !== appStore; });
   if (storeLink) $$('a[href="#download"]').forEach(link => { link.href = storeLink.href; });
 
   // ---- Sticky nav state

@@ -11,7 +11,6 @@
   const fallback = root.querySelector('[data-rezerv-fallback]');
   const zh = document.documentElement.lang.startsWith('zh');
   const widgetOrigin = 'https://widgets.rezerv.co';
-  const paths = { timetable: '/timetable', packages: '/package', memberships: '/membership' };
   const utmKeys = ['utm_source', 'utm_campaign', 'utm_medium', 'utm_term', 'utm_content'];
   const query = new URLSearchParams(location.search);
   const utms = Object.fromEntries(utmKeys.filter(key => query.has(key)).map(key => [key, query.get(key).slice(0, 500)]));
@@ -45,21 +44,25 @@
   frame.addEventListener('error', () => {
     status.textContent = zh ? '暂时无法加载，请在 Rezerv 中打开。' : 'Unable to load. Open directly in Rezerv.';
   });
-  function select(view, updateHistory = false) {
-    const tab = tabs.find(item => item.dataset.bookingView === view) || tabs.find(item => item.dataset.bookingView === root.dataset.initialView);
-    view = tab.dataset.bookingView;
-    const url = new URL(atob(tab.dataset.widget));
-    if (url.origin !== widgetOrigin || url.pathname !== '/' + view) return;
-    if (frame.getAttribute('src') === url.href) return;
+  const views = JSON.parse(root.dataset.views);
+  const instruction = root.querySelector('.booking__instruction');
+  function select(requestedView, updateHistory = false) {
+    const option = views.find(item => item.view === requestedView) || views.find(item => item.view === root.dataset.initialView);
+    const { view, label, path, widget } = option;
+    const url = new URL(atob(widget));
+    if (url.origin !== widgetOrigin || url.pathname !== '/' + view || frame.getAttribute('src') === url.href) return;
     tabs.forEach(item => {
-      const selected = item === tab;
+      const selected = item.dataset.bookingView === view;
       item.setAttribute('aria-selected', String(selected));
       item.tabIndex = selected ? 0 : -1;
+      if (selected) panel.setAttribute('aria-labelledby', item.id);
     });
-    panel.setAttribute('aria-labelledby', tab.id);
-    root.querySelector('h2').textContent = tab.textContent;
-    frame.title = `Healthtinity — ${tab.textContent}`;
-    fallback.href = new URL(paths[view], url.searchParams.get('businessUrl')).href;
+    root.querySelector('h2').textContent = label;
+    instruction.textContent = view === 'timetable'
+      ? (zh ? '选择时间和导师，再点选「Book Now」。如有提示，请登录以继续预约。' : 'Choose a time and instructor, then tap Book Now. Sign in if prompted.')
+      : (zh ? '选择方案，再点选「Buy Now」。如有提示，请登录以继续购买。' : 'Choose a plan, then tap Buy Now. Sign in if prompted.');
+    frame.title = `Healthtinity — ${label}`;
+    fallback.href = new URL(path, url.searchParams.get('businessUrl')).href;
     status.textContent = zh ? '正在加载实时预约信息…' : 'Loading live booking options…';
     timers.forEach(clearTimeout);
     timers = [setTimeout(() => {
@@ -93,7 +96,7 @@
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const link = event.target.closest('a[data-open-booking]');
-    if (!link || (dialog && !dialog.showModal)) return;
+    if (!link || !views.some(item => item.view === link.dataset.openBooking) || (dialog && !dialog.showModal)) return;
     event.preventDefault();
     link.closest('.promo-dialog')?.close();
     const menu = document.querySelector('[data-menu].is-open');
@@ -102,10 +105,10 @@
     select(link.dataset.openBooking, true);
     if (!dialog) {
       root.scrollIntoView({ behavior: 'instant', block: 'start' });
-      root.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+      (root.querySelector('[aria-selected="true"]') || root.querySelector('h2')).focus({ preventScroll: true });
     }
   });
-  root.querySelector('[role="tablist"]').hidden = false;
+  if (tabs.length) root.querySelector('[role="tablist"]').hidden = false;
   panel.hidden = false;
   if (!dialog) select(bookingPage ? query.get('view') : root.dataset.initialView);
 })();

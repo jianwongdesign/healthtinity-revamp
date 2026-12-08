@@ -496,13 +496,19 @@ function packagePage() {
     description: t('Healthtinity class packages: New Members Starter Pack (5 classes for $60), shareable class packs with bonus classes, and HT Wallet Top Up & Flow.', 'Healthtinity 课程配套：新会员体验配套（$60 体验 5 堂课）、可共享并附赠课程的课程配套，以及 HT 钱包储值随心练。'),
     body: `
 ${pageHero({ r, title: t('Class <em>packages</em>.', '课程<em>配套</em>。'), lead: t('Practise at your own pace. Larger packs come with bonus classes, and many are shareable with family and friends.', '按自己的节奏练习。较大的配套附赠更多课程，而且多数可与家人朋友共享。'), crumbs: [[t('Pricing', '价格')], [t('Packages', '课程配套')]], extra: pricingTabs('package') })}
+<div class="container app-starter">
+  <strong>${t('New members: 5 classes for $60 in HT Life', '新会员专享：在 HT Life 购买 5 堂课，仅需 $60')}</strong>
+  <div class="actions" aria-label="HT Life"><a class="arrow-link" data-offer-store="ios" href="${site.apps.ios}">App Store</a><a class="arrow-link" data-offer-store="android" href="${site.apps.android}">Google Play</a></div>
+</div>
 ${bookingWidget('packages')}
 <section class="section section--flush">
   <div class="container">
+    <details class="plan-comparison"><summary>${t('Compare class pack prices and validity', '比较课程配套价格及有效期')}</summary>
     <div class="pricing pricing--packs mobile-carousel" id="package-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Browse class packages', '浏览课程配套')}">
       ${L.packages().map((p) => p.appOffer ? priceCard(p, '#download', t('Get the HT Life app', '下载 HT Life 应用程序')) : priceCard(p, site.links.packages)).join('')}
     </div>
     ${mobileCarouselControls('package-cards', L.packages().length)}
+    </details>
     ${topupBlock()}
     <div class="compare reveal">
       <h2>${t('Which option is right for <em>me</em>?', '哪个方案<em>适合我</em>？')}</h2>
@@ -535,6 +541,7 @@ ${pageHero({ r, title: t('Unlimited <em>memberships</em>.', '无限上课<em>会
 ${bookingWidget('memberships')}
 <section class="section section--flush">
   <div class="container">
+    <details class="plan-comparison"><summary>${t('Compare membership prices and commitments', '比较会员价格与期限')}</summary>
     <div class="group-head reveal"><h2>${t('Upfront payment', '一次性付款')}</h2><p class="muted">${t('Pay once, practise unlimited.', '付款一次，无限练习。')}</p></div>
     <div class="pricing mobile-carousel" id="membership-upfront-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Browse upfront memberships', '浏览一次性付款会员方案')}">
       ${L.membershipsUpfront().map((p) => priceCard(p, site.links.memberships)).join('')}
@@ -545,6 +552,7 @@ ${bookingWidget('memberships')}
       ${L.membershipsRecurring().map((p) => priceCard(p, site.links.memberships)).join('')}
     </div>
     ${mobileCarouselControls('membership-recurring-cards', L.membershipsRecurring().length)}
+    </details>
     <p class="fineprint reveal">${t(`Recurring memberships renew automatically at the billing interval shown. A S$350 cancellation fee applies before the minimum commitment ends. See our <a href="${r}terms/terms-and-conditions/">Terms &amp; Conditions</a>.`, `自动续费会员将按所示的计费周期自动续费。在最低承诺期结束前取消，须缴付 S$350 手续费。详情请参阅<a href="${r}terms/terms-and-conditions/">条款与细则</a>。`)}</p>
   </div>
 </section>

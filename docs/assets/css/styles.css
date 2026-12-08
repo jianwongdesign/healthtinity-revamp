@@ -1401,3 +1401,15 @@ body[data-booking-active] .wa-fab { display: none; }
 .group-schedule .booking__fallback { display: inline-block; padding-block: 10px; }
 .class-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 639px) { .class-choices { grid-template-columns: 1fr; } }
+
+
+.booking__instruction { color: var(--navy-soft); margin: 0 0 12px; }
+.booking > .booking__fallback { display: inline-flex; align-items: center; min-height: 44px; }
+.booking-dialog .booking__heading { flex-wrap: nowrap; }
+.app-starter { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 12px 20px; background: #fff5d9; border-radius: var(--r-lg); }
+.app-starter .actions { margin: 0; gap: 16px; }
+.app-starter a { min-height: 44px; }
+.app-starter a[hidden] { display: none; }
+.plan-comparison { border-block: 1px solid var(--line); padding-block: 10px; }
+.plan-comparison > summary { padding: 12px 0; cursor: pointer; color: var(--navy); font: 600 1.1rem/1.4 var(--font-display); }
+.plan-comparison[open] > summary { margin-bottom: 16px; }

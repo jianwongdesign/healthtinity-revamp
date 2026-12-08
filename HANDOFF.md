@@ -1,5 +1,11 @@
 # Healthtinity website handoff
 
+## Focused booking views — 9 December 2026
+
+The class booking button opens the live class list. Packages and Memberships each show the relevant live catalogue with an optional price comparison below. The legacy Book & Buy page retains its three tabs and view links. Packages also links to the S$60 app-only offer before the catalogue.
+
+Signed-out users see a member login form over the hosted Rezerv homepage. Browser verification found the selected session/date or plan in the sign-in return destination. See the [corrected link audit](reports/LINK-CHECK-2026-12-09.md). The pre-release backup is `~/healthtinity-backups/before-focused-booking-c1kJgg/files.tgz`.
+
 ## Live booking and Classes navigation — 8 December 2026
 
 - Public site: `https://healthtinity.com/`. The DNS preparation notes below describe the earlier, pre-cutover state.
