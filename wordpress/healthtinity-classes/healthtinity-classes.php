@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Healthtinity Classes
- * Description: Bilingual introductions and class types for the five Healthtinity class pages.
- * Version: 1.0.0
+ * Description: Bilingual introductions and class types for Healthtinity service pages.
+ * Version: 1.1.0
  */
 if (!defined('ABSPATH')) { exit; }
 
@@ -60,53 +60,55 @@ add_action('admin_post_htc_save', function () {
     exit;
 });
 add_action('admin_menu', function () {
-    add_menu_page('Classes', 'Classes', 'edit_pages', 'ht-classes', 'htc_admin', 'dashicons-universal-access', 22);
+    add_menu_page('Services', 'Services', 'edit_pages', 'ht-classes', 'htc_admin', 'dashicons-universal-access', 22);
 });
 add_action('admin_enqueue_scripts', function ($hook) {
     if ($hook !== 'toplevel_page_ht-classes') { return; }
     wp_enqueue_media();
-    wp_enqueue_script('htc-admin', plugins_url('admin.js', __FILE__), ['media-views'], '1.0.0', true);
-    wp_enqueue_style('htc-admin', plugins_url('admin.css', __FILE__), [], '1.0.0');
+    wp_enqueue_script('htc-admin', plugins_url('admin.js', __FILE__), ['media-views'], '1.1.0', true);
+    wp_enqueue_style('htc-admin', plugins_url('admin.css', __FILE__), [], '1.1.0');
 });
 function htc_field($key, $label, $value, $multiline = false, $prefix = 'htc', $placeholder = '') {
     $id = sanitize_html_class($prefix . '-' . $key);
     echo '<label class="htc-field" for="' . esc_attr($id) . '"><strong>' . esc_html($label) . '</strong>';
     $attrs = ' id="' . esc_attr($id) . '" name="' . esc_attr($prefix . '[' . $key . ']') . '" placeholder="' . esc_attr($placeholder) . '"';
+    if ($key === 'name') { $attrs .= ' required data-htc-name'; }
     if ($multiline) { echo '<textarea rows="4"' . $attrs . '>' . esc_textarea($value) . '</textarea>'; }
     else { echo '<input type="text"' . $attrs . ' value="' . esc_attr($value) . '">'; }
     echo '</label>';
 }
 function htc_type_fields($row, $index) {
-    echo '<fieldset class="htc-type"><legend>Class type</legend><div class="htc-columns">';
+    echo '<details class="htc-type"><summary><strong data-htc-title>' . esc_html($row['name'] ?? 'New entry') . '</strong></summary><div class="htc-entry"><div class="htc-columns">';
     foreach (['name' => 'Name (English)', 'name_zh' => 'Name (Chinese, optional)', 'description' => 'Description (English)', 'description_zh' => 'Description (Chinese, optional)', 'level' => 'Level / suitable for (English)', 'level_zh' => 'Level / suitable for (Chinese)', 'duration' => 'Duration (English)', 'duration_zh' => 'Duration (Chinese)'] as $key => $label) {
         htc_field($key, $label, $row[$key] ?? '', str_starts_with($key, 'description'), 'htc[types][' . $index . ']', str_starts_with($key, 'description') ? 'Describe the class, its focus and what participants can expect.' : '');
     }
-    echo '</div><p><button type="button" class="button" data-htc-up>Move up</button> <button type="button" class="button" data-htc-down>Move down</button> <button type="button" class="button" data-htc-remove>Remove type</button></p></fieldset>';
+    echo '</div><p><button type="button" class="button" data-htc-up>Move up</button> <button type="button" class="button" data-htc-down>Move down</button> <button type="button" class="button" data-htc-remove>Remove entry</button></p></div></details>';
 }
 function htc_admin() {
     if (!current_user_can('edit_pages')) { return; }
     $slug = isset($_GET['class']) && is_string($_GET['class']) ? sanitize_key(wp_unslash($_GET['class'])) : 'yoga';
     $data = htc_content($slug);
     if (!$data) { $slug = 'yoga'; $data = htc_content($slug); }
-    echo '<div class="wrap htc-admin"><h1>Classes</h1><p>Edit the five class introductions and their class types. Saving publishes the content to both website previews on the next page load. Chinese fields fall back to English when blank.</p><nav class="nav-tab-wrapper" aria-label="Class pages">';
+    echo '<div class="wrap htc-admin"><h1>Services</h1><nav class="nav-tab-wrapper" aria-label="Service categories">';
     foreach (htc_defaults() as $key => $item) {
         echo '<a class="nav-tab' . ($key === $slug ? ' nav-tab-active' : '') . '" href="' . esc_url(add_query_arg(['page' => 'ht-classes', 'class' => $key], admin_url('admin.php'))) . '">' . esc_html($item['title']) . '</a>';
     }
     echo '</nav>';
-    if (isset($_GET['updated'])) { echo '<div class="notice notice-success"><p>Class content saved.</p></div>'; }
-    echo '<h2>' . esc_html($data['title']) . '</h2><p><a class="button" target="_blank" rel="noopener" href="' . esc_url(home_url('/staging/classes/' . $slug . '/')) . '">View English page</a> <a class="button" target="_blank" rel="noopener" href="' . esc_url(home_url('/staging/zh/classes/' . $slug . '/')) . '">View Chinese page</a></p>';
+    if (isset($_GET['updated'])) { echo '<div class="notice notice-success"><p>Service saved.</p></div>'; }
+    echo '<h2>' . esc_html($data['title']) . '</h2><p><a class="button" target="_blank" rel="noopener" href="' . esc_url(home_url('/classes/' . $slug . '/')) . '">View English page</a> <a class="button" target="_blank" rel="noopener" href="' . esc_url(home_url('/zh/classes/' . $slug . '/')) . '">View Chinese page</a></p>';
     echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="htc_save"><input type="hidden" name="class" value="' . esc_attr($slug) . '">';
     wp_nonce_field('htc_save_' . $slug);
-    echo '<h2>Introduction</h2><div class="htc-columns">';
+    echo '<h2>Dropdown entries</h2><p>Open a name to edit its website dropdown. Enter an English description to replace the contact message. Chinese fields use the English text when left blank.</p><div data-htc-types>';
+    foreach ($data['types'] as $index => $row) { htc_type_fields($row, $index); }
+    echo '</div><template id="htc-type-template">'; htc_type_fields([], '__INDEX__'); echo '</template><p><button type="button" class="button" data-htc-add>Add entry</button></p>';
+    echo '<details class="htc-settings"><summary>Page introduction and photo</summary><h2>Introduction</h2><div class="htc-columns">';
     foreach (['intro' => 'Introduction (English)', 'intro_zh' => 'Introduction (Chinese)', 'expect' => 'What to expect (English, optional)', 'expect_zh' => 'What to expect (Chinese, optional)'] as $key => $label) { htc_field($key, $label, $data[$key], true); }
     echo '</div><h2>Page photo</h2><p>Optional: replace the existing class photo. Removing your selection restores the original photo.</p><div data-htc-media><input type="hidden" name="htc[image_id]" value="' . absint($data['image_id']) . '"><div data-htc-preview>';
     if ($data['image_id']) { echo wp_get_attachment_image($data['image_id'], 'medium'); }
     echo '</div><p><button type="button" class="button" data-htc-image>Choose image</button> <button type="button" class="button" data-htc-reset>Use original photo</button></p></div><div class="htc-columns">';
     htc_field('image_alt', 'Photo description (English)', $data['image_alt']); htc_field('image_alt_zh', 'Photo description (Chinese)', $data['image_alt_zh']);
-    echo '</div><h2>Class types</h2><p>Existing class names are prepared below. Fill in their descriptions, level and duration. Empty details are omitted from the website; a short contact invitation appears until a description is supplied. You can add up to 40 types. A type needs an English name to be saved.</p><div data-htc-types>';
-    foreach ($data['types'] as $index => $row) { htc_type_fields($row, $index); }
-    echo '</div><template id="htc-type-template">'; htc_type_fields([], '__INDEX__'); echo '</template><p><button type="button" class="button" data-htc-add>Add class type</button></p>';
-    submit_button('Save class page');
+    echo '</div></details>';
+    submit_button('Save service');
     echo '<p data-htc-status role="status"></p></form></div>';
 }
 function htc_payload($slug, $lang = 'en') {

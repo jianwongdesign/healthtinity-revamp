@@ -136,3 +136,7 @@ bookings were changed during this integration.
 
 Backup before staging update:
 `/home/u146877548/healthtinity-backups/before-rezerv-uf97iJ/staging.tar.gz`.
+
+## Live member password recovery after cutover
+
+The main and www domains forward legacy Rezerv password links directly to the same path on `https://book.healthtinity.com`. This includes `/forgot-password/<token>` and the password request, reset, creation and confirmation pages. The temporary redirects preserve the query string. WordPress account recovery continues to use `/wp-login.php?action=lostpassword`.

@@ -1,19 +1,9 @@
-# Editing class pages
+# Editing service dropdowns
 
-Open WordPress admin → **Classes**, then select Yoga, Mat Pilates & Conditioning, Therapy &
-Stretch or Private 1:1.
-
-1. Edit the introduction and optional “What to expect” text.
-2. Optionally choose a replacement page photo and add an image description.
-3. Complete each class type's description, level / suitable audience and duration.
-   English names are required. Chinese fields are optional and fall back to English.
-4. Add, remove or move types up/down as needed, then click **Save class page**.
-5. Use **View English page** / **View Chinese page** to review the saved result.
-
-Saving publishes to the Hostinger staging and GitHub previews on their next page
-load. There is no separate draft workflow. Leaving a field blank hides that field;
-types without descriptions show a short invitation to contact the studio. No
-unconfirmed level or duration has been inserted. The group class types follow the schedule. Private coaching uses four goals.
+1. In WordPress, open **Services** and choose the category tab.
+2. Click a dropdown name to edit its description, level or duration. The English name is required. Chinese fields use the English text when blank. A blank description displays the contact invitation.
+3. Use **Add entry**, **Move up**, **Move down** or **Remove entry** to change the list.
+4. Click **Save service** to publish. Use **View English page** or **View Chinese page** to check the public result. The **Page introduction and photo** section contains the other page fields.
 
 On mobile, visitors choose a type from the compact dropdown, or use Previous/Next,
 to view one detail card at a time. Desktop and tablet (700px and above) retain
@@ -48,8 +38,7 @@ the matching schedule filter; Private 1:1 links to an enquiry.
 - The static pages hydrate from this feed. `CLASSES_API` overrides the endpoint
   prefix at build time. Default copy in `defaults.json` provides a no-JS/network
   fallback; saved WordPress changes do not rewrite that static HTML or its SEO
-  metadata. The eventual WordPress theme migration must render those saved fields
-  server-side for production. Current work remains staging, with no DNS cutover.
+  metadata. The live site reads the same-origin WordPress feed.
 - Run `wp eval-file tests/classes-integration.php` (use a private server copy):
   20 checks cover sanitization, nonce/capability enforcement, translations,
   save/read round trips, empty types and the read-only API. Fixture edits are

@@ -5,8 +5,17 @@
   const list = root.querySelector('[data-htc-types]');
   const status = root.querySelector('[data-htc-status]');
   let dirty = false;
-  const changed = () => { dirty = true; status.textContent = 'Unsaved changes. Save the class page to publish them.'; };
-  form.addEventListener('input', changed);
+  const changed = () => { dirty = true; status.textContent = 'Unsaved changes. Save the service to publish them.'; };
+  form.addEventListener('input', event => {
+    if (event.target.matches('[data-htc-name]')) {
+      event.target.closest('.htc-type').querySelector('[data-htc-title]').textContent = event.target.value.trim() || 'New entry';
+    }
+    changed();
+  });
+  form.addEventListener('invalid', event => {
+    const entry = event.target.closest('.htc-type');
+    if (entry) entry.open = true;
+  }, true);
   form.addEventListener('submit', () => { dirty = false; });
   window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
   const renumber = () => {
@@ -27,10 +36,12 @@
     const row = button.closest('.htc-type');
     if (button.matches('[data-htc-add]') && list.children.length < 40) {
       list.append(root.querySelector('#htc-type-template').content.cloneNode(true));
-      renumber(); list.lastElementChild.querySelector('input').focus(); changed();
+      const entry = list.lastElementChild;
+      entry.open = true;
+      renumber(); entry.querySelector('[data-htc-name]').focus(); changed();
     } else if (button.matches('[data-htc-remove]')) {
       const next = row.nextElementSibling || row.previousElementSibling;
-      row.remove(); renumber(); (next?.querySelector('input') || root.querySelector('[data-htc-add]')).focus(); changed();
+      row.remove(); renumber(); (next?.querySelector('summary') || root.querySelector('[data-htc-add]')).focus(); changed();
     } else if (button.matches('[data-htc-up]') && row.previousElementSibling) {
       list.insertBefore(row, row.previousElementSibling); renumber(); row.querySelector('input').focus(); changed();
     } else if (button.matches('[data-htc-down]') && row.nextElementSibling) {
