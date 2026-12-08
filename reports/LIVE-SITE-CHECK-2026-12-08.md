@@ -13,3 +13,9 @@
 Rezerv returned HTTP 404 for all three widget documents while its JavaScript populated the catalogue. The direct portal link is available on the booking page. A member booking, payment, credit allocation and email delivery were outside the tests.
 
 The 25 group-class entries (14 Yoga, seven Mat Pilates & Conditioning, four Therapy & Stretch) have no English description saved. The public pages use the contact invitation until the studio adds its copy. All four Private 1:1 entries have descriptions.
+
+## Group Classes booking update
+
+Checked the revised Classes menu on the public English and Chinese website at 320, 390, 768 and 1440 pixels. Group Classes opened the live timetable directly. Session rows displayed class times, instructor names and booking actions. Tapping Book Now opened the booking subdomain with the selected schedule ID and date. Private 1:1 linked to the coaching page in each language. Verification stopped at the Rezerv handoff.
+
+The same-page booking action passed on all 60 sitemap pages in the release build at 390, 768 and 1440 pixels. All 65 updated public files matched that build. Live checks also covered homepage and team booking, package and membership listings, and the selected package handoff.

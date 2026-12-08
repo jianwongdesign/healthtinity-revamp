@@ -98,6 +98,11 @@
     } catch { /* Leave the rendered link intact if a value is invalid. */ }
   });
 
+  const appStore = /Android/i.test(navigator.userAgent) ? 'android'
+    : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios' : '';
+  const storeLink = appStore && document.querySelector(`[data-app-store="${appStore}"]`);
+  if (storeLink) $$('a[href="#download"]').forEach(link => { link.href = storeLink.href; });
+
   // ---- Sticky nav state
   const nav = $('[data-nav]');
   const onScroll = () => nav && nav.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -157,30 +162,6 @@
     items.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // ---- Schedule: day tabs + category filter
-  const dayTabs = $$('.day-tab');
-  if (dayTabs.length) {
-    let cat = new URLSearchParams(location.search).get('c') || 'all';
-    if (cat === 'sculpt') cat = 'pilates';
-    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const showDay = (d) => {
-      dayTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.day === d)));
-      $$('[data-day-panel]').forEach((p) => (p.hidden = p.dataset.dayPanel !== d));
-    };
-    const applyCat = () => {
-      $$('.chip').forEach((c) => c.classList.toggle('is-active', c.dataset.cat === cat));
-      $$('.sched__row').forEach((row) => (row.hidden = cat !== 'all' && row.dataset.cat !== cat));
-      dayTabs.forEach((t) => {
-        const n = $$(`[data-day-panel="${t.dataset.day}"] .sched__row`).filter((r) => !r.hidden).length;
-        t.querySelector('small').textContent = zh ? `${n} 堂课` : `${n} class${n === 1 ? '' : 'es'}`;
-      });
-    };
-    dayTabs.forEach((t) => t.addEventListener('click', () => showDay(t.dataset.day)));
-    $$('.chip').forEach((c) => c.addEventListener('click', () => { cat = c.dataset.cat; applyCat(); }));
-    showDay(days[new Date().getDay()]);
-    applyCat();
-  }
-
   // ---- Contact form → WhatsApp or email (no backend needed)
   const form = $('[data-contact-form]');
   if (form) {
@@ -211,32 +192,6 @@
         : `mailto:${form.dataset.email}?subject=${encodeURIComponent(`${zh ? '[网站]' : '[Website]'} ${f.get('subject')}`)}&body=${encodeURIComponent(text)}`;
       window.open(url, via === 'wa' ? '_blank' : '_self');
     });
-  }
-
-  // ---- Home: "Today at the studio" shows today's classes, past ones dimmed
-  const today = $('[data-today]');
-  if (today) {
-    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const full = zh
-      ? ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
-      : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const now = new Date();
-    const mins = (t) => { const m = t.match(/(\d+):(\d+)(am|pm)/); let h = +m[1] % 12; if (m[3] === 'pm') h += 12; return h * 60 + +m[2]; };
-    const nowMin = now.getHours() * 60 + now.getMinutes();
-    let d = now.getDay();
-    let list = $(`[data-today-day="${days[d]}"]`, today);
-    const rows = list ? $$('.today__row', list) : [];
-    const allPast = rows.length > 0 && rows.every((r) => mins(r.dataset.time) < nowMin);
-    if (allPast) { d = (d + 1) % 7; list = $(`[data-today-day="${days[d]}"]`, today); }
-    $$('.today__list', today).forEach((l) => (l.hidden = l !== list));
-    $('[data-today-title]', today).textContent = zh
-      ? `${allPast ? '明天' : '今天'}，${full[d]}`
-      : `${allPast ? 'Tomorrow' : 'Today'}, ${full[d]}`;
-    // Show the next five classes only
-    if (list) {
-      const upcoming = $$('.today__row', list).filter((r) => allPast || mins(r.dataset.time) >= nowMin);
-      $$('.today__row', list).forEach((r) => (r.hidden = !upcoming.slice(0, 5).includes(r)));
-    }
   }
 
   // ---- Content protection: no right-click, copy, cut or image dragging.

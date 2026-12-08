@@ -1,10 +1,10 @@
-import { site as siteEn, wa, topups, schedule, classCategory } from './data.mjs';
+import { site as siteEn, wa, topups, schedule } from './data.mjs';
 import { terms, privacy } from './legal.mjs';
 import { photoUrl, esc, icon, initials, pageHero, contactFormActions, mobileCarouselControls } from './layout.mjs';
 import { t, ar, isZh, L, className } from './i18n.mjs';
 import { classPages, classPage } from './classes.mjs';
 import { academyPage } from './academy.mjs';
-import { bookingPage } from './booking.mjs';
+import { bookingPage, bookingWidget, groupSchedule } from './booking.mjs';
 
 const pressLogos = r => `<span class="press-logos">
   <a href="${r}blog/yoga-for-better-sleep-in-singapore-healthtinity-featured-in-lianhe-zaobao/" aria-label="${t('Read the Lianhe Zaobao feature', '阅读《联合早报》报道')}"><img src="${ar(r)}assets/img/press/zaobao.svg" alt="Lianhe Zaobao" width="251" height="78"></a>
@@ -41,7 +41,7 @@ function homeTeamCollage(r) {
 
 const faqList = (items) => `
 <div class="faq">
-  ${items.map(([q, a, target]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}${target === 'download' ? ` <a href="#download">${t('Get the HT Life app', '下载 HT Life 应用程序')}</a>` : ''}</p></details>`).join('\n  ')}
+  ${items.map(([q, a, target]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}${target === 'schedule' ? ` <a href="${site.links.schedule}">${t('View live schedule', '查看实时课表')}</a>` : ''}${target === 'download' ? ` <a href="#download">${t('Get the HT Life app', '下载 HT Life 应用程序')}</a>` : ''}</p></details>`).join('\n  ')}
 </div>`;
 
 const getting = () => L.site().getting;
@@ -70,7 +70,7 @@ ${p.sub ? `<p class="price__sub">${esc(p.sub)}</p>` : ''}
 ${(p.perks || []).map((x) => `<li>${esc(x)}</li>`).join('')}
   </ul>
 ${p.note ? `<p class="price__note">${esc(p.note)}</p>` : ''}
-  <a class="btn ${p.featured ? 'btn--light' : 'btn--ghost'} btn--block" href="${href}">${cta}</a>
+  <a class="btn ${p.featured ? 'btn--light' : 'btn--ghost'} btn--block" href="${p.rezervId ? href + '/' + p.rezervId : href}">${cta}</a>
 </article>`;
 
 const topupBlock = () => `
@@ -84,12 +84,6 @@ const topupBlock = () => `
   </ul>
   <a class="btn btn--light" href="${wa(t("Hi Healthtinity! 👋 I saw the Top Up & Flow offer on your website and would like to find out more about the HT Wallet Top Up options", '您好 Healthtinity！👋 我在网站上看到储值随心练（Top Up & Flow）优惠，想了解 HT 钱包储值的详情。'))}" target="_blank" rel="noopener">${t('Enquire on WhatsApp', 'WhatsApp 咨询')}</a>
 </div>`;
-
-const classTypes = () => [
-  ['yoga', t('Yoga', '瑜伽'), t('Hatha, Vinyasa, Ashtanga, Wheel Yoga, Yin &amp; Restore, and Hot &amp; Warm flows.', '哈他、流瑜伽、阿斯汤加、瑜伽轮、阴瑜伽与修复，以及热瑜伽与温热流瑜伽。'), 'class-yoga.jpg', t('A Healthtinity yoga class practising lunges with arms raised', 'Healthtinity 瑜伽班学员双臂上举，练习弓步')],
-  ['pilates', t('Mat Pilates &amp; Conditioning', '垫上普拉提与体能训练'), t('Build core stability with Mat Pilates or try Barre-inspired Tone &amp; Sculpt.', '通过垫上普拉提增强核心稳定性，或体验融合芭蕾动作的紧致塑形课。'), 'pilates-conditioning.jpg', t('A Healthtinity class holding light weights overhead in a wide squat', '团体课学员宽距下蹲，双手将轻哑铃举过头顶')],
-  ['therapy', t('Therapy &amp; Stretch', '理疗伸展'), t('Mobility, Full Body Stretch, Myofascial Release and Upper Body Stretch.', '关节灵活、全身伸展、筋膜放松与上半身伸展。'), 'hero.jpg', t('A Healthtinity therapy and stretch group class', 'Healthtinity 理疗伸展团体课')],
-];
 
 // =====================================================================
 // HOME
@@ -139,13 +133,13 @@ function home() {
       <h1>${words.map((w, i) => `<span class="hero__word" style="--i:${i}">${w}</span>`).join(t(' ', ''))}</h1>
       <p class="hero__lead">${t('Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, taught in English and Mandarin and led by Dr Kai, Doctor of Osteopathy.', '在 Upper Thomson，与我们一起练习瑜伽、垫上普拉提，或体验瑜伽康复疗法。由整骨医学博士 Dr Kai 带领的导师团队，提供英语及华语教学。')}</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#download">${t('Start with 5 classes for $60', '$60 体验 5 堂课')} ${icon.arrow}</a>
-        <a class="wa-link" href="${wa(t("Hi Healthtinity! I'm new and would like to find out which class suits me.", '您好 Healthtinity！我想首次报名上课，请问哪些课程适合我？'))}" target="_blank" rel="noopener">${icon.wa} ${t('WhatsApp us', 'WhatsApp 咨询')}</a>
+        <a class="btn btn--primary" href="${site.links.schedule}">${t('Book a class', '预约课程')} ${icon.arrow}</a>
+        <a class="arrow-link" href="#start">${t('5 classes for $60', '$60 体验 5 堂课')}</a>
       </div>
     </div>
     <div class="reel">
       <div class="reel__track">
-        ${[...reel, ...reel].map(([c, label, img, alt], i) => { const dup = i >= reelBase.length; return `<a class="reel__card" href="${r}classes/${c}/"${dup ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${A}${photoUrl('hero-reel/' + img)}" alt="${dup ? '' : alt}" width="480" height="640"${i < 3 ? ' fetchpriority="high"' : ''}><span class="reel__name">${label}</span></a>`; }).join('')}
+        ${[...reel, ...reel].map(([c, label, img, alt], i) => { const dup = i >= reelBase.length; return `<a class="reel__card" href="${c === 'private-1-to-1' ? r + 'classes/private-1-to-1/' : r + 'timetable/'}"${dup ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${A}${photoUrl('hero-reel/' + img)}" alt="${dup ? '' : alt}" width="480" height="640"${i < 3 ? ' fetchpriority="high"' : ''}><span class="reel__name">${label}</span></a>`; }).join('')}
       </div>
     </div>
   </div>
@@ -157,13 +151,13 @@ function home() {
   </div>
 </div>
 
+${groupSchedule()}
 <section class="section" id="start">
-  <div class="container">
+  <div class="container welcome">
     <div class="section__head reveal">
       <h2>${t('Your first week, sorted.', '从五堂体验课开始。')}</h2>
       <p class="lead">${t('Five classes to try anything on the schedule, from gentle therapy stretches to Hot Vinyasa. Beginners are always welcome.', '用五堂课探索适合自己的练习，从温和的理疗伸展到热流瑜伽，都可以选择。没有经验也欢迎加入。')}</p>
     </div>
-    <div class="welcome">
       <div class="stamp reveal">
         <p class="stamp__kind">${t('New Members Starter Pack', '新会员体验配套')}</p>
         <p class="stamp__offer">${t('5 classes · $60', '5 堂课 · $60')}</p>
@@ -179,17 +173,6 @@ function home() {
           <a class="arrow-link" href="${r}package/">${t('All packages', '所有配套')}</a>
         </div>
       </div>
-      <div class="today reveal" data-today>
-        <div class="today__head">
-          <h3 data-today-title>${t('Today at the studio', '今日课程')}</h3>
-          <span>${site.room} · 246J Upper Thomson Rd</span>
-        </div>
-        ${schedule.map((d, i) => `<ol class="today__list" data-today-day="${d.day}"${i ? ' hidden' : ''}>
-          ${d.classes.map((c) => `<li class="today__row" data-time="${c.time}"><span class="today__time">${c.time}</span><span class="today__class">${esc(className(c.name).name)}${c.coach ? `<small>${t('with', '导师：')} ${esc(c.coach)}</small>` : ''}</span><a href="${site.links.schedule}">${t('Book', '预约')}</a></li>`).join('')}
-        </ol>`).join('')}
-        <a class="arrow-link" href="${r}timetable/">${t('See the full week', '查看整周课表')} ${icon.arrow}</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -209,23 +192,16 @@ function home() {
 
 <section class="section" id="classes">
   <div class="container">
-    <div class="section__head section__head--row reveal">
-      <div>
-        <h2>${t('Find what moves you.', '找到适合您的课程。')}</h2>
-        <p class="lead" style="margin:0">${t('More than 50 classes a week across three kinds of practice.', '每周超过 50 堂团体课，涵盖三大课程类别。')}</p>
-      </div>
-      <a class="arrow-link" href="${r}timetable/">${t('View the weekly schedule', '查看每周课表')} ${icon.arrow}</a>
-    </div>
-    <div class="tiles mobile-carousel" id="home-class-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Explore class categories', '浏览课程类别')}">
-      ${classTypes().map(([c, title, d, img, alt]) => `<a class="tile reveal" href="${r}classes/${classPages.find(item => item.category === c).slug}/">
-        <div class="tile__img"><img src="${A}${photoUrl(img)}" alt="${alt}" loading="lazy" width="1200" height="900">${c === 'therapy' ? `<span class="tag">${t('Most loved', '最受欢迎')}</span>` : ''}</div>
-        <div class="tile__body"><h3>${title} ${icon.arrow}</h3><p>${d}</p></div>
-      </a>`).join('')}
-    </div>
-    ${mobileCarouselControls('home-class-cards', classTypes().length)}
-    <div class="private reveal">
-      <div><h3>${t('Prefer one-to-one?', '希望获得一对一指导？')}</h3><p>${t('Private coaching and therapy built around your body and goals.', '根据您的身体状况与目标，安排专属的一对一训练或理疗。')}</p></div>
-      <a class="btn btn--ghost" href="${r}classes/private-1-to-1/">${t('Explore Private 1:1', '了解私人一对一')}</a>
+    <div class="section__head"><h2>${t('Classes', '课程')}</h2></div>
+    <div class="class-choices">
+      <a class="tile" href="${r}timetable/">
+        <div class="tile__img"><img src="${A}${photoUrl('class-yoga.jpg')}" alt="" loading="lazy" width="1200" height="900"></div>
+        <div class="tile__body"><h3>${t('Group Classes', '团体课程')} ${icon.arrow}</h3><p>${t('Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch. See times, instructors and available classes.', '瑜伽、垫上普拉提与体能训练、理疗伸展。查看上课时间、导师和可预约课程。')}</p></div>
+      </a>
+      <a class="tile" href="${r}classes/private-1-to-1/">
+        <div class="tile__img"><img src="${A}${photoUrl('hero-coach.jpg')}" alt="" loading="lazy" width="1200" height="900"></div>
+        <div class="tile__body"><h3>${t('Private 1:1', '私人一对一')} ${icon.arrow}</h3><p>${t('Individual coaching tailored to your goals. Ask the studio about a private session.', '根据您的目标安排个人指导。欢迎向工作室咨询私人课程。')}</p></div>
+      </a>
     </div>
   </div>
 </section>
@@ -239,7 +215,7 @@ function home() {
     <div class="pricing mobile-carousel" id="home-price-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Explore pricing options', '浏览价格方案')}">
       ${priceCard(packages.find(p => p.appOffer), '#download', t('Get started', '立即开始'))}
       ${priceCard(packages.find(p => p.featured), site.links.packages, t('Choose pack', '选择配套'))}
-      ${priceCard({ ...membershipsRecurring[2], featured: false, badge: null }, site.links.memberships, t('See memberships', '查看会员方案'))}
+      ${priceCard({ ...membershipsRecurring[2], featured: false, badge: null }, site.links.memberships, t('Choose membership', '选择会员方案'))}
     </div>
     ${mobileCarouselControls('home-price-cards', 3)}
     ${topupBlock()}
@@ -386,7 +362,7 @@ ${pageHero({ r, title: t('About Healthtinity', '关于 Healthtinity'), lead: t('
       <p class="lead">${t('We offer a diverse range of group classes, personalised 1:1 movement coaching, corporate wellness and professional teacher training programmes.', '我们提供多种团体课、个性化一对一运动指导、企业健康活动及专业导师培训课程。')}</p>
       <p>${t('Rooted in physio-informed movement principles, we emphasise small-group classes, hands-on guidance and personalised attention to help individuals build strength, improve mobility and move with confidence.', '我们以借鉴物理治疗知识的运动原则为基础，注重小班教学、实操指导及个人化关注，帮助每位学员增强力量、改善活动能力，更自信地运动。')}</p>
       <p>${t('We believe movement is for everyone, regardless of age, experience or fitness level.', '我们相信，无论年龄、经验或体能水平如何，每个人都可以享受运动。')}</p>
-      <div class="actions"><a class="arrow-link" href="${r}classes/yoga/">${t('Explore our classes', '浏览我们的课程')} ${icon.arrow}</a><a class="arrow-link" href="${r}classes/private-1-to-1/">${t('Discover Private 1:1', '了解私人一对一')} ${icon.arrow}</a></div>
+      <div class="actions"><a class="arrow-link" href="${r}timetable/">${t('Group Classes', '团体课程')} ${icon.arrow}</a><a class="arrow-link" href="${r}classes/private-1-to-1/">${t('Discover Private 1:1', '了解私人一对一')} ${icon.arrow}</a></div>
     </div>
   </div>
 </section>
@@ -524,6 +500,7 @@ function packagePage() {
     description: t('Healthtinity class packages: New Members Starter Pack (5 classes for $60), shareable class packs with bonus classes, and HT Wallet Top Up & Flow.', 'Healthtinity 课程配套：新会员体验配套（$60 体验 5 堂课）、可共享并附赠课程的课程配套，以及 HT 钱包储值随心练。'),
     body: `
 ${pageHero({ r, title: t('Class <em>packages</em>.', '课程<em>配套</em>。'), lead: t('Practise at your own pace. Larger packs come with bonus classes, and many are shareable with family and friends.', '按自己的节奏练习。较大的配套附赠更多课程，而且多数可与家人朋友共享。'), crumbs: [[t('Pricing', '价格')], [t('Packages', '课程配套')]], extra: pricingTabs('package') })}
+${bookingWidget('packages')}
 <section class="section section--flush">
   <div class="container">
     <div class="pricing pricing--packs mobile-carousel" id="package-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Browse class packages', '浏览课程配套')}">
@@ -559,6 +536,7 @@ function membershipPage() {
     description: t('Unlimited group class memberships at Healthtinity Singapore, from $162/month. Upfront and recurring options.', 'Healthtinity 新加坡团体课无限上会员方案，每月 $162 起，提供一次性付款及自动续费选项。'),
     body: `
 ${pageHero({ r, title: t('Unlimited <em>memberships</em>.', '无限上课<em>会员</em>。'), lead: t('Build a consistent practice with unlimited group classes: Yoga, Mat Pilates, Therapy and more.', '团体课无限上：瑜伽、垫上普拉提、理疗等，帮助您建立持续的练习习惯。'), crumbs: [[t('Pricing', '价格')], [t('Memberships', '会员')]], extra: pricingTabs('membership') })}
+${bookingWidget('memberships')}
 <section class="section section--flush">
   <div class="container">
     <div class="group-head reveal"><h2>${t('Upfront payment', '一次性付款')}</h2><p class="muted">${t('Pay once, practise unlimited.', '付款一次，无限练习。')}</p></div>
@@ -658,56 +636,16 @@ const faqSection = (r, items) => `
 // =====================================================================
 function timetable() {
   const r = '../';
-  const coachSlug = Object.fromEntries(L.team().map((m) => [m.name.replace(/^Dr /, ''), m.slug]));
-  const total = schedule.reduce((n, d) => n + d.classes.length, 0);
-  const categories = L.categories();
-  const faqs = L.faqs();
   return {
-    path: 'timetable/',
-    active: 'timetable',
-    og: {
-      title: t(`This week at Healthtinity: ${total} classes`, `Healthtinity 本周课表：${total} 堂课`),
-      description: t('Yoga, Mat Pilates & Conditioning, and Therapy & Stretch, morning to evening, 7 days a week at Upper Thomson. Book up to 7 days ahead in the HT Life app.', '瑜伽、垫上普拉提与体能训练、理疗伸展，每周 7 天从早到晚在 Upper Thomson 开课。可在 HT Life 应用程序提前 7 天预约。'),
-    },
-    title: t('Group Class Schedule', '团体课课表'),
-    description: t(`Weekly Yoga, Mat Pilates and Therapy class schedule at Healthtinity, Upper Thomson. ${total} classes a week.`, `Healthtinity（Upper Thomson）每周瑜伽、垫上普拉提与理疗课表，每周 ${total} 堂课。`),
-    body: `
-${pageHero({ r, title: t('This week at <em>the studio</em>.', '本周<em>课表</em>。'), lead: t(`${total} classes a week across Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch. Bookings open 7 days ahead and close 1 hour before class.`, `每周 ${total} 堂课，涵盖瑜伽、垫上普拉提与体能训练、理疗伸展。预约于 7 天前开放，课程开始前 1 小时截止。`), crumbs: [[t('Schedule', '课表')]], extra: `<div class="actions schedule-actions"><a class="btn btn--primary" href="${site.links.schedule}"><span class="desktop-label">${t('Book on live schedule', '在线预约')}</span><span class="mobile-label">${t('Book a class', '在线预约')}</span></a><a class="btn btn--ghost" href="${site.apps.ios}" target="_blank" rel="noopener"><span class="desktop-label">${t('Get the HT Life app', '下载 HT Life 应用程序')}</span><span class="mobile-label">${t('Get the app', '下载应用')}</span></a></div>` })}
-<section class="section section--flush">
-  <div class="container">
-    <div class="sched-controls">
-      <div class="day-tabs" role="tablist" aria-label="${t('Day', '日期')}">
-        ${schedule.map((d, i) => `<button role="tab" class="day-tab" data-day="${d.day}" aria-selected="${i === 0}"><span>${L.day(d)}</span><small>${t(`${d.classes.length} classes`, `${d.classes.length} 堂课`)}</small></button>`).join('')}
-      </div>
-      <div class="chips" aria-label="${t('Filter by category', '按类别筛选')}">
-        ${categories.map(([k, label], i) => `<button class="chip${i === 0 ? ' is-active' : ''}" data-cat="${k}">${label}</button>`).join('')}
-      </div>
-    </div>
-    ${schedule.map((d, i) => `
-    <div class="day" data-day-panel="${d.day}"${i === 0 ? '' : ' hidden'}>
-      <h2 class="day__title">${L.dayFull(d)}</h2>
-      <ul class="sched">
-        ${d.classes.map((c) => {
-          const cat = classCategory(c.name);
-          const n = className(c.name);
-          const slug = coachSlug[c.coach];
-          return `
-        <li class="sched__row" data-cat="${cat}">
-          <div class="sched__time"><strong>${c.time}</strong><span>${t(`${c.mins} mins`, `${c.mins} 分钟`)}</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--${cat}">${categories.find(([k]) => k === cat)[1]}</span>${n.flag ? `<span class="sched__flag">${n.flag}</span>` : ''}
-            <h3>${esc(n.name)}</h3>
-            <p>${c.coach ? `${t('with', '导师：')} ${slug ? `<a href="${r}team/${slug}/">${esc(c.coach)}</a>` : esc(c.coach)} · ` : ''}${site.room}</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="${site.links.schedule}">${t('Book', '预约')}</a>
-        </li>`;
-        }).join('')}
-      </ul>
-    </div>`).join('')}
-    <p class="fineprint">${t(`This is our typical weekly schedule. Instructors and classes can change; see the <a href="${site.links.schedule}">live schedule</a> for real-time availability and waitlists.`, `以上为一般每周课表，导师和课程可能有所变动。实时名额及候补情况请查看<a href="${site.links.schedule}">在线课表</a>。`)}</p>
-  </div>
-</section>
-${faqSection(r, [faqs[0], faqs[1], faqs[2]])}`,
+    path: 'timetable/', active: 'timetable', title: t('Group Classes', '团体课程'),
+    description: t('See class times, instructors and availability for Yoga, Mat Pilates & Conditioning, and Therapy & Stretch at Upper Thomson. Select a class to book.', '查看 Upper Thomson 瑜伽、垫上普拉提与体能训练、理疗伸展的上课时间、导师与名额，选择课程即可预约。'),
+    body: `${groupSchedule(true)}
+<section class="section section--flush"><div class="container">
+  <h2>${t('About the classes', '了解团体课程')}</h2>
+  <nav class="class-nav" aria-label="${t('Class descriptions', '课程介绍')}">
+    ${classPages.filter(c => c.category !== 'private').map(c => `<a href="${r}classes/${c.slug}/">${esc(isZh() ? c.title_zh : c.title)}</a>`).join('')}
+  </nav>
+</div></section>`,
   };
 }
 

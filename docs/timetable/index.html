@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Group Class Schedule | Healthtinity</title>
-  <meta name="description" content="Weekly Yoga, Mat Pilates and Therapy class schedule at Healthtinity, Upper Thomson. 53 classes a week.">
+  <title>Group Classes | Healthtinity</title>
+  <meta name="description" content="See class times, instructors and availability for Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch at Upper Thomson. Select a class to book.">
   <meta name="theme-color" content="#007EA1">
   <link rel="canonical" href="https://jianwongdesign.github.io/healthtinity-revamp/timetable/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Healthtinity">
   <meta property="og:url" content="https://jianwongdesign.github.io/healthtinity-revamp/timetable/">
-  <meta property="og:title" content="This week at Healthtinity: 53 classes">
-  <meta property="og:description" content="Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch, morning to evening, 7 days a week at Upper Thomson. Book up to 7 days ahead in the HT Life app.">
+  <meta property="og:title" content="Group Classes | Healthtinity">
+  <meta property="og:description" content="See class times, instructors and availability for Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch at Upper Thomson. Select a class to book.">
   <meta property="og:image" content="https://jianwongdesign.github.io/healthtinity-revamp/assets/img/og/share-en.jpg?v=d0cd25da">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,8 +20,8 @@
   <meta property="og:locale:alternate" content="zh_SG">
   
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="This week at Healthtinity: 53 classes">
-  <meta name="twitter:description" content="Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch, morning to evening, 7 days a week at Upper Thomson. Book up to 7 days ahead in the HT Life app.">
+  <meta name="twitter:title" content="Group Classes | Healthtinity">
+  <meta name="twitter:description" content="See class times, instructors and availability for Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch at Upper Thomson. Select a class to book.">
   <meta name="twitter:image" content="https://jianwongdesign.github.io/healthtinity-revamp/assets/img/og/share-en.jpg?v=d0cd25da">
   <meta name="twitter:image:alt" content="Healthtinity: coaches who know your name. Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, Singapore.">
   <link rel="icon" type="image/png" href="../assets/img/logo-64.png">
@@ -32,11 +32,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=13a758a7">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7e404af4">
   <script>document.documentElement.classList.add('js')</script>
   
 </head>
-<body data-booking-page="../book/" data-booking-origin="aHR0cHM6Ly9oZWFsdGh0aW5pdHkuY29t">
+<body data-booking-page="../book/" data-booking-origin="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20=">
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="announce" hidden>
@@ -55,9 +55,9 @@
       <nav class="nav__links" aria-label="Main">
         <a href="../">Home</a>
         <div class="dropdown">
-          <button class="dropdown__btn" aria-expanded="false" aria-controls="classes-menu" data-dropdown>Classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="dropdown__btn is-active" aria-expanded="false" aria-controls="classes-menu" data-dropdown>Classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dropdown__menu" id="classes-menu">
-            <a href="../classes/yoga/">Yoga</a><a href="../classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="../classes/therapy-stretch/">Therapy &amp; Stretch</a><a href="../classes/private-1-to-1/">Private 1:1</a>
+            <a href="../timetable/" aria-current="page">Group Classes</a><a href="../classes/private-1-to-1/">Private 1:1</a>
           </div>
         </div>
         <a href="../team/">Team</a>
@@ -79,8 +79,9 @@
         <a href="../timetable/" lang="en" hreflang="en" aria-current="true">EN</a>
         <a href="../zh/timetable/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
       </div>
-        <a class="btn btn--primary btn--sm" href="../book/?view=timetable">Book a class</a>
+        <a class="btn btn--primary btn--sm" data-open-booking="timetable" href="../timetable/">Book a class</a>
       </div>
+      <a class="btn btn--primary nav__book-mobile" data-open-booking="timetable" href="../timetable/">Book</a>
       <div class="lang lang--bar" role="group" aria-label="Language / 语言">
         <a href="../timetable/" lang="en" hreflang="en" aria-current="true">EN</a>
         <a href="../zh/timetable/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
@@ -91,583 +92,36 @@
     </div>
     <div class="mobile-menu" id="mobile-navigation" data-menu inert>
       <a href="../">Home</a>
-      <details class="mobile-classes">
+      <details class="mobile-classes" open>
         <summary>Classes</summary>
-        <div><a href="../classes/yoga/">Yoga</a><a href="../classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="../classes/therapy-stretch/">Therapy &amp; Stretch</a><a href="../classes/private-1-to-1/">Private 1:1</a></div>
+        <div><a href="../timetable/" aria-current="page">Group Classes</a><a href="../classes/private-1-to-1/">Private 1:1</a></div>
       </details>
       <a href="../team/">Team</a>
       <a href="../package/">Packages</a>
       <a href="../membership/">Memberships</a>
       <a href="../corporate-wellness/">Corporate Wellness</a>
-      <a href="../timetable/">Group class schedule</a>
       <a href="../contact-us/">Contact us</a>
       <a href="../academy/">Training &amp; Education</a>
       <a href="../faqs/">FAQ</a>
-      <a class="btn btn--primary" href="../book/?view=timetable">Book a class</a>
+      <a class="btn btn--primary" data-open-booking="timetable" href="../timetable/">Book a class</a>
     </div>
   </header>
 
   <main id="main">
-
-
-<section class="page-hero page-hero--standard">
-  <div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="../">Home</a> <span>/</span> <span aria-current="page">Schedule</span>
-    </nav>
-    <h1>This week at <em>the studio</em>.</h1>
-    <p class="lead">53 classes a week across Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch. Bookings open 7 days ahead and close 1 hour before class.</p>
-    <div class="actions schedule-actions"><a class="btn btn--primary" href="../book/?view=timetable"><span class="desktop-label">Book on live schedule</span><span class="mobile-label">Book a class</span></a><a class="btn btn--ghost" href="https://apps.apple.com/sg/app/ht-life/id6797768622" target="_blank" rel="noopener"><span class="desktop-label">Get the HT Life app</span><span class="mobile-label">Get the app</span></a></div>
-  </div>
-</section>
-<section class="section section--flush">
-  <div class="container">
-    <div class="sched-controls">
-      <div class="day-tabs" role="tablist" aria-label="Day">
-        <button role="tab" class="day-tab" data-day="Mon" aria-selected="true"><span>Mon</span><small>8 classes</small></button><button role="tab" class="day-tab" data-day="Tue" aria-selected="false"><span>Tue</span><small>8 classes</small></button><button role="tab" class="day-tab" data-day="Wed" aria-selected="false"><span>Wed</span><small>8 classes</small></button><button role="tab" class="day-tab" data-day="Thu" aria-selected="false"><span>Thu</span><small>8 classes</small></button><button role="tab" class="day-tab" data-day="Fri" aria-selected="false"><span>Fri</span><small>8 classes</small></button><button role="tab" class="day-tab" data-day="Sat" aria-selected="false"><span>Sat</span><small>6 classes</small></button><button role="tab" class="day-tab" data-day="Sun" aria-selected="false"><span>Sun</span><small>7 classes</small></button>
-      </div>
-      <div class="chips" aria-label="Filter by category">
-        <button class="chip is-active" data-cat="all">All classes</button><button class="chip" data-cat="yoga">Yoga</button><button class="chip" data-cat="pilates">Mat Pilates & Conditioning</button><button class="chip" data-cat="therapy">Therapy & Stretch</button>
-      </div>
+<section id="live-booking" class="group-schedule" data-rezerv-booking data-fixed-schedule>
+    <div class="container">
+      <h1 id="booking-title" tabindex="-1">Group Classes</h1>
+      <p>Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch. Choose a class below to book.</p>
+      <iframe class="booking__frame" data-booking-frame src="https://widgets.rezerv.co/timetable?businessId=a693bc84-8c0a-4266-bb42-0e796efe1cb0&amp;businessUrl=https%3A%2F%2Fbook.healthtinity.com&amp;fontFamily=Inter&amp;gaEnabled=false&amp;gaId=&amp;hideBranding=false&amp;layout=list&amp;openInNewTab=true&amp;outlinedButtonColor=%2300708F&amp;primaryBackground=%23FFFFFF&amp;secondaryBackground=%23EAF6FA&amp;solidButtonBackground=%23007EA1&amp;solidButtonText=%23FFFFFF&amp;textColor=%230F2B46&amp;subCategory=Show+all&amp;showRatings=false&amp;showPrice=true&amp;scheduleViewType=list&amp;scheduleViewTypeOrder=%5B%22list%22%2C%22grid%22%5D&amp;scheduleViewTypeVisibility=%7B%22list%22%3Atrue%2C%22grid%22%3Atrue%7D&amp;noClassDisplay=4&amp;showSlotsLeft=false&amp;showSwitcherTabs=false&amp;scheduleTabs=%5B%7B%22id%22%3A%22classes%22%2C%22label%22%3A%22Classes%22%2C%22source%22%3A%22classes%22%2C%22visible%22%3Atrue%7D%2C%7B%22id%22%3A%22appointments%22%2C%22label%22%3A%22Appointments%22%2C%22source%22%3A%22appointments%22%2C%22visible%22%3Afalse%7D%5D" title="Live group class schedule and instructors" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vdGltZXRhYmxl" class="booking__fallback" data-rezerv-direct href="https://book.healthtinity.com/timetable" target="_blank" rel="noopener">Open schedule in Rezerv ↗</a>
     </div>
-    
-    <div class="day" data-day-panel="Mon">
-      <h2 class="day__title">Monday</h2>
-      <ul class="sched">
-        
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>7:45am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Vinyasa Dynamic</h3>
-            <p>with <a href="../team/mary-low/">Mary Low</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>9:00am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span>
-            <h3>Therapy: Mobility</h3>
-            <p>with <a href="../team/mary-low/">Mary Low</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>11:15am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span><span class="sched__flag">Off Peak</span>
-            <h3>Hatha Yoga</h3>
-            <p>with <a href="../team/angie-choo/">Angie Choo</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>12:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span><span class="sched__flag">Off Peak</span>
-            <h3>Therapy: Myofascial Release &amp; Stretch</h3>
-            <p>with <a href="../team/angie-choo/">Angie Choo</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>4:45pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span><span class="sched__flag">Off Peak</span>
-            <h3>Tone &amp; Sculpt</h3>
-            <p>with <a href="../team/mary-low/">Mary Low</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>6:00pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Split &amp; Balance</h3>
-            <p>with <a href="../team/mary-low/">Mary Low</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>7:15pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span>
-            <h3>Warm Mat Pilates</h3>
-            <p>with Cindy Tan · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>8:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Yin &amp; Restore</h3>
-            <p>with Cindy Tan · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-      </ul>
-    </div>
-    <div class="day" data-day-panel="Tue" hidden>
-      <h2 class="day__title">Tuesday</h2>
-      <ul class="sched">
-        
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>7:45am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Hatha Yoga</h3>
-            <p>Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>9:00am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span>
-            <h3>Warm Tone &amp; Sculpt</h3>
-            <p>Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>11:15am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span><span class="sched__flag">Off Peak</span>
-            <h3>Yoga Foundation</h3>
-            <p>with Cindy Tan · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>12:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span><span class="sched__flag">Off Peak</span>
-            <h3>Mat Pilates</h3>
-            <p>with Cindy Tan · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>4:45pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span><span class="sched__flag">Off Peak</span>
-            <h3>Warm Hatha</h3>
-            <p>with <a href="../team/daniel-ding/">Daniel Ding</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>6:00pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span>
-            <h3>Mat Pilates Foundation</h3>
-            <p>with <a href="../team/daniel-ding/">Daniel Ding</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>7:15pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Hatha Yoga</h3>
-            <p>with <a href="../team/daniel-ding/">Daniel Ding</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>8:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span>
-            <h3>Therapy: Upper Body Stretch</h3>
-            <p>with <a href="../team/daniel-ding/">Daniel Ding</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-      </ul>
-    </div>
-    <div class="day" data-day-panel="Wed" hidden>
-      <h2 class="day__title">Wednesday</h2>
-      <ul class="sched">
-        
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>7:45am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Hot Detox</h3>
-            <p>Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>9:00am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Wheel Yoga</h3>
-            <p>Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>11:15am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span><span class="sched__flag">Off Peak</span>
-            <h3>Mat Pilates</h3>
-            <p>with Ethan Lim · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>12:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span><span class="sched__flag">Off Peak</span>
-            <h3>Therapy: Full Body Stretch</h3>
-            <p>with Ethan Lim · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>4:45pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span><span class="sched__flag">Off Peak</span>
-            <h3>Yoga Foundation</h3>
-            <p>with <a href="../team/jade-lim/">Jade Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>6:00pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span>
-            <h3>Therapy: Upper Body Stretch</h3>
-            <p>with <a href="../team/jade-lim/">Jade Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>7:15pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Hot Vinyasa</h3>
-            <p>with <a href="../team/zenn-lim/">Zenn Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>8:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span>
-            <h3>Therapy: Mobility</h3>
-            <p>with <a href="../team/zenn-lim/">Zenn Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-      </ul>
-    </div>
-    <div class="day" data-day-panel="Thu" hidden>
-      <h2 class="day__title">Thursday</h2>
-      <ul class="sched">
-        
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>7:45am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span>
-            <h3>Tone &amp; Sculpt</h3>
-            <p>with <a href="../team/hasita-j/">Hasita J</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>9:00am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span>
-            <h3>Mat Pilates Foundation</h3>
-            <p>with Cindy Tan · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>11:15am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span><span class="sched__flag">Off Peak</span>
-            <h3>Therapy: Full Body Stretch</h3>
-            <p>with Cindy Tan · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>12:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span><span class="sched__flag">Off Peak</span>
-            <h3>Mat Pilates Foundation</h3>
-            <p>with Cindy Tan · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>4:45pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span><span class="sched__flag">Off Peak</span>
-            <h3>Mat Pilates</h3>
-            <p>with <a href="../team/hasita-j/">Hasita J</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>6:00pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Hot Core Flow</h3>
-            <p>with <a href="../team/mary-low/">Mary Low</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>7:15pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span>
-            <h3>Therapy: Mobility</h3>
-            <p>with <a href="../team/mary-low/">Mary Low</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>8:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Gentle Flow</h3>
-            <p>with <a href="../team/mary-low/">Mary Low</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-      </ul>
-    </div>
-    <div class="day" data-day-panel="Fri" hidden>
-      <h2 class="day__title">Friday</h2>
-      <ul class="sched">
-        
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>7:45am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span>
-            <h3>Mat Pilates Dynamic</h3>
-            <p>with Ethan Lim · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>9:00am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span>
-            <h3>Therapy: Myofascial Release &amp; Stretch</h3>
-            <p>with Ethan Lim · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>11:15am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span><span class="sched__flag">Off Peak</span>
-            <h3>Gentle Flow</h3>
-            <p>with Ethan Lim · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>12:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span><span class="sched__flag">Off Peak</span>
-            <h3>Warm Hatha</h3>
-            <p>with Ethan Lim · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>4:45pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span><span class="sched__flag">Off Peak</span>
-            <h3>Therapy: Full Body Stretch</h3>
-            <p>with <a href="../team/jade-lim/">Jade Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>6:00pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Warm Hatha</h3>
-            <p>with <a href="../team/jade-lim/">Jade Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>7:15pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Inversion &amp; Arm Balance</h3>
-            <p>with <a href="../team/zenn-lim/">Zenn Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>8:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span>
-            <h3>Therapy: Full Body Stretch</h3>
-            <p>with <a href="../team/zenn-lim/">Zenn Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-      </ul>
-    </div>
-    <div class="day" data-day-panel="Sat" hidden>
-      <h2 class="day__title">Saturday</h2>
-      <ul class="sched">
-        
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>8:00am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Hot Vinyasa</h3>
-            <p>with <a href="../team/zenn-lim/">Zenn Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>9:15am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span>
-            <h3>Therapy: Mobility</h3>
-            <p>with <a href="../team/zenn-lim/">Zenn Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>10:30am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Hot Core Flow</h3>
-            <p>with <a href="../team/zenn-lim/">Zenn Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>11:45am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Yoga Foundation</h3>
-            <p>with <a href="../team/ben-ting/">Ben Ting</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>1:00pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Wheel Yoga</h3>
-            <p>with <a href="../team/ben-ting/">Ben Ting</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>2:15pm</strong><span>90 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Ashtanga Primary Series</h3>
-            <p>with <a href="../team/jade-lim/">Jade Lim</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-      </ul>
-    </div>
-    <div class="day" data-day-panel="Sun" hidden>
-      <h2 class="day__title">Sunday</h2>
-      <ul class="sched">
-        
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>8:00am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Gentle Flow</h3>
-            <p>Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>9:15am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Wheel Yoga</h3>
-            <p>Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="therapy">
-          <div class="sched__time"><strong>10:30am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--therapy">Therapy & Stretch</span>
-            <h3>Therapy: Full Body Stretch</h3>
-            <p>Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="pilates">
-          <div class="sched__time"><strong>11:45am</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--pilates">Mat Pilates & Conditioning</span>
-            <h3>Hot Tone &amp; Sculpt</h3>
-            <p>Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>1:00pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Core Flow</h3>
-            <p>with <a href="../team/mary-low/">Mary Low</a> · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>2:15pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Hatha Yoga</h3>
-            <p>with Zi Wei Ng · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-        <li class="sched__row" data-cat="yoga">
-          <div class="sched__time"><strong>3:30pm</strong><span>60 mins</span></div>
-          <div class="sched__info">
-            <span class="sched__cat sched__cat--yoga">Yoga</span>
-            <h3>Gentle Flow</h3>
-            <p>with Zi Wei Ng · Courage Studio</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="../book/?view=timetable">Book</a>
-        </li>
-      </ul>
-    </div>
-    <p class="fineprint">This is our typical weekly schedule. Instructors and classes can change; see the <a href="../book/?view=timetable">live schedule</a> for real-time availability and waitlists.</p>
-  </div>
-</section>
-
-<section class="section section--sand">
-  <div class="container split split--faq">
-    <div class="reveal">
-      <h2>Good to <em>know</em>.</h2>
-      <p class="muted">More answers on our <a href="../faqs/">FAQ page</a>, or <a href="https://wa.me/6582829515" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
-    </div>
-    <div class="reveal">
-<div class="faq">
-  <details><summary>How do I book a class?</summary><p>All classes must be booked through the Healthtinity booking website or application. Bookings open seven days in advance and close one hour before the class begins. Your place is secured only after the booking is shown as confirmed in your account.</p></details>
-  <details><summary>How early should I arrive?</summary><p>Please arrive at least 10 minutes before the class begins so that you have enough time to check in and prepare. Late entry may be refused for safety reasons and to avoid disrupting the class. A refused late entry will be treated as a late cancellation or no-show.</p></details>
-  <details><summary>What is Healthtinity's cancellation policy?</summary><p>Cancel in the HT Life app at least 10 hours before classes that start before 10am, or at least 5 hours before classes that start at 10am or later. Cancellations after the applicable deadline count as late. Check the app for the latest cancellation policy. <a href="#download">Get the HT Life app</a></p></details>
-</div></div>
-  </div>
-</section>
+  </section>
+<section class="section section--flush"><div class="container">
+  <h2>About the classes</h2>
+  <nav class="class-nav" aria-label="Class descriptions">
+    <a href="../classes/yoga/">Yoga</a><a href="../classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="../classes/therapy-stretch/">Therapy &amp; Stretch</a>
+  </nav>
+</div></section>
 <section id="studio-offers" class="promotions" data-promotions-api="https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/promotions" data-terms-url="../terms/terms-and-conditions/" aria-label="Studio promotions" hidden></section>
   </main>
 
@@ -696,11 +150,11 @@
       </div>
       <div>
         <h4>Classes</h4>
-        <a href="../classes/yoga/">Yoga</a><a href="../classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="../classes/therapy-stretch/">Therapy &amp; Stretch</a><a href="../classes/private-1-to-1/">Private 1:1</a>
+        <a href="../timetable/" aria-current="page">Group Classes</a><a href="../classes/private-1-to-1/">Private 1:1</a>
       </div>
       <div class="footer__pricing">
         <h4>Booking & pricing</h4>
-        <a href="../book/">Live class schedule</a>
+        <a data-open-booking="timetable" href="../timetable/">Live class schedule</a>
         <a href="../package/">Packages</a>
         <a href="../membership/">Memberships</a>
         <a href="../corporate-wellness/">Corporate Wellness</a>
@@ -731,9 +185,10 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span>Chat with us</span>
   </a>
 
-  <script src="../assets/js/main.js?v=0e3445c8" defer></script>
 
+  <script src="../assets/js/main.js?v=0bedc3c1" defer></script>
+  <script src="../assets/js/booking.js?v=74badb5a" defer></script>
 
-  <script src="../assets/js/promotions.js?v=0bf6f7e0" defer></script>
+  <script src="../assets/js/promotions.js?v=dd4abb1d" defer></script>
 </body>
 </html>

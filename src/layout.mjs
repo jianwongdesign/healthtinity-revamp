@@ -2,7 +2,7 @@ import { wa, SITE_URL, BOOK } from './data.mjs';
 import { t, ar, isZh, L } from './i18n.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { classPages, classLabel } from './classes.mjs';
+import { bookingWidget } from './booking.mjs';
 
 // Content hash per asset, so each deploy busts browser/CDN caches when a file changes
 export const assetVersion = (f) => createHash('md5').update(readFileSync(new URL(`./assets/${f}`, import.meta.url))).digest('hex').slice(0, 8);
@@ -62,12 +62,18 @@ export const ctaBand = (r) => {
   return `<section id="studio-offers" class="promotions" data-promotions-api="${esc(promotionsApi)}"${fallback} data-terms-url="${r}terms/terms-and-conditions/" aria-label="${t('Studio promotions', '工作室优惠')}" hidden></section>`;
 };
 
+export function classMenuLinks(r, path = '') {
+  return [['timetable/', t('Group Classes', '团体课程')], ['classes/private-1-to-1/', t('Private 1:1', '私人一对一')]]
+    .map(([url, label]) => `<a href="${r}${url}"${path === url ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+}
+
 export function layout({ path = '', title, description, body, active = '', schema = '', file, og = {} }) {
   const site = L.site();
   const depth = path.split('/').filter(Boolean).length;
   const r = '../'.repeat(depth);
   const A = ar(r); // asset root
   const home = r || './';
+  const inlineBooking = body.includes('data-rezerv-booking');
   const a = (key) => (active === key ? ' aria-current="page"' : '');
   const fullTitle = path === '' ? t('Healthtinity | Yoga, Pilates & Rehab Therapy Studio in Singapore', 'Healthtinity | 新加坡瑜伽、普拉提与康复疗法工作室') : `${title} | Healthtinity`;
   // Same page in the other language
@@ -149,9 +155,9 @@ export function layout({ path = '', title, description, body, active = '', schem
       <nav class="nav__links" aria-label="${t('Main', '主菜单')}">
         <a href="${home}"${a('home')}>${t('Home', '首页')}</a>
         <div class="dropdown">
-          <button class="dropdown__btn${active === 'classes' ? ' is-active' : ''}" aria-expanded="false" aria-controls="classes-menu" data-dropdown>${t('Classes', '课程')} ${icon.chev}</button>
+          <button class="dropdown__btn${active === 'classes' || active === 'timetable' ? ' is-active' : ''}" aria-expanded="false" aria-controls="classes-menu" data-dropdown>${t('Classes', '课程')} ${icon.chev}</button>
           <div class="dropdown__menu" id="classes-menu">
-            ${classPages.map(c => `<a href="${r}classes/${c.slug}/"${path === `classes/${c.slug}/` ? ' aria-current="page"' : ''}>${esc(classLabel(c))}</a>`).join('')}
+            ${classMenuLinks(r, path)}
           </div>
         </div>
         <a href="${r}team/"${a('team')}>${t('Team', '团队')}</a>
@@ -172,6 +178,7 @@ export function layout({ path = '', title, description, body, active = '', schem
         ${langSwitch()}
         <a class="btn btn--primary btn--sm" href="${site.links.schedule}">${t('Book a class', '预约课程')}</a>
       </div>
+      <a class="btn btn--primary nav__book-mobile" href="${site.links.schedule}">${t('Book', '预约')}</a>
       ${langSwitch(' lang--bar')}
       <button class="nav__toggle" aria-label="${t('Open menu', '打开菜单')}" aria-expanded="false" aria-controls="mobile-navigation" data-menu-toggle>
         <span></span><span></span>
@@ -179,15 +186,14 @@ export function layout({ path = '', title, description, body, active = '', schem
     </div>
     <div class="mobile-menu" id="mobile-navigation" data-menu inert>
       <a href="${home}">${t('Home', '首页')}</a>
-      <details class="mobile-classes"${active === 'classes' ? ' open' : ''}>
+      <details class="mobile-classes"${active === 'classes' || active === 'timetable' ? ' open' : ''}>
         <summary>${t('Classes', '课程')}</summary>
-        <div>${classPages.map(c => `<a href="${r}classes/${c.slug}/"${path === `classes/${c.slug}/` ? ' aria-current="page"' : ''}>${esc(classLabel(c))}</a>`).join('')}</div>
+        <div>${classMenuLinks(r, path)}</div>
       </details>
       <a href="${r}team/">${t('Team', '团队')}</a>
       <a href="${r}package/">${t('Packages', '课程配套')}</a>
       <a href="${r}membership/">${t('Memberships', '会员')}</a>
       <a href="${r}corporate-wellness/">${t('Corporate Wellness', '企业健康活动')}</a>
-      <a href="${r}timetable/">${t('Group class schedule', '团体课课表')}</a>
       <a href="${r}contact-us/">${t('Contact us', '联系我们')}</a>
       <a href="${r}academy/"${a('academy')}>${t('Training &amp; Education', '培训与进修')}</a>
       <a href="${r}faqs/">${t('FAQ', '常见问题')}</a>
@@ -225,11 +231,11 @@ ${ctaBand(r)}
       </div>
       <div>
         <h4>${t('Classes', '课程')}</h4>
-        ${classPages.map(c => `<a href="${r}classes/${c.slug}/">${esc(classLabel(c))}</a>`).join('')}
+        ${classMenuLinks(r, path)}
       </div>
       <div class="footer__pricing">
         <h4>${t('Booking & pricing', '预约与价格')}</h4>
-        <a href="${r}book/">${t('Live class schedule', '实时课表')}</a>
+        <a href="${site.links.schedule}">${t('Live class schedule', '实时课表')}</a>
         <a href="${r}package/">${t('Packages', '课程配套')}</a>
         <a href="${r}membership/">${t('Memberships', '会员')}</a>
         <a href="${r}corporate-wellness/">${t('Corporate Wellness', '企业健康活动')}</a>
@@ -260,8 +266,9 @@ ${ctaBand(r)}
     ${icon.wa}<span>${t('Chat with us', '联系我们')}</span>
   </a>
 
+${inlineBooking ? '' : bookingWidget('timetable', true)}
   <script src="${A}assets/js/main.js?v=${ver.js}" defer></script>
-${active === 'book' ? `  <script src="${A}assets/js/booking.js?v=${ver.booking}" defer></script>` : ''}
+  <script src="${A}assets/js/booking.js?v=${ver.booking}" defer></script>
 ${active === 'classes' ? `  <script src="${A}assets/js/classes.js?v=${ver.classes}" defer></script>` : ''}
   <script src="${A}assets/js/promotions.js?v=${ver.promos}" defer></script>
 </body>
@@ -272,7 +279,7 @@ ${active === 'classes' ? `  <script src="${A}assets/js/classes.js?v=${ver.classe
   const bookingPath = new URL(href[1].replace(/&amp;/g, '&'));
   const view = { '/timetable': 'timetable', '/package': 'packages', '/membership': 'memberships' }[bookingPath.pathname.replace(/\/$/, '')];
   if (view && !bookingPath.search && !bookingPath.hash && !tag.includes('data-rezerv-direct')) {
-    return tag.replace(href[0], `href="${r}book/?view=${view}"`);
+    return tag.replace(href[0], `data-open-booking="${view}" href="${r}${bookingPath.pathname.replace(/^\/|\/$/g, '')}/"`);
   }
   // The Hostinger preview proxy rewrites absolute hrefs. Keep the intended
   // external booking destination separately for the browser to restore.

@@ -123,6 +123,10 @@
         link.addEventListener('click', () => { if (popup) dialog?.close(); });
       } else {
         link.href = destination.href;
+        const bookingPage = new URL(document.body.dataset.bookingPage, document.baseURI);
+        if (destination.origin === bookingPage.origin && destination.pathname === bookingPage.pathname && destination.searchParams.has('view')) {
+          link.dataset.openBooking = destination.searchParams.get('view');
+        }
       }
       actions.append(link);
     }
@@ -227,6 +231,9 @@
         popupTimer = setTimeout(() => {
           // Revalidate the dates after the delay using elapsed server time.
           const valid = popups.filter(p => !p.endsAt || p.endsAt > data.serverTime + delay);
+          const booking = document.querySelector('[data-rezerv-booking]');
+          const box = booking?.getBoundingClientRect();
+          if (box?.height && box.top < innerHeight && box.bottom > 0) return;
           openPopup(valid); if (dialog) dialog.dataset.items = JSON.stringify(popups);
         }, delay * 1000);
       }

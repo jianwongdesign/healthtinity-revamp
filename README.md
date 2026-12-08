@@ -1,6 +1,6 @@
 # Healthtinity: Website Revamp
 
-**Migration status (8 December 2026).** The release is installed at the Hostinger web root. Public DNS still serves Rezerv. See the [cutover handoff](HANDOFF.md) for HTTPS status, DNS records and rollback. The [November audit](reports/MIGRATION-READINESS-2026-11-24.md) is historical.
+**Production (8 December 2026).** The bilingual website is live at [healthtinity.com](https://healthtinity.com/). Classes has two destinations, [Group Classes](https://healthtinity.com/timetable/) and [Private 1:1](https://healthtinity.com/classes/private-1-to-1/). Group Classes opens the Rezerv timetable with instructors and session-level booking. See [HANDOFF.md](HANDOFF.md) for the release and rollback details.
 
 A full redesign of [healthtinity.com](https://healthtinity.com), Singapore's first boutique Yoga, Pilates & Rehab Therapy studio at Upper Thomson.
 
@@ -21,7 +21,7 @@ Every page on the current site has been redesigned. URLs match the current site,
 | Team | [`/team/`](https://jianwongdesign.github.io/healthtinity-revamp/team/) and **16 individual coach profiles** (new) |
 | Pricing: Packages | [`/package/`](https://jianwongdesign.github.io/healthtinity-revamp/package/) |
 | Pricing: Memberships | [`/membership/`](https://jianwongdesign.github.io/healthtinity-revamp/membership/) |
-| Group Class Schedule | [`/timetable/`](https://jianwongdesign.github.io/healthtinity-revamp/timetable/) (filter by day & class type) |
+| Group Class Schedule | [`/timetable/`](https://jianwongdesign.github.io/healthtinity-revamp/timetable/) (live Rezerv schedule and instructor names) |
 | Contact us | [`/contact-us/`](https://jianwongdesign.github.io/healthtinity-revamp/contact-us/) |
 | Locate us | [`/location/`](https://jianwongdesign.github.io/healthtinity-revamp/location/) |
 | FAQ | [`/faqs/`](https://jianwongdesign.github.io/healthtinity-revamp/faqs/) |
@@ -32,7 +32,7 @@ All **Book / Buy now** buttons go to the existing Rezerv booking system, so purc
 
 ## Design direction
 
-**The sunny neighbourhood studio.** Logo blue owns whole panels (the home hero and every page header), sunshine yellow is the warm second colour, and deep navy carries the words. Rounded, friendly forms and real people in daylight. The home hero is a grid of the real coaches with clear name labels. A Starter Pack "stamp card" and a live "Today at the studio" list (from the real schedule) make the first visit concrete.
+**The sunny neighbourhood studio.** Logo blue owns whole panels (the home hero and every page header), sunshine yellow is the warm second colour, and deep navy carries the words. Rounded, friendly forms and real people in daylight. The home hero is a grid of the real coaches with clear name labels. A Starter Pack "stamp card" and the embedded group-class schedule make the first visit concrete.
 
 | Token | Hex | Use |
 |---|---|---|

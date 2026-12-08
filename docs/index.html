@@ -32,11 +32,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=13a758a7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7e404af4">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthClub","name":"Healthtinity","url":"https://healthtinity.com","telephone":"+65 8282 9515","email":"ask\u0040healthtinity\u002ecom","foundingDate":"2019","address":{"@type":"PostalAddress","streetAddress":"246J Upper Thomson Road","addressLocality":"Singapore","postalCode":"574370","addressCountry":"SG"},"sameAs":["https://www.instagram.com/healthtinity/","https://www.facebook.com/healthtinity","https://www.tiktok.com/@healthtinity"]}</script>
 </head>
-<body data-booking-page="book/" data-booking-origin="aHR0cHM6Ly9oZWFsdGh0aW5pdHkuY29t">
+<body data-booking-page="book/" data-booking-origin="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20=">
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="announce" hidden>
@@ -57,7 +57,7 @@
         <div class="dropdown">
           <button class="dropdown__btn" aria-expanded="false" aria-controls="classes-menu" data-dropdown>Classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dropdown__menu" id="classes-menu">
-            <a href="classes/yoga/">Yoga</a><a href="classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="classes/therapy-stretch/">Therapy &amp; Stretch</a><a href="classes/private-1-to-1/">Private 1:1</a>
+            <a href="timetable/">Group Classes</a><a href="classes/private-1-to-1/">Private 1:1</a>
           </div>
         </div>
         <a href="team/">Team</a>
@@ -79,8 +79,9 @@
         <a href="./" lang="en" hreflang="en" aria-current="true">EN</a>
         <a href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
       </div>
-        <a class="btn btn--primary btn--sm" href="book/?view=timetable">Book a class</a>
+        <a class="btn btn--primary btn--sm" data-open-booking="timetable" href="timetable/">Book a class</a>
       </div>
+      <a class="btn btn--primary nav__book-mobile" data-open-booking="timetable" href="timetable/">Book</a>
       <div class="lang lang--bar" role="group" aria-label="Language / 语言">
         <a href="./" lang="en" hreflang="en" aria-current="true">EN</a>
         <a href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
@@ -93,17 +94,16 @@
       <a href="./">Home</a>
       <details class="mobile-classes">
         <summary>Classes</summary>
-        <div><a href="classes/yoga/">Yoga</a><a href="classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="classes/therapy-stretch/">Therapy &amp; Stretch</a><a href="classes/private-1-to-1/">Private 1:1</a></div>
+        <div><a href="timetable/">Group Classes</a><a href="classes/private-1-to-1/">Private 1:1</a></div>
       </details>
       <a href="team/">Team</a>
       <a href="package/">Packages</a>
       <a href="membership/">Memberships</a>
       <a href="corporate-wellness/">Corporate Wellness</a>
-      <a href="timetable/">Group class schedule</a>
       <a href="contact-us/">Contact us</a>
       <a href="academy/">Training &amp; Education</a>
       <a href="faqs/">FAQ</a>
-      <a class="btn btn--primary" href="book/?view=timetable">Book a class</a>
+      <a class="btn btn--primary" data-open-booking="timetable" href="timetable/">Book a class</a>
     </div>
   </header>
 
@@ -127,13 +127,13 @@
       <h1><span class="hero__word" style="--i:0">Coaches</span> <span class="hero__word" style="--i:1">who</span> <span class="hero__word" style="--i:2">know</span> <span class="hero__word" style="--i:3">your</span> <span class="hero__word" style="--i:4">name.</span></h1>
       <p class="hero__lead">Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, taught in English and Mandarin and led by Dr Kai, Doctor of Osteopathy.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#download">Start with 5 classes for $60 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="wa-link" href="https://wa.me/6582829515?text=Hi%20Healthtinity!%20I'm%20new%20and%20would%20like%20to%20find%20out%20which%20class%20suits%20me." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg> WhatsApp us</a>
+        <a class="btn btn--primary" data-open-booking="timetable" href="timetable/">Book a class <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="arrow-link" href="#start">5 classes for $60</a>
       </div>
     </div>
     <div class="reel">
       <div class="reel__track">
-        <a class="reel__card" href="classes/yoga/"><img src="assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="A Healthtinity yoga class practising lunges with arms raised" width="480" height="640" fetchpriority="high"><span class="reel__name">Yoga</span></a><a class="reel__card" href="classes/mat-pilates/"><img src="assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="A Healthtinity class holding light weights overhead in a wide squat" width="480" height="640" fetchpriority="high"><span class="reel__name">Mat Pilates &amp; Conditioning</span></a><a class="reel__card" href="classes/therapy-stretch/"><img src="assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="A therapy and stretch class easing into a knee hug" width="480" height="640" fetchpriority="high"><span class="reel__name">Therapy &amp; Stretch</span></a><a class="reel__card" href="classes/private-1-to-1/"><img src="assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="A participant practising an arm movement in front of the studio mirror" width="480" height="640"><span class="reel__name">Private 1:1</span></a><a class="reel__card" href="classes/yoga/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">Yoga</span></a><a class="reel__card" href="classes/mat-pilates/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">Mat Pilates &amp; Conditioning</span></a><a class="reel__card" href="classes/therapy-stretch/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">Therapy &amp; Stretch</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">Private 1:1</span></a><a class="reel__card" href="classes/yoga/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">Yoga</span></a><a class="reel__card" href="classes/mat-pilates/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">Mat Pilates &amp; Conditioning</span></a><a class="reel__card" href="classes/therapy-stretch/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">Therapy &amp; Stretch</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">Private 1:1</span></a><a class="reel__card" href="classes/yoga/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">Yoga</span></a><a class="reel__card" href="classes/mat-pilates/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">Mat Pilates &amp; Conditioning</span></a><a class="reel__card" href="classes/therapy-stretch/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">Therapy &amp; Stretch</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">Private 1:1</span></a>
+        <a class="reel__card" href="timetable/"><img src="assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="A Healthtinity yoga class practising lunges with arms raised" width="480" height="640" fetchpriority="high"><span class="reel__name">Yoga</span></a><a class="reel__card" href="timetable/"><img src="assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="A Healthtinity class holding light weights overhead in a wide squat" width="480" height="640" fetchpriority="high"><span class="reel__name">Mat Pilates &amp; Conditioning</span></a><a class="reel__card" href="timetable/"><img src="assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="A therapy and stretch class easing into a knee hug" width="480" height="640" fetchpriority="high"><span class="reel__name">Therapy &amp; Stretch</span></a><a class="reel__card" href="classes/private-1-to-1/"><img src="assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="A participant practising an arm movement in front of the studio mirror" width="480" height="640"><span class="reel__name">Private 1:1</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">Yoga</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">Mat Pilates &amp; Conditioning</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">Therapy &amp; Stretch</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">Private 1:1</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">Yoga</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">Mat Pilates &amp; Conditioning</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">Therapy &amp; Stretch</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">Private 1:1</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">Yoga</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">Mat Pilates &amp; Conditioning</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">Therapy &amp; Stretch</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">Private 1:1</span></a>
       </div>
     </div>
   </div>
@@ -145,13 +145,20 @@
   </div>
 </div>
 
+<section id="live-booking" class="group-schedule" data-rezerv-booking data-fixed-schedule>
+    <div class="container">
+      <h2 id="booking-title" tabindex="-1">Group Classes</h2>
+      <p>Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch. Choose a class below to book.</p>
+      <iframe class="booking__frame" data-booking-frame src="https://widgets.rezerv.co/timetable?businessId=a693bc84-8c0a-4266-bb42-0e796efe1cb0&amp;businessUrl=https%3A%2F%2Fbook.healthtinity.com&amp;fontFamily=Inter&amp;gaEnabled=false&amp;gaId=&amp;hideBranding=false&amp;layout=list&amp;openInNewTab=true&amp;outlinedButtonColor=%2300708F&amp;primaryBackground=%23FFFFFF&amp;secondaryBackground=%23EAF6FA&amp;solidButtonBackground=%23007EA1&amp;solidButtonText=%23FFFFFF&amp;textColor=%230F2B46&amp;subCategory=Show+all&amp;showRatings=false&amp;showPrice=true&amp;scheduleViewType=list&amp;scheduleViewTypeOrder=%5B%22list%22%2C%22grid%22%5D&amp;scheduleViewTypeVisibility=%7B%22list%22%3Atrue%2C%22grid%22%3Atrue%7D&amp;noClassDisplay=4&amp;showSlotsLeft=false&amp;showSwitcherTabs=false&amp;scheduleTabs=%5B%7B%22id%22%3A%22classes%22%2C%22label%22%3A%22Classes%22%2C%22source%22%3A%22classes%22%2C%22visible%22%3Atrue%7D%2C%7B%22id%22%3A%22appointments%22%2C%22label%22%3A%22Appointments%22%2C%22source%22%3A%22appointments%22%2C%22visible%22%3Afalse%7D%5D" title="Live group class schedule and instructors" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vdGltZXRhYmxl" class="booking__fallback" data-rezerv-direct href="https://book.healthtinity.com/timetable" target="_blank" rel="noopener">Open schedule in Rezerv ↗</a>
+    </div>
+  </section>
 <section class="section" id="start">
-  <div class="container">
+  <div class="container welcome">
     <div class="section__head reveal">
       <h2>Your first week, sorted.</h2>
       <p class="lead">Five classes to try anything on the schedule, from gentle therapy stretches to Hot Vinyasa. Beginners are always welcome.</p>
     </div>
-    <div class="welcome">
       <div class="stamp reveal">
         <p class="stamp__kind">New Members Starter Pack</p>
         <p class="stamp__offer">5 classes · $60</p>
@@ -167,29 +174,6 @@
           <a class="arrow-link" href="package/">All packages</a>
         </div>
       </div>
-      <div class="today reveal" data-today>
-        <div class="today__head">
-          <h3 data-today-title>Today at the studio</h3>
-          <span>Courage Studio · 246J Upper Thomson Rd</span>
-        </div>
-        <ol class="today__list" data-today-day="Mon">
-          <li class="today__row" data-time="7:45am"><span class="today__time">7:45am</span><span class="today__class">Vinyasa Dynamic<small>with Mary Low</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="9:00am"><span class="today__time">9:00am</span><span class="today__class">Therapy: Mobility<small>with Mary Low</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="11:15am"><span class="today__time">11:15am</span><span class="today__class">Hatha Yoga<small>with Angie Choo</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="12:30pm"><span class="today__time">12:30pm</span><span class="today__class">Therapy: Myofascial Release &amp; Stretch<small>with Angie Choo</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="4:45pm"><span class="today__time">4:45pm</span><span class="today__class">Tone &amp; Sculpt<small>with Mary Low</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="6:00pm"><span class="today__time">6:00pm</span><span class="today__class">Split &amp; Balance<small>with Mary Low</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="7:15pm"><span class="today__time">7:15pm</span><span class="today__class">Warm Mat Pilates<small>with Cindy Tan</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="8:30pm"><span class="today__time">8:30pm</span><span class="today__class">Yin &amp; Restore<small>with Cindy Tan</small></span><a href="book/?view=timetable">Book</a></li>
-        </ol><ol class="today__list" data-today-day="Tue" hidden>
-          <li class="today__row" data-time="7:45am"><span class="today__time">7:45am</span><span class="today__class">Hatha Yoga</span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="9:00am"><span class="today__time">9:00am</span><span class="today__class">Warm Tone &amp; Sculpt</span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="11:15am"><span class="today__time">11:15am</span><span class="today__class">Yoga Foundation<small>with Cindy Tan</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="12:30pm"><span class="today__time">12:30pm</span><span class="today__class">Mat Pilates<small>with Cindy Tan</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="4:45pm"><span class="today__time">4:45pm</span><span class="today__class">Warm Hatha<small>with Daniel Ding</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="6:00pm"><span class="today__time">6:00pm</span><span class="today__class">Mat Pilates Foundation<small>with Daniel Ding</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="7:15pm"><span class="today__time">7:15pm</span><span class="today__class">Hatha Yoga<small>with Daniel Ding</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="8:30pm"><span class="today__time">8:30pm</span><span class="today__class">Therapy: Upper Body Stretch<small>with Daniel Ding</small></span><a href="book/?view=timetable">Book</a></li>
-        </ol><ol class="today__list" data-today-day="Wed" hidden>
-          <li class="today__row" data-time="7:45am"><span class="today__time">7:45am</span><span class="today__class">Hot Detox</span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="9:00am"><span class="today__time">9:00am</span><span class="today__class">Wheel Yoga</span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="11:15am"><span class="today__time">11:15am</span><span class="today__class">Mat Pilates<small>with Ethan Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="12:30pm"><span class="today__time">12:30pm</span><span class="today__class">Therapy: Full Body Stretch<small>with Ethan Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="4:45pm"><span class="today__time">4:45pm</span><span class="today__class">Yoga Foundation<small>with Jade Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="6:00pm"><span class="today__time">6:00pm</span><span class="today__class">Therapy: Upper Body Stretch<small>with Jade Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="7:15pm"><span class="today__time">7:15pm</span><span class="today__class">Hot Vinyasa<small>with Zenn Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="8:30pm"><span class="today__time">8:30pm</span><span class="today__class">Therapy: Mobility<small>with Zenn Lim</small></span><a href="book/?view=timetable">Book</a></li>
-        </ol><ol class="today__list" data-today-day="Thu" hidden>
-          <li class="today__row" data-time="7:45am"><span class="today__time">7:45am</span><span class="today__class">Tone &amp; Sculpt<small>with Hasita J</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="9:00am"><span class="today__time">9:00am</span><span class="today__class">Mat Pilates Foundation<small>with Cindy Tan</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="11:15am"><span class="today__time">11:15am</span><span class="today__class">Therapy: Full Body Stretch<small>with Cindy Tan</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="12:30pm"><span class="today__time">12:30pm</span><span class="today__class">Mat Pilates Foundation<small>with Cindy Tan</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="4:45pm"><span class="today__time">4:45pm</span><span class="today__class">Mat Pilates<small>with Hasita J</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="6:00pm"><span class="today__time">6:00pm</span><span class="today__class">Hot Core Flow<small>with Mary Low</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="7:15pm"><span class="today__time">7:15pm</span><span class="today__class">Therapy: Mobility<small>with Mary Low</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="8:30pm"><span class="today__time">8:30pm</span><span class="today__class">Gentle Flow<small>with Mary Low</small></span><a href="book/?view=timetable">Book</a></li>
-        </ol><ol class="today__list" data-today-day="Fri" hidden>
-          <li class="today__row" data-time="7:45am"><span class="today__time">7:45am</span><span class="today__class">Mat Pilates Dynamic<small>with Ethan Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="9:00am"><span class="today__time">9:00am</span><span class="today__class">Therapy: Myofascial Release &amp; Stretch<small>with Ethan Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="11:15am"><span class="today__time">11:15am</span><span class="today__class">Gentle Flow<small>with Ethan Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="12:30pm"><span class="today__time">12:30pm</span><span class="today__class">Warm Hatha<small>with Ethan Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="4:45pm"><span class="today__time">4:45pm</span><span class="today__class">Therapy: Full Body Stretch<small>with Jade Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="6:00pm"><span class="today__time">6:00pm</span><span class="today__class">Warm Hatha<small>with Jade Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="7:15pm"><span class="today__time">7:15pm</span><span class="today__class">Inversion &amp; Arm Balance<small>with Zenn Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="8:30pm"><span class="today__time">8:30pm</span><span class="today__class">Therapy: Full Body Stretch<small>with Zenn Lim</small></span><a href="book/?view=timetable">Book</a></li>
-        </ol><ol class="today__list" data-today-day="Sat" hidden>
-          <li class="today__row" data-time="8:00am"><span class="today__time">8:00am</span><span class="today__class">Hot Vinyasa<small>with Zenn Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="9:15am"><span class="today__time">9:15am</span><span class="today__class">Therapy: Mobility<small>with Zenn Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="10:30am"><span class="today__time">10:30am</span><span class="today__class">Hot Core Flow<small>with Zenn Lim</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="11:45am"><span class="today__time">11:45am</span><span class="today__class">Yoga Foundation<small>with Ben Ting</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="1:00pm"><span class="today__time">1:00pm</span><span class="today__class">Wheel Yoga<small>with Ben Ting</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="2:15pm"><span class="today__time">2:15pm</span><span class="today__class">Ashtanga Primary Series<small>with Jade Lim</small></span><a href="book/?view=timetable">Book</a></li>
-        </ol><ol class="today__list" data-today-day="Sun" hidden>
-          <li class="today__row" data-time="8:00am"><span class="today__time">8:00am</span><span class="today__class">Gentle Flow</span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="9:15am"><span class="today__time">9:15am</span><span class="today__class">Wheel Yoga</span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="10:30am"><span class="today__time">10:30am</span><span class="today__class">Therapy: Full Body Stretch</span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="11:45am"><span class="today__time">11:45am</span><span class="today__class">Hot Tone &amp; Sculpt</span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="1:00pm"><span class="today__time">1:00pm</span><span class="today__class">Core Flow<small>with Mary Low</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="2:15pm"><span class="today__time">2:15pm</span><span class="today__class">Hatha Yoga<small>with Zi Wei Ng</small></span><a href="book/?view=timetable">Book</a></li><li class="today__row" data-time="3:30pm"><span class="today__time">3:30pm</span><span class="today__class">Gentle Flow<small>with Zi Wei Ng</small></span><a href="book/?view=timetable">Book</a></li>
-        </ol>
-        <a class="arrow-link" href="timetable/">See the full week <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -229,32 +213,16 @@
 
 <section class="section" id="classes">
   <div class="container">
-    <div class="section__head section__head--row reveal">
-      <div>
-        <h2>Find what moves you.</h2>
-        <p class="lead" style="margin:0">More than 50 classes a week across three kinds of practice.</p>
-      </div>
-      <a class="arrow-link" href="timetable/">View the weekly schedule <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="tiles mobile-carousel" id="home-class-cards" data-mobile-carousel tabindex="0" role="region" aria-label="Explore class categories">
-      <a class="tile reveal" href="classes/yoga/">
-        <div class="tile__img"><img src="assets/img/class-yoga.jpg?v=60117b2b" alt="A Healthtinity yoga class practising lunges with arms raised" loading="lazy" width="1200" height="900"></div>
-        <div class="tile__body"><h3>Yoga <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Hatha, Vinyasa, Ashtanga, Wheel Yoga, Yin &amp; Restore, and Hot &amp; Warm flows.</p></div>
-      </a><a class="tile reveal" href="classes/mat-pilates/">
-        <div class="tile__img"><img src="assets/img/pilates-conditioning.jpg?v=50e9a602" alt="A Healthtinity class holding light weights overhead in a wide squat" loading="lazy" width="1200" height="900"></div>
-        <div class="tile__body"><h3>Mat Pilates &amp; Conditioning <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Build core stability with Mat Pilates or try Barre-inspired Tone &amp; Sculpt.</p></div>
-      </a><a class="tile reveal" href="classes/therapy-stretch/">
-        <div class="tile__img"><img src="assets/img/hero.jpg?v=2a27e1ce" alt="A Healthtinity therapy and stretch group class" loading="lazy" width="1200" height="900"><span class="tag">Most loved</span></div>
-        <div class="tile__body"><h3>Therapy &amp; Stretch <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Mobility, Full Body Stretch, Myofascial Release and Upper Body Stretch.</p></div>
+    <div class="section__head"><h2>Classes</h2></div>
+    <div class="class-choices">
+      <a class="tile" href="timetable/">
+        <div class="tile__img"><img src="assets/img/class-yoga.jpg?v=60117b2b" alt="" loading="lazy" width="1200" height="900"></div>
+        <div class="tile__body"><h3>Group Classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch. See times, instructors and available classes.</p></div>
       </a>
-    </div>
-    <div class="mobile-carousel-controls" data-carousel-controls="home-class-cards">
-  <span>Swipe to explore <span data-carousel-count>1 / 3</span></span>
-  <div><button type="button" data-carousel-prev aria-controls="home-class-cards" aria-label="Previous card" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" data-carousel-next aria-controls="home-class-cards" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-</div>
-    <div class="private reveal">
-      <div><h3>Prefer one-to-one?</h3><p>Private coaching and therapy built around your body and goals.</p></div>
-      <a class="btn btn--ghost" href="classes/private-1-to-1/">Explore Private 1:1</a>
+      <a class="tile" href="classes/private-1-to-1/">
+        <div class="tile__img"><img src="assets/img/hero-coach.jpg?v=695872bb" alt="" loading="lazy" width="1200" height="900"></div>
+        <div class="tile__body"><h3>Private 1:1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Individual coaching tailored to your goals. Ask the studio about a private session.</p></div>
+      </a>
     </div>
   </div>
 </section>
@@ -292,7 +260,7 @@
 <li>10 bonus classes</li><li>Shareable</li>
   </ul>
 
-  <a class="btn btn--light btn--block" href="book/?view=packages">Choose pack</a>
+  <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vcGFja2FnZS9lZTViZGM0My0yMGZkLTQ4MWUtOTc0Ni0wNjJjMTY1NjliMTE=" class="btn btn--light btn--block" href="https://book.healthtinity.com/package/ee5bdc43-20fd-481e-9746-062c16569b11">Choose pack</a>
 </article>
       
 <article class="price reveal">
@@ -306,7 +274,7 @@
 <li>Unlimited group classes</li>
   </ul>
 <p class="price__note">S$350 cancellation fee before minimum commitment ends</p>
-  <a class="btn btn--ghost btn--block" href="book/?view=memberships">See memberships</a>
+  <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vbWVtYmVyc2hpcC9mODQ0YWM5ZC0xMjgyLTQwOWMtYTgwZi0yMjljYjAzMjNlYmU=" class="btn btn--ghost btn--block" href="https://book.healthtinity.com/membership/f844ac9d-1282-409c-a80f-229cb0323ebe">Choose membership</a>
 </article>
     </div>
     <div class="mobile-carousel-controls" data-carousel-controls="home-price-cards">
@@ -399,11 +367,11 @@
       </div>
       <div>
         <h4>Classes</h4>
-        <a href="classes/yoga/">Yoga</a><a href="classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="classes/therapy-stretch/">Therapy &amp; Stretch</a><a href="classes/private-1-to-1/">Private 1:1</a>
+        <a href="timetable/">Group Classes</a><a href="classes/private-1-to-1/">Private 1:1</a>
       </div>
       <div class="footer__pricing">
         <h4>Booking & pricing</h4>
-        <a href="book/">Live class schedule</a>
+        <a data-open-booking="timetable" href="timetable/">Live class schedule</a>
         <a href="package/">Packages</a>
         <a href="membership/">Memberships</a>
         <a href="corporate-wellness/">Corporate Wellness</a>
@@ -434,9 +402,10 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span>Chat with us</span>
   </a>
 
-  <script src="assets/js/main.js?v=0e3445c8" defer></script>
 
+  <script src="assets/js/main.js?v=0bedc3c1" defer></script>
+  <script src="assets/js/booking.js?v=74badb5a" defer></script>
 
-  <script src="assets/js/promotions.js?v=0bf6f7e0" defer></script>
+  <script src="assets/js/promotions.js?v=dd4abb1d" defer></script>
 </body>
 </html>

@@ -1029,24 +1029,36 @@ html:lang(zh-Hans) .marquee__track { letter-spacing: .04em; }
 }
 
 /* Live Rezerv booking: one catalogue at a time; checkout stays hosted. */
-.booking__intro { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 32px; margin-bottom: 24px; }
-.booking__intro p { margin: 0; }
-.booking__intro > a { flex-shrink: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.booking__intro > a svg { display: inline-block; width: 18px; height: 18px; vertical-align: middle; stroke: currentColor; stroke-width: 2; fill: none; transform: rotate(-45deg); }
+.booking { min-width: 0; }
+.booking__heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
+.booking__heading h2 { margin: 0 auto 0 0; font-size: clamp(1.35rem, 3vw, 2rem); }
+.booking__fallback { font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+.booking__close { width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--navy); font-size: 1.6rem; cursor: pointer; }
+.booking-dialog { width: min(1000px, calc(100% - 16px)); max-height: 94dvh; padding: clamp(12px, 2vw, 24px); border: 0; border-radius: 16px; color: var(--navy); }
+.booking-dialog::backdrop { background: #0f2b46a6; }
+html:has(.booking-dialog[open]) { overflow: hidden; }
+.booking-dialog .booking__frame { height: min(65dvh, 760px); }
+.nav__book-mobile { display: none; }
+@media (max-width: 1179px) {
+  .nav__book-mobile { display: inline-flex; margin-left: auto; flex: none; min-height: 44px; padding: 8px 14px; }
+  .nav__inner .lang--bar { margin-left: 0; }
+}
+@media (max-width: 410px) { .nav .brand span { display: none; } }
 body[data-booking-active] .wa-fab { display: none; }
 .booking__tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--line); }
 .booking__tabs[hidden], #booking-panel[hidden] { display: none; }
 .booking__tabs button { flex: 1; max-width: 240px; padding: 14px 12px; border: 0; border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0; background: transparent; color: var(--navy-soft); font: 600 1rem/1.35 var(--font-display); cursor: pointer; }
 .booking__tabs button:hover { background: var(--sky); color: var(--navy); }
 .booking__tabs button[aria-selected="true"] { background: var(--sky); border-bottom-color: var(--blue-panel); color: var(--navy); }
-.booking__status { min-height: 28px; margin: 12px 0 4px; color: var(--navy-soft); font-size: 15px; }
-.booking__frame { display: block; width: 100%; height: 1080px; border: 0; background: var(--white); }
+.booking__status:empty { display: none; }
+.booking__status { min-height: 22px; margin: 12px 0 4px; color: var(--navy-soft); font-size: 15px; }
+.booking__frame { display: block; width: 100%; height: clamp(460px, 72dvh, 840px); border: 0; background: var(--white); }
 .booking__help { margin: 20px 0 0; color: var(--navy-soft); font-size: 15px; }
 @media (max-width: 700px) {
-  .booking__intro { align-items: flex-start; flex-direction: column; gap: 8px; }
+
   .booking__tabs { gap: 0; }
   .booking__tabs button { padding: 12px 8px; font-size: 15px; }
-  .booking__frame { height: 880px; }
+  .booking__frame { height: clamp(430px, 70dvh, 650px); }
 }
 
 /* Mobile content: swipeable home cards and compact, deliberate action rows. */
@@ -1380,3 +1392,12 @@ body[data-booking-active] .wa-fab { display: none; }
 @media (max-width: 699px) {
   .announce [data-announcement] { line-height: 1.25; }
 }
+
+
+.group-schedule { padding-block: clamp(18px, 3vw, 40px); }
+.group-schedule :is(h1,h2) { font-size: clamp(1.65rem, 3.5vw, 3rem); margin: 0 0 6px; }
+.group-schedule p { margin: 0 0 12px; color: var(--navy-soft); }
+.group-schedule .booking__frame { height: clamp(480px, 76dvh, 850px); }
+.group-schedule .booking__fallback { display: inline-block; padding-block: 10px; }
+.class-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 639px) { .class-choices { grid-template-columns: 1fr; } }

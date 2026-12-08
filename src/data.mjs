@@ -7,7 +7,7 @@
 
 // Booking engine (Rezerv). If booking moves to a subdomain at launch
 // (e.g. https://book.healthtinity.com), change it here only.
-export const BOOK = (process.env.BOOKING_URL || 'https://healthtinity.com').replace(/\/+$/, '');
+export const BOOK = (process.env.BOOKING_URL || 'https://book.healthtinity.com').replace(/\/+$/, '');
 if (!/^https:\/\/[^/?#]+$/.test(BOOK)) throw new Error('BOOKING_URL must be an HTTPS origin, without a path or query.');
 
 // Public address of this website, used for share links (Open Graph) and canonical URLs.
@@ -64,18 +64,21 @@ export const packages = [
   },
   {
     name: '5 Class Pack',
+    rezervId: '73e8fb9f-616b-4cce-abce-20df26f4a500',
     price: 165,
     credits: '5 class credits',
     validity: 'Valid for 30 days from date of purchase',
   },
   {
     name: '8 Class Pack',
+    rezervId: '0e404559-05cb-4359-95c7-5c7a35f8688c',
     price: 240,
     credits: '8 class credits',
     validity: 'Valid for 40 days from date of purchase',
   },
   {
     name: '15 Class Pack',
+    rezervId: 'b75d74f0-ea25-419d-8ca2-93ab9e88efe6',
     sub: '2026 Year End Holiday Promotion',
     price: 420,
     credits: '15 class credits',
@@ -85,6 +88,7 @@ export const packages = [
   },
   {
     name: '20 + 6 Class Pack',
+    rezervId: '3b80d0b2-3fcd-4732-a1cb-990d5d02ba66',
     price: 650,
     credits: '26 class credits',
     validity: 'Valid for 6 months from date of first booking',
@@ -92,6 +96,7 @@ export const packages = [
   },
   {
     name: '35 + 10 Class Pack',
+    rezervId: 'ee5bdc43-20fd-481e-9746-062c16569b11',
     price: 990,
     credits: '45 class credits',
     validity: 'Valid for 8 months from date of first booking',
@@ -101,6 +106,7 @@ export const packages = [
   },
   {
     name: '60 + 20 Class Pack',
+    rezervId: 'ac738e44-9135-40af-9bb7-0ab07e88957c',
     price: 1500,
     credits: '80 class credits',
     validity: 'Valid for 12 months from date of first booking',
@@ -111,6 +117,7 @@ export const packages = [
 export const membershipsUpfront = [
   {
     name: '3 Months Unlimited',
+    rezervId: 'b49c8fb0-14d5-4de3-8e1e-e667ae42998b',
     sub: 'Holiday Promo: $198 / month',
     price: 594,
     billing: 'One-time payment',
@@ -121,6 +128,7 @@ export const membershipsUpfront = [
   },
   {
     name: '6 + 1 Months Unlimited',
+    rezervId: 'fa5fd01d-6247-4eff-81db-97538780acbd',
     sub: 'Non-shareable',
     price: 1260,
     billing: 'One-time payment',
@@ -129,6 +137,7 @@ export const membershipsUpfront = [
   },
   {
     name: '8 + 4 Months Unlimited',
+    rezervId: '814cd1d7-3f5b-4751-a9d2-863597cc1c61',
     sub: 'Non-shareable',
     price: 1999,
     billing: 'One-time payment',
@@ -140,6 +149,7 @@ export const membershipsUpfront = [
 export const membershipsRecurring = [
   {
     name: 'Weekly Unlimited',
+    rezervId: '7e75d1dc-7c92-450b-a29f-2fd655846a13',
     price: 138,
     per: '2 weeks',
     billing: 'Auto-renews every 2 weeks',
@@ -148,6 +158,7 @@ export const membershipsRecurring = [
   },
   {
     name: '6 Months Unlimited',
+    rezervId: '87604d4c-7719-46ca-b126-a46e7bb4fce7',
     price: 228,
     per: 'month',
     billing: 'Auto-renews monthly',
@@ -157,6 +168,7 @@ export const membershipsRecurring = [
   },
   {
     name: '12 Months Unlimited',
+    rezervId: 'f844ac9d-1282-409c-a80f-229cb0323ebe',
     price: 198,
     per: 'month',
     billing: 'Auto-renews monthly',
@@ -168,6 +180,7 @@ export const membershipsRecurring = [
   },
   {
     name: '18 Months Unlimited',
+    rezervId: '1c6d82f4-9f61-4e60-a918-c1bd89316cbc',
     price: 162,
     per: 'month',
     billing: 'Auto-renews monthly',
@@ -493,7 +506,7 @@ export const posts = [
 // FAQ (from /faqs, plus two answers drawn from the Terms & Conditions)
 // ---------------------------------------------------------------------
 export const faqs = [
-  ['How do I book a class?', 'All classes must be booked through the Healthtinity booking website or application. Bookings open seven days in advance and close one hour before the class begins. Your place is secured only after the booking is shown as confirmed in your account.'],
+  ['How do I book a class?', 'Open Group Classes, choose a session by time and instructor, then tap Book Now. Bookings open seven days in advance and close one hour before the class begins. Your place is secured only after the booking is shown as confirmed in your account.', 'schedule'],
   ['How early should I arrive?', 'Please arrive at least 10 minutes before the class begins so that you have enough time to check in and prepare. Late entry may be refused for safety reasons and to avoid disrupting the class. A refused late entry will be treated as a late cancellation or no-show.'],
   ["What is Healthtinity's cancellation policy?", 'Cancel in the HT Life app at least 10 hours before classes that start before 10am, or at least 5 hours before classes that start at 10am or later. Cancellations after the applicable deadline count as late. Check the app for the latest cancellation policy.', 'download'],
   ['I am a beginner. Which class should I choose?', 'Beginners are welcome at Healthtinity. Please check the class description and choose a class appropriate for your current experience and fitness level. If you are unsure, contact us before booking and our team can help you select a suitable class.'],

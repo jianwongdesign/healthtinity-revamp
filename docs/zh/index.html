@@ -32,11 +32,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=13a758a7">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7e404af4">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthClub","name":"Healthtinity","url":"https://healthtinity.com","telephone":"+65 8282 9515","email":"ask\u0040healthtinity\u002ecom","foundingDate":"2019","address":{"@type":"PostalAddress","streetAddress":"246J Upper Thomson Road","addressLocality":"Singapore","postalCode":"574370","addressCountry":"SG"},"sameAs":["https://www.instagram.com/healthtinity/","https://www.facebook.com/healthtinity","https://www.tiktok.com/@healthtinity"]}</script>
 </head>
-<body data-booking-page="book/" data-booking-origin="aHR0cHM6Ly9oZWFsdGh0aW5pdHkuY29t">
+<body data-booking-page="book/" data-booking-origin="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20=">
   <a class="skip" href="#main">跳至内容</a>
 
   <div class="announce" hidden>
@@ -57,7 +57,7 @@
         <div class="dropdown">
           <button class="dropdown__btn" aria-expanded="false" aria-controls="classes-menu" data-dropdown>课程 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dropdown__menu" id="classes-menu">
-            <a href="classes/yoga/">瑜伽</a><a href="classes/mat-pilates/">垫上普拉提与体能训练</a><a href="classes/therapy-stretch/">理疗伸展</a><a href="classes/private-1-to-1/">私人一对一</a>
+            <a href="timetable/">团体课程</a><a href="classes/private-1-to-1/">私人一对一</a>
           </div>
         </div>
         <a href="team/">团队</a>
@@ -79,8 +79,9 @@
         <a href="../" lang="en" hreflang="en">EN</a>
         <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">中文</a>
       </div>
-        <a class="btn btn--primary btn--sm" href="book/?view=timetable">预约课程</a>
+        <a class="btn btn--primary btn--sm" data-open-booking="timetable" href="timetable/">预约课程</a>
       </div>
+      <a class="btn btn--primary nav__book-mobile" data-open-booking="timetable" href="timetable/">预约</a>
       <div class="lang lang--bar" role="group" aria-label="Language / 语言">
         <a href="../" lang="en" hreflang="en">EN</a>
         <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">中文</a>
@@ -93,17 +94,16 @@
       <a href="./">首页</a>
       <details class="mobile-classes">
         <summary>课程</summary>
-        <div><a href="classes/yoga/">瑜伽</a><a href="classes/mat-pilates/">垫上普拉提与体能训练</a><a href="classes/therapy-stretch/">理疗伸展</a><a href="classes/private-1-to-1/">私人一对一</a></div>
+        <div><a href="timetable/">团体课程</a><a href="classes/private-1-to-1/">私人一对一</a></div>
       </details>
       <a href="team/">团队</a>
       <a href="package/">课程配套</a>
       <a href="membership/">会员</a>
       <a href="corporate-wellness/">企业健康活动</a>
-      <a href="timetable/">团体课课表</a>
       <a href="contact-us/">联系我们</a>
       <a href="academy/">培训与进修</a>
       <a href="faqs/">常见问题</a>
-      <a class="btn btn--primary" href="book/?view=timetable">预约课程</a>
+      <a class="btn btn--primary" data-open-booking="timetable" href="timetable/">预约课程</a>
     </div>
   </header>
 
@@ -127,13 +127,13 @@
       <h1><span class="hero__word" style="--i:0">用心指导，</span><span class="hero__word" style="--i:1">陪您一起进步。</span></h1>
       <p class="hero__lead">在 Upper Thomson，与我们一起练习瑜伽、垫上普拉提，或体验瑜伽康复疗法。由整骨医学博士 Dr Kai 带领的导师团队，提供英语及华语教学。</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#download">$60 体验 5 堂课 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="wa-link" href="https://wa.me/6582829515?text=%E6%82%A8%E5%A5%BD%20Healthtinity%EF%BC%81%E6%88%91%E6%83%B3%E9%A6%96%E6%AC%A1%E6%8A%A5%E5%90%8D%E4%B8%8A%E8%AF%BE%EF%BC%8C%E8%AF%B7%E9%97%AE%E5%93%AA%E4%BA%9B%E8%AF%BE%E7%A8%8B%E9%80%82%E5%90%88%E6%88%91%EF%BC%9F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg> WhatsApp 咨询</a>
+        <a class="btn btn--primary" data-open-booking="timetable" href="timetable/">预约课程 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="arrow-link" href="#start">$60 体验 5 堂课</a>
       </div>
     </div>
     <div class="reel">
       <div class="reel__track">
-        <a class="reel__card" href="classes/yoga/"><img src="../assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="Healthtinity 瑜伽班学员双臂上举，练习弓步" width="480" height="640" fetchpriority="high"><span class="reel__name">瑜伽</span></a><a class="reel__card" href="classes/mat-pilates/"><img src="../assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="团体课学员宽距下蹲，双手将轻哑铃举过头顶" width="480" height="640" fetchpriority="high"><span class="reel__name">垫上普拉提与体能训练</span></a><a class="reel__card" href="classes/therapy-stretch/"><img src="../assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="理疗伸展课学员抱膝放松" width="480" height="640" fetchpriority="high"><span class="reel__name">理疗伸展</span></a><a class="reel__card" href="classes/private-1-to-1/"><img src="../assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="学员在工作室镜子前练习手臂动作" width="480" height="640"><span class="reel__name">私人一对一</span></a><a class="reel__card" href="classes/yoga/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">瑜伽</span></a><a class="reel__card" href="classes/mat-pilates/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">垫上普拉提与体能训练</span></a><a class="reel__card" href="classes/therapy-stretch/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">理疗伸展</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">私人一对一</span></a><a class="reel__card" href="classes/yoga/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">瑜伽</span></a><a class="reel__card" href="classes/mat-pilates/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">垫上普拉提与体能训练</span></a><a class="reel__card" href="classes/therapy-stretch/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">理疗伸展</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">私人一对一</span></a><a class="reel__card" href="classes/yoga/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">瑜伽</span></a><a class="reel__card" href="classes/mat-pilates/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">垫上普拉提与体能训练</span></a><a class="reel__card" href="classes/therapy-stretch/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">理疗伸展</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">私人一对一</span></a>
+        <a class="reel__card" href="timetable/"><img src="../assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="Healthtinity 瑜伽班学员双臂上举，练习弓步" width="480" height="640" fetchpriority="high"><span class="reel__name">瑜伽</span></a><a class="reel__card" href="timetable/"><img src="../assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="团体课学员宽距下蹲，双手将轻哑铃举过头顶" width="480" height="640" fetchpriority="high"><span class="reel__name">垫上普拉提与体能训练</span></a><a class="reel__card" href="timetable/"><img src="../assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="理疗伸展课学员抱膝放松" width="480" height="640" fetchpriority="high"><span class="reel__name">理疗伸展</span></a><a class="reel__card" href="classes/private-1-to-1/"><img src="../assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="学员在工作室镜子前练习手臂动作" width="480" height="640"><span class="reel__name">私人一对一</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">瑜伽</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">垫上普拉提与体能训练</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">理疗伸展</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">私人一对一</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">瑜伽</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">垫上普拉提与体能训练</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">理疗伸展</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">私人一对一</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/class-yoga.jpg?v=4948f549" alt="" width="480" height="640"><span class="reel__name">瑜伽</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/pilates-conditioning.jpg?v=f30c9c10" alt="" width="480" height="640"><span class="reel__name">垫上普拉提与体能训练</span></a><a class="reel__card" href="timetable/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero.jpg?v=6f6ec035" alt="" width="480" height="640"><span class="reel__name">理疗伸展</span></a><a class="reel__card" href="classes/private-1-to-1/" aria-hidden="true" tabindex="-1"><img src="../assets/img/hero-reel/hero-coach.jpg?v=8bed5cce" alt="" width="480" height="640"><span class="reel__name">私人一对一</span></a>
       </div>
     </div>
   </div>
@@ -145,13 +145,20 @@
   </div>
 </div>
 
+<section id="live-booking" class="group-schedule" data-rezerv-booking data-fixed-schedule>
+    <div class="container">
+      <h2 id="booking-title" tabindex="-1">团体课程</h2>
+      <p>瑜伽、垫上普拉提与体能训练、理疗伸展。请选择下方课程预约。</p>
+      <iframe class="booking__frame" data-booking-frame src="https://widgets.rezerv.co/timetable?businessId=a693bc84-8c0a-4266-bb42-0e796efe1cb0&amp;businessUrl=https%3A%2F%2Fbook.healthtinity.com&amp;fontFamily=Inter&amp;gaEnabled=false&amp;gaId=&amp;hideBranding=false&amp;layout=list&amp;openInNewTab=true&amp;outlinedButtonColor=%2300708F&amp;primaryBackground=%23FFFFFF&amp;secondaryBackground=%23EAF6FA&amp;solidButtonBackground=%23007EA1&amp;solidButtonText=%23FFFFFF&amp;textColor=%230F2B46&amp;subCategory=Show+all&amp;showRatings=false&amp;showPrice=true&amp;scheduleViewType=list&amp;scheduleViewTypeOrder=%5B%22list%22%2C%22grid%22%5D&amp;scheduleViewTypeVisibility=%7B%22list%22%3Atrue%2C%22grid%22%3Atrue%7D&amp;noClassDisplay=4&amp;showSlotsLeft=false&amp;showSwitcherTabs=false&amp;scheduleTabs=%5B%7B%22id%22%3A%22classes%22%2C%22label%22%3A%22Classes%22%2C%22source%22%3A%22classes%22%2C%22visible%22%3Atrue%7D%2C%7B%22id%22%3A%22appointments%22%2C%22label%22%3A%22Appointments%22%2C%22source%22%3A%22appointments%22%2C%22visible%22%3Afalse%7D%5D" title="团体课程实时课表及导师" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vdGltZXRhYmxl" class="booking__fallback" data-rezerv-direct href="https://book.healthtinity.com/timetable" target="_blank" rel="noopener">在 Rezerv 中查看课表 ↗</a>
+    </div>
+  </section>
 <section class="section" id="start">
-  <div class="container">
+  <div class="container welcome">
     <div class="section__head reveal">
       <h2>从五堂体验课开始。</h2>
       <p class="lead">用五堂课探索适合自己的练习，从温和的理疗伸展到热流瑜伽，都可以选择。没有经验也欢迎加入。</p>
     </div>
-    <div class="welcome">
       <div class="stamp reveal">
         <p class="stamp__kind">新会员体验配套</p>
         <p class="stamp__offer">5 堂课 · $60</p>
@@ -167,29 +174,6 @@
           <a class="arrow-link" href="package/">所有配套</a>
         </div>
       </div>
-      <div class="today reveal" data-today>
-        <div class="today__head">
-          <h3 data-today-title>今日课程</h3>
-          <span>Courage Studio · 246J Upper Thomson Rd</span>
-        </div>
-        <ol class="today__list" data-today-day="Mon">
-          <li class="today__row" data-time="7:45am"><span class="today__time">7:45am</span><span class="today__class">动态流瑜伽<small>导师： Mary Low</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="9:00am"><span class="today__time">9:00am</span><span class="today__class">关节灵活与伸展<small>导师： Mary Low</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="11:15am"><span class="today__time">11:15am</span><span class="today__class">哈他瑜伽<small>导师： Angie Choo</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="12:30pm"><span class="today__time">12:30pm</span><span class="today__class">筋膜放松与伸展<small>导师： Angie Choo</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="4:45pm"><span class="today__time">4:45pm</span><span class="today__class">紧致塑形<small>导师： Mary Low</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="6:00pm"><span class="today__time">6:00pm</span><span class="today__class">劈叉与平衡<small>导师： Mary Low</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="7:15pm"><span class="today__time">7:15pm</span><span class="today__class">温热垫上普拉提<small>导师： Cindy Tan</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="8:30pm"><span class="today__time">8:30pm</span><span class="today__class">阴瑜伽与修复<small>导师： Cindy Tan</small></span><a href="book/?view=timetable">预约</a></li>
-        </ol><ol class="today__list" data-today-day="Tue" hidden>
-          <li class="today__row" data-time="7:45am"><span class="today__time">7:45am</span><span class="today__class">哈他瑜伽</span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="9:00am"><span class="today__time">9:00am</span><span class="today__class">温热紧致塑形</span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="11:15am"><span class="today__time">11:15am</span><span class="today__class">瑜伽基础<small>导师： Cindy Tan</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="12:30pm"><span class="today__time">12:30pm</span><span class="today__class">垫上普拉提<small>导师： Cindy Tan</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="4:45pm"><span class="today__time">4:45pm</span><span class="today__class">温热哈达<small>导师： Daniel Ding</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="6:00pm"><span class="today__time">6:00pm</span><span class="today__class">基础垫上普拉提<small>导师： Daniel Ding</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="7:15pm"><span class="today__time">7:15pm</span><span class="today__class">哈他瑜伽<small>导师： Daniel Ding</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="8:30pm"><span class="today__time">8:30pm</span><span class="today__class">上半身舒缓伸展<small>导师： Daniel Ding</small></span><a href="book/?view=timetable">预约</a></li>
-        </ol><ol class="today__list" data-today-day="Wed" hidden>
-          <li class="today__row" data-time="7:45am"><span class="today__time">7:45am</span><span class="today__class">热排毒</span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="9:00am"><span class="today__time">9:00am</span><span class="today__class">瑜伽轮</span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="11:15am"><span class="today__time">11:15am</span><span class="today__class">垫上普拉提<small>导师： Ethan Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="12:30pm"><span class="today__time">12:30pm</span><span class="today__class">全身舒缓伸展<small>导师： Ethan Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="4:45pm"><span class="today__time">4:45pm</span><span class="today__class">瑜伽基础<small>导师： Jade Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="6:00pm"><span class="today__time">6:00pm</span><span class="today__class">上半身舒缓伸展<small>导师： Jade Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="7:15pm"><span class="today__time">7:15pm</span><span class="today__class">热流瑜伽<small>导师： Zenn Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="8:30pm"><span class="today__time">8:30pm</span><span class="today__class">关节灵活与伸展<small>导师： Zenn Lim</small></span><a href="book/?view=timetable">预约</a></li>
-        </ol><ol class="today__list" data-today-day="Thu" hidden>
-          <li class="today__row" data-time="7:45am"><span class="today__time">7:45am</span><span class="today__class">紧致塑形<small>导师： Hasita J</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="9:00am"><span class="today__time">9:00am</span><span class="today__class">基础垫上普拉提<small>导师： Cindy Tan</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="11:15am"><span class="today__time">11:15am</span><span class="today__class">全身舒缓伸展<small>导师： Cindy Tan</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="12:30pm"><span class="today__time">12:30pm</span><span class="today__class">基础垫上普拉提<small>导师： Cindy Tan</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="4:45pm"><span class="today__time">4:45pm</span><span class="today__class">垫上普拉提<small>导师： Hasita J</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="6:00pm"><span class="today__time">6:00pm</span><span class="today__class">热核心流动<small>导师： Mary Low</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="7:15pm"><span class="today__time">7:15pm</span><span class="today__class">关节灵活与伸展<small>导师： Mary Low</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="8:30pm"><span class="today__time">8:30pm</span><span class="today__class">温和流瑜伽<small>导师： Mary Low</small></span><a href="book/?view=timetable">预约</a></li>
-        </ol><ol class="today__list" data-today-day="Fri" hidden>
-          <li class="today__row" data-time="7:45am"><span class="today__time">7:45am</span><span class="today__class">动态垫上普拉提<small>导师： Ethan Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="9:00am"><span class="today__time">9:00am</span><span class="today__class">筋膜放松与伸展<small>导师： Ethan Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="11:15am"><span class="today__time">11:15am</span><span class="today__class">温和流瑜伽<small>导师： Ethan Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="12:30pm"><span class="today__time">12:30pm</span><span class="today__class">温热哈达<small>导师： Ethan Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="4:45pm"><span class="today__time">4:45pm</span><span class="today__class">全身舒缓伸展<small>导师： Jade Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="6:00pm"><span class="today__time">6:00pm</span><span class="today__class">热哈达<small>导师： Jade Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="7:15pm"><span class="today__time">7:15pm</span><span class="today__class">倒立手臂平衡瑜伽<small>导师： Zenn Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="8:30pm"><span class="today__time">8:30pm</span><span class="today__class">全身舒缓伸展<small>导师： Zenn Lim</small></span><a href="book/?view=timetable">预约</a></li>
-        </ol><ol class="today__list" data-today-day="Sat" hidden>
-          <li class="today__row" data-time="8:00am"><span class="today__time">8:00am</span><span class="today__class">热流瑜伽<small>导师： Zenn Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="9:15am"><span class="today__time">9:15am</span><span class="today__class">关节灵活与伸展<small>导师： Zenn Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="10:30am"><span class="today__time">10:30am</span><span class="today__class">热核心流动<small>导师： Zenn Lim</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="11:45am"><span class="today__time">11:45am</span><span class="today__class">瑜伽基础<small>导师： Ben Ting</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="1:00pm"><span class="today__time">1:00pm</span><span class="today__class">瑜伽轮<small>导师： Ben Ting</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="2:15pm"><span class="today__time">2:15pm</span><span class="today__class">阿斯汤加瑜伽初级序列<small>导师： Jade Lim</small></span><a href="book/?view=timetable">预约</a></li>
-        </ol><ol class="today__list" data-today-day="Sun" hidden>
-          <li class="today__row" data-time="8:00am"><span class="today__time">8:00am</span><span class="today__class">温和流瑜伽</span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="9:15am"><span class="today__time">9:15am</span><span class="today__class">瑜伽轮</span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="10:30am"><span class="today__time">10:30am</span><span class="today__class">全身舒缓伸展</span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="11:45am"><span class="today__time">11:45am</span><span class="today__class">热紧致塑形</span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="1:00pm"><span class="today__time">1:00pm</span><span class="today__class">核心流动<small>导师： Mary Low</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="2:15pm"><span class="today__time">2:15pm</span><span class="today__class">哈他瑜伽<small>导师： Zi Wei Ng</small></span><a href="book/?view=timetable">预约</a></li><li class="today__row" data-time="3:30pm"><span class="today__time">3:30pm</span><span class="today__class">温和流瑜伽<small>导师： Zi Wei Ng</small></span><a href="book/?view=timetable">预约</a></li>
-        </ol>
-        <a class="arrow-link" href="timetable/">查看整周课表 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -229,32 +213,16 @@
 
 <section class="section" id="classes">
   <div class="container">
-    <div class="section__head section__head--row reveal">
-      <div>
-        <h2>找到适合您的课程。</h2>
-        <p class="lead" style="margin:0">每周超过 50 堂团体课，涵盖三大课程类别。</p>
-      </div>
-      <a class="arrow-link" href="timetable/">查看每周课表 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="tiles mobile-carousel" id="home-class-cards" data-mobile-carousel tabindex="0" role="region" aria-label="浏览课程类别">
-      <a class="tile reveal" href="classes/yoga/">
-        <div class="tile__img"><img src="../assets/img/class-yoga.jpg?v=60117b2b" alt="Healthtinity 瑜伽班学员双臂上举，练习弓步" loading="lazy" width="1200" height="900"></div>
-        <div class="tile__body"><h3>瑜伽 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>哈他、流瑜伽、阿斯汤加、瑜伽轮、阴瑜伽与修复，以及热瑜伽与温热流瑜伽。</p></div>
-      </a><a class="tile reveal" href="classes/mat-pilates/">
-        <div class="tile__img"><img src="../assets/img/pilates-conditioning.jpg?v=50e9a602" alt="团体课学员宽距下蹲，双手将轻哑铃举过头顶" loading="lazy" width="1200" height="900"></div>
-        <div class="tile__body"><h3>垫上普拉提与体能训练 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>通过垫上普拉提增强核心稳定性，或体验融合芭蕾动作的紧致塑形课。</p></div>
-      </a><a class="tile reveal" href="classes/therapy-stretch/">
-        <div class="tile__img"><img src="../assets/img/hero.jpg?v=2a27e1ce" alt="Healthtinity 理疗伸展团体课" loading="lazy" width="1200" height="900"><span class="tag">最受欢迎</span></div>
-        <div class="tile__body"><h3>理疗伸展 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>关节灵活、全身伸展、筋膜放松与上半身伸展。</p></div>
+    <div class="section__head"><h2>课程</h2></div>
+    <div class="class-choices">
+      <a class="tile" href="timetable/">
+        <div class="tile__img"><img src="../assets/img/class-yoga.jpg?v=60117b2b" alt="" loading="lazy" width="1200" height="900"></div>
+        <div class="tile__body"><h3>团体课程 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>瑜伽、垫上普拉提与体能训练、理疗伸展。查看上课时间、导师和可预约课程。</p></div>
       </a>
-    </div>
-    <div class="mobile-carousel-controls" data-carousel-controls="home-class-cards">
-  <span>左右滑动浏览 <span data-carousel-count>1 / 3</span></span>
-  <div><button type="button" data-carousel-prev aria-controls="home-class-cards" aria-label="上一张" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" data-carousel-next aria-controls="home-class-cards" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-</div>
-    <div class="private reveal">
-      <div><h3>希望获得一对一指导？</h3><p>根据您的身体状况与目标，安排专属的一对一训练或理疗。</p></div>
-      <a class="btn btn--ghost" href="classes/private-1-to-1/">了解私人一对一</a>
+      <a class="tile" href="classes/private-1-to-1/">
+        <div class="tile__img"><img src="../assets/img/hero-coach.jpg?v=695872bb" alt="" loading="lazy" width="1200" height="900"></div>
+        <div class="tile__body"><h3>私人一对一 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>根据您的目标安排个人指导。欢迎向工作室咨询私人课程。</p></div>
+      </a>
     </div>
   </div>
 </section>
@@ -292,7 +260,7 @@
 <li>赠送 10 堂课</li><li>可与亲友共享</li>
   </ul>
 
-  <a class="btn btn--light btn--block" href="book/?view=packages">选择配套</a>
+  <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vcGFja2FnZS9lZTViZGM0My0yMGZkLTQ4MWUtOTc0Ni0wNjJjMTY1NjliMTE=" class="btn btn--light btn--block" href="https://book.healthtinity.com/package/ee5bdc43-20fd-481e-9746-062c16569b11">选择配套</a>
 </article>
       
 <article class="price reveal">
@@ -306,7 +274,7 @@
 <li>团体课无限上</li>
   </ul>
 <p class="price__note">最低承诺期结束前取消须缴付 S$350 手续费</p>
-  <a class="btn btn--ghost btn--block" href="book/?view=memberships">查看会员方案</a>
+  <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vbWVtYmVyc2hpcC9mODQ0YWM5ZC0xMjgyLTQwOWMtYTgwZi0yMjljYjAzMjNlYmU=" class="btn btn--ghost btn--block" href="https://book.healthtinity.com/membership/f844ac9d-1282-409c-a80f-229cb0323ebe">选择会员方案</a>
 </article>
     </div>
     <div class="mobile-carousel-controls" data-carousel-controls="home-price-cards">
@@ -399,11 +367,11 @@
       </div>
       <div>
         <h4>课程</h4>
-        <a href="classes/yoga/">瑜伽</a><a href="classes/mat-pilates/">垫上普拉提与体能训练</a><a href="classes/therapy-stretch/">理疗伸展</a><a href="classes/private-1-to-1/">私人一对一</a>
+        <a href="timetable/">团体课程</a><a href="classes/private-1-to-1/">私人一对一</a>
       </div>
       <div class="footer__pricing">
         <h4>预约与价格</h4>
-        <a href="book/">实时课表</a>
+        <a data-open-booking="timetable" href="timetable/">实时课表</a>
         <a href="package/">课程配套</a>
         <a href="membership/">会员</a>
         <a href="corporate-wellness/">企业健康活动</a>
@@ -434,9 +402,10 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span>联系我们</span>
   </a>
 
-  <script src="../assets/js/main.js?v=0e3445c8" defer></script>
 
+  <script src="../assets/js/main.js?v=0bedc3c1" defer></script>
+  <script src="../assets/js/booking.js?v=74badb5a" defer></script>
 
-  <script src="../assets/js/promotions.js?v=0bf6f7e0" defer></script>
+  <script src="../assets/js/promotions.js?v=dd4abb1d" defer></script>
 </body>
 </html>

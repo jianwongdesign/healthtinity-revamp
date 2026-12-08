@@ -1,11 +1,11 @@
-import { BOOK, wa } from './data.mjs';
+import { BOOK } from './data.mjs';
 import { t } from './i18n.mjs';
-import { esc, icon, pageHero } from './layout.mjs';
+import { esc, pageHero } from './layout.mjs';
 
 // Public business ID and widget options copied from Rezerv > Settings > Embed Widget.
 // No API key, payment credential or customer data belongs in this integration.
 export const REZERV_BUSINESS_ID = 'a693bc84-8c0a-4266-bb42-0e796efe1cb0';
-export function widgetUrl(view) {
+export function widgetUrl(view, groupsOnly = false) {
   if (!['timetable', 'packages', 'memberships'].includes(view)) throw new Error('Unknown booking view');
   const params = new URLSearchParams({
     businessId: REZERV_BUSINESS_ID, businessUrl: BOOK,
@@ -20,46 +20,61 @@ export function widgetUrl(view) {
   if (view === 'timetable') {
     params.set('noClassDisplay', '4');
     params.set('showSlotsLeft', 'false');
-    params.set('showSwitcherTabs', 'true');
+    params.set('showSwitcherTabs', String(!groupsOnly));
     params.set('scheduleTabs', JSON.stringify([
       { id: 'classes', label: 'Classes', source: 'classes', visible: true },
-      { id: 'appointments', label: 'Appointments', source: 'appointments', visible: true },
+      { id: 'appointments', label: 'Appointments', source: 'appointments', visible: !groupsOnly },
     ]));
   }
   return `https://widgets.rezerv.co/${view}?${params}`;
 }
 
-export function bookingPage() {
+// A group class is selected inside Rezerv's live list, which also shows its instructor.
+export function groupSchedule(pageHeading = false) {
+  const tag = pageHeading ? 'h1' : 'h2';
+  return `<section id="live-booking" class="group-schedule" data-rezerv-booking data-fixed-schedule>
+    <div class="container">
+      <${tag} id="booking-title" tabindex="-1">${t('Group Classes', '团体课程')}</${tag}>
+      <p>${t('Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch. Choose a class below to book.', '瑜伽、垫上普拉提与体能训练、理疗伸展。请选择下方课程预约。')}</p>
+      <iframe class="booking__frame" data-booking-frame src="${esc(widgetUrl('timetable', true))}" title="${t('Live group class schedule and instructors', '团体课程实时课表及导师')}" loading="${pageHeading ? 'eager' : 'lazy'}" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a class="booking__fallback" data-rezerv-direct href="${esc(BOOK + '/timetable')}" target="_blank" rel="noopener">${t('Open schedule in Rezerv', '在 Rezerv 中查看课表')} ↗</a>
+    </div>
+  </section>`;
+}
+
+export function bookingWidget(initial = 'timetable', dialog = false) {
   const views = [
     ['timetable', t('Live schedule', '实时课表'), '/timetable'],
     ['packages', t('Class packages', '课程配套'), '/package'],
     ['memberships', t('Memberships', '会员方案'), '/membership'],
   ];
-  return {
-    path: 'book/', title: t('Book & buy', '预约与购买'), active: 'book',
-    description: t('View the live Healthtinity schedule, choose a class package or membership, and continue to Rezerv to book and pay.', '查看 Healthtinity 实时课表、课程配套与会员方案，并通过 Rezerv 完成预约及付款。'),
-    body: `${pageHero({
-      r: '../', title: t('Your next class starts here.', '从这里，预约下一堂课。'),
-      lead: t('Find your class or choose a plan below. Sign-in, booking and payment continue with Rezerv in a new tab.', '查看课表或选择适合您的方案。登录、预约及付款将在新标签页的 Rezerv 系统中完成。'),
-      crumbs: [[t('Book & buy', '预约与购买')]],
-    })}
-<section class="section section--flush booking" data-rezerv-booking>
-  <div class="container">
-    <div class="booking__intro">
-      <p>${t('Already a member? Use your existing Healthtinity / HT Life account when prompted.', '已有会员账号？请使用现有的 Healthtinity / HT Life 账号登录。')}</p>
-      <a href="${esc(BOOK + '/timetable')}" data-rezerv-direct data-rezerv-fallback target="_blank" rel="noopener">${t('Open booking portal', '打开预约平台')} ${icon.arrow}</a>
+  const label = t('Book a class', '预约课程');
+  const heading = { timetable: label, packages: t('Buy a class package', '购买课程配套'), memberships: t('Choose a membership', '购买会员方案') }[initial];
+  const content = `<div class="booking" data-rezerv-booking data-initial-view="${initial}">
+    <div class="booking__heading">
+      <h2 id="booking-title">${dialog ? t('Booking', '课程预约') : heading}</h2>
+      <a class="booking__fallback" href="${esc(BOOK + views.find(([view]) => view === initial)[2])}" data-rezerv-direct data-rezerv-fallback target="_blank" rel="noopener">${t('Open directly in Rezerv', '在 Rezerv 中打开')} ↗</a>
+${dialog ? `<form method="dialog"><button class="booking__close" aria-label="${t('Close booking', '关闭预约')}">×</button></form>` : ''}
     </div>
     <div class="booking__tabs" role="tablist" aria-label="${t('Booking options', '预约选项')}" hidden>
-      ${views.map(([view, label], index) => `<button type="button" role="tab" id="booking-tab-${view}" aria-controls="booking-panel" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}" data-booking-view="${view}" data-widget="${Buffer.from(widgetUrl(view)).toString('base64')}">${label}</button>`).join('')}
+      ${views.map(([view, text]) => `<button type="button" role="tab" id="booking-tab-${view}" aria-controls="booking-panel" aria-selected="${view === initial}" tabindex="${view === initial ? 0 : -1}" data-booking-view="${view}" data-widget="${Buffer.from(widgetUrl(view)).toString('base64')}">${text}</button>`).join('')}
     </div>
-    <div id="booking-panel" role="tabpanel" aria-labelledby="booking-tab-timetable" tabindex="0" hidden>
-      <p class="booking__status" role="status" aria-live="polite" data-booking-status></p>
-      <iframe class="booking__frame" data-booking-frame title="${t('Healthtinity live schedule', 'Healthtinity 实时课表')}" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div id="booking-panel" role="tabpanel" aria-labelledby="booking-tab-${initial}" tabindex="0" hidden>
+      <p class="booking__status" role="status" data-booking-status></p>
+      <iframe class="booking__frame" loading="lazy" data-booking-frame title="${heading}" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
-    <p class="booking__help">${t('If the list does not load or a new tab is blocked, use the booking portal above. Availability, prices and terms are shown by Rezerv before you confirm.', '若列表无法加载或新标签页被拦截，请使用上方的预约平台链接。确认前，请查看 Rezerv 显示的名额、价格及条款。')}</p>
-    <p class="booking__help"><a href="${esc(wa(t('Hi Healthtinity! I need help with booking.', '您好 Healthtinity！我想咨询课程预约。')))}" target="_blank" rel="noopener">${t('Need a hand? WhatsApp our team', '需要协助？通过 WhatsApp 联系我们')}</a></p>
-    <noscript><p>${t('Use these links to book or buy directly with Rezerv:', '请通过以下链接前往 Rezerv 预约或购买：')}</p><div class="actions">${views.map(([, label, path]) => `<a class="btn btn--primary" data-rezerv-direct href="${esc(BOOK + path)}" target="_blank" rel="noopener">${label}</a>`).join('')}</div></noscript>
-  </div>
-</section>`,
+
+    <noscript><div class="actions">${views.map(([, text, path]) => `<a data-rezerv-direct href="${esc(BOOK + path)}">${text}</a>`).join('')}</div></noscript>
+  </div>`;
+  return dialog
+    ? `<dialog class="booking-dialog" aria-labelledby="booking-title">${content}</dialog>`
+    : `<section id="live-booking" class="section section--flush"><div class="container">${content}</div></section>`;
+}
+
+export function bookingPage() {
+  return {
+    path: 'book/', title: t('Book & buy', '预约与购买'), active: 'book',
+    description: t('Book a class or buy a package or membership at Healthtinity.', '预约 Healthtinity 的课程，或购买课程配套及会员方案。'),
+    body: `${pageHero({ r: '../', title: t('Book &amp; buy', '预约与购买'), lead: t('Choose your class, package or membership below.', '请选择下方课程、配套或会员方案。'), crumbs: [[t('Book & buy', '预约与购买')]] })}${bookingWidget()}`,
   };
 }

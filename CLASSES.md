@@ -20,9 +20,7 @@ The fixed category names and URLs stay consistent with navigation:
 | Therapy & Stretch | `classes/therapy-stretch/` |
 | Private 1:1 | `classes/private-1-to-1/` |
 
-Chinese versions use the same paths under `zh/`. Home class cards, mobile and
-desktop navigation, and footer links point to these pages. Group pages link to
-the matching schedule filter; Private 1:1 links to an enquiry.
+Chinese versions use the same paths under `zh/`. The Classes menu, homepage class cards and footer offer Group Classes and Private 1:1. Group Classes opens `timetable/`, with the live schedule and teacher names first. The three group category descriptions remain linked below the schedule and their WordPress fields remain editable. Private 1:1 opens the individual coaching page and its enquiry action.
 
 ## Implementation and operation
 

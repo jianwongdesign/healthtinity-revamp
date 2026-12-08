@@ -32,11 +32,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=13a758a7">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=7e404af4">
   <script>document.documentElement.classList.add('js')</script>
   
 </head>
-<body data-booking-page="../../book/" data-booking-origin="aHR0cHM6Ly9oZWFsdGh0aW5pdHkuY29t">
+<body data-booking-page="../../book/" data-booking-origin="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20=">
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="announce" hidden>
@@ -57,7 +57,7 @@
         <div class="dropdown">
           <button class="dropdown__btn" aria-expanded="false" aria-controls="classes-menu" data-dropdown>Classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dropdown__menu" id="classes-menu">
-            <a href="../../classes/yoga/">Yoga</a><a href="../../classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="../../classes/therapy-stretch/">Therapy &amp; Stretch</a><a href="../../classes/private-1-to-1/">Private 1:1</a>
+            <a href="../../timetable/">Group Classes</a><a href="../../classes/private-1-to-1/">Private 1:1</a>
           </div>
         </div>
         <a href="../../team/" aria-current="page">Team</a>
@@ -79,8 +79,9 @@
         <a href="../../team/hasita-j/" lang="en" hreflang="en" aria-current="true">EN</a>
         <a href="../../zh/team/hasita-j/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
       </div>
-        <a class="btn btn--primary btn--sm" href="../../book/?view=timetable">Book a class</a>
+        <a class="btn btn--primary btn--sm" data-open-booking="timetable" href="../../timetable/">Book a class</a>
       </div>
+      <a class="btn btn--primary nav__book-mobile" data-open-booking="timetable" href="../../timetable/">Book</a>
       <div class="lang lang--bar" role="group" aria-label="Language / 语言">
         <a href="../../team/hasita-j/" lang="en" hreflang="en" aria-current="true">EN</a>
         <a href="../../zh/team/hasita-j/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
@@ -93,17 +94,16 @@
       <a href="../../">Home</a>
       <details class="mobile-classes">
         <summary>Classes</summary>
-        <div><a href="../../classes/yoga/">Yoga</a><a href="../../classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="../../classes/therapy-stretch/">Therapy &amp; Stretch</a><a href="../../classes/private-1-to-1/">Private 1:1</a></div>
+        <div><a href="../../timetable/">Group Classes</a><a href="../../classes/private-1-to-1/">Private 1:1</a></div>
       </details>
       <a href="../../team/">Team</a>
       <a href="../../package/">Packages</a>
       <a href="../../membership/">Memberships</a>
       <a href="../../corporate-wellness/">Corporate Wellness</a>
-      <a href="../../timetable/">Group class schedule</a>
       <a href="../../contact-us/">Contact us</a>
       <a href="../../academy/">Training &amp; Education</a>
       <a href="../../faqs/">FAQ</a>
-      <a class="btn btn--primary" href="../../book/?view=timetable">Book a class</a>
+      <a class="btn btn--primary" data-open-booking="timetable" href="../../timetable/">Book a class</a>
     </div>
   </header>
 
@@ -120,7 +120,7 @@
         <p class="lead">Yoga, Mat Pilates &amp; Barre</p>
         <p class="profile__skills"><strong>Skilled in</strong> Yoga, Mat Pilates &amp; Barre</p>
         <div class="actions">
-          <a class="btn btn--primary" href="../../book/?view=timetable">Book a class</a>
+          <a class="btn btn--primary" data-open-booking="timetable" href="../../timetable/">Book a class</a>
           <a class="btn btn--ghost" href="https://wa.me/6582829515?text=Hi%20Healthtinity!%20I'd%20like%20to%20enquire%20about%20a%20private%20session%20with%20Hasita%20J." target="_blank" rel="noopener" aria-label="Enquire about 1:1"><span class="desktop-label">Enquire about 1:1</span><span class="mobile-label">Private 1:1</span></a>
         </div>
       </div>
@@ -178,11 +178,11 @@
       </div>
       <div>
         <h4>Classes</h4>
-        <a href="../../classes/yoga/">Yoga</a><a href="../../classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="../../classes/therapy-stretch/">Therapy &amp; Stretch</a><a href="../../classes/private-1-to-1/">Private 1:1</a>
+        <a href="../../timetable/">Group Classes</a><a href="../../classes/private-1-to-1/">Private 1:1</a>
       </div>
       <div class="footer__pricing">
         <h4>Booking & pricing</h4>
-        <a href="../../book/">Live class schedule</a>
+        <a data-open-booking="timetable" href="../../timetable/">Live class schedule</a>
         <a href="../../package/">Packages</a>
         <a href="../../membership/">Memberships</a>
         <a href="../../corporate-wellness/">Corporate Wellness</a>
@@ -213,9 +213,25 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span>Chat with us</span>
   </a>
 
-  <script src="../../assets/js/main.js?v=0e3445c8" defer></script>
+<dialog class="booking-dialog" aria-labelledby="booking-title"><div class="booking" data-rezerv-booking data-initial-view="timetable">
+    <div class="booking__heading">
+      <h2 id="booking-title">Booking</h2>
+      <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vdGltZXRhYmxl" class="booking__fallback" href="https://book.healthtinity.com/timetable" data-rezerv-direct data-rezerv-fallback target="_blank" rel="noopener">Open directly in Rezerv ↗</a>
+<form method="dialog"><button class="booking__close" aria-label="Close booking">×</button></form>
+    </div>
+    <div class="booking__tabs" role="tablist" aria-label="Booking options" hidden>
+      <button type="button" role="tab" id="booking-tab-timetable" aria-controls="booking-panel" aria-selected="true" tabindex="0" data-booking-view="timetable" data-widget="aHR0cHM6Ly93aWRnZXRzLnJlemVydi5jby90aW1ldGFibGU/YnVzaW5lc3NJZD1hNjkzYmM4NC04YzBhLTQyNjYtYmI0Mi0wZTc5NmVmZTFjYjAmYnVzaW5lc3NVcmw9aHR0cHMlM0ElMkYlMkZib29rLmhlYWx0aHRpbml0eS5jb20mZm9udEZhbWlseT1JbnRlciZnYUVuYWJsZWQ9ZmFsc2UmZ2FJZD0maGlkZUJyYW5kaW5nPWZhbHNlJmxheW91dD1saXN0Jm9wZW5Jbk5ld1RhYj10cnVlJm91dGxpbmVkQnV0dG9uQ29sb3I9JTIzMDA3MDhGJnByaW1hcnlCYWNrZ3JvdW5kPSUyM0ZGRkZGRiZzZWNvbmRhcnlCYWNrZ3JvdW5kPSUyM0VBRjZGQSZzb2xpZEJ1dHRvbkJhY2tncm91bmQ9JTIzMDA3RUExJnNvbGlkQnV0dG9uVGV4dD0lMjNGRkZGRkYmdGV4dENvbG9yPSUyMzBGMkI0NiZzdWJDYXRlZ29yeT1TaG93K2FsbCZzaG93UmF0aW5ncz1mYWxzZSZzaG93UHJpY2U9dHJ1ZSZzY2hlZHVsZVZpZXdUeXBlPWxpc3Qmc2NoZWR1bGVWaWV3VHlwZU9yZGVyPSU1QiUyMmxpc3QlMjIlMkMlMjJncmlkJTIyJTVEJnNjaGVkdWxlVmlld1R5cGVWaXNpYmlsaXR5PSU3QiUyMmxpc3QlMjIlM0F0cnVlJTJDJTIyZ3JpZCUyMiUzQXRydWUlN0Qmbm9DbGFzc0Rpc3BsYXk9NCZzaG93U2xvdHNMZWZ0PWZhbHNlJnNob3dTd2l0Y2hlclRhYnM9dHJ1ZSZzY2hlZHVsZVRhYnM9JTVCJTdCJTIyaWQlMjIlM0ElMjJjbGFzc2VzJTIyJTJDJTIybGFiZWwlMjIlM0ElMjJDbGFzc2VzJTIyJTJDJTIyc291cmNlJTIyJTNBJTIyY2xhc3NlcyUyMiUyQyUyMnZpc2libGUlMjIlM0F0cnVlJTdEJTJDJTdCJTIyaWQlMjIlM0ElMjJhcHBvaW50bWVudHMlMjIlMkMlMjJsYWJlbCUyMiUzQSUyMkFwcG9pbnRtZW50cyUyMiUyQyUyMnNvdXJjZSUyMiUzQSUyMmFwcG9pbnRtZW50cyUyMiUyQyUyMnZpc2libGUlMjIlM0F0cnVlJTdEJTVE">Live schedule</button><button type="button" role="tab" id="booking-tab-packages" aria-controls="booking-panel" aria-selected="false" tabindex="-1" data-booking-view="packages" data-widget="aHR0cHM6Ly93aWRnZXRzLnJlemVydi5jby9wYWNrYWdlcz9idXNpbmVzc0lkPWE2OTNiYzg0LThjMGEtNDI2Ni1iYjQyLTBlNzk2ZWZlMWNiMCZidXNpbmVzc1VybD1odHRwcyUzQSUyRiUyRmJvb2suaGVhbHRodGluaXR5LmNvbSZmb250RmFtaWx5PUludGVyJmdhRW5hYmxlZD1mYWxzZSZnYUlkPSZoaWRlQnJhbmRpbmc9ZmFsc2UmbGF5b3V0PWxpc3Qmb3BlbkluTmV3VGFiPXRydWUmb3V0bGluZWRCdXR0b25Db2xvcj0lMjMwMDcwOEYmcHJpbWFyeUJhY2tncm91bmQ9JTIzRkZGRkZGJnNlY29uZGFyeUJhY2tncm91bmQ9JTIzRUFGNkZBJnNvbGlkQnV0dG9uQmFja2dyb3VuZD0lMjMwMDdFQTEmc29saWRCdXR0b25UZXh0PSUyM0ZGRkZGRiZ0ZXh0Q29sb3I9JTIzMEYyQjQ2JnN1YkNhdGVnb3J5PVNob3crYWxsJnNob3dSYXRpbmdzPWZhbHNlJnNob3dQcmljZT10cnVlJnNjaGVkdWxlVmlld1R5cGU9bGlzdCZzY2hlZHVsZVZpZXdUeXBlT3JkZXI9JTVCJTIybGlzdCUyMiUyQyUyMmdyaWQlMjIlNUQmc2NoZWR1bGVWaWV3VHlwZVZpc2liaWxpdHk9JTdCJTIybGlzdCUyMiUzQXRydWUlMkMlMjJncmlkJTIyJTNBdHJ1ZSU3RA==">Class packages</button><button type="button" role="tab" id="booking-tab-memberships" aria-controls="booking-panel" aria-selected="false" tabindex="-1" data-booking-view="memberships" data-widget="aHR0cHM6Ly93aWRnZXRzLnJlemVydi5jby9tZW1iZXJzaGlwcz9idXNpbmVzc0lkPWE2OTNiYzg0LThjMGEtNDI2Ni1iYjQyLTBlNzk2ZWZlMWNiMCZidXNpbmVzc1VybD1odHRwcyUzQSUyRiUyRmJvb2suaGVhbHRodGluaXR5LmNvbSZmb250RmFtaWx5PUludGVyJmdhRW5hYmxlZD1mYWxzZSZnYUlkPSZoaWRlQnJhbmRpbmc9ZmFsc2UmbGF5b3V0PWxpc3Qmb3BlbkluTmV3VGFiPXRydWUmb3V0bGluZWRCdXR0b25Db2xvcj0lMjMwMDcwOEYmcHJpbWFyeUJhY2tncm91bmQ9JTIzRkZGRkZGJnNlY29uZGFyeUJhY2tncm91bmQ9JTIzRUFGNkZBJnNvbGlkQnV0dG9uQmFja2dyb3VuZD0lMjMwMDdFQTEmc29saWRCdXR0b25UZXh0PSUyM0ZGRkZGRiZ0ZXh0Q29sb3I9JTIzMEYyQjQ2JnN1YkNhdGVnb3J5PVNob3crYWxsJnNob3dSYXRpbmdzPWZhbHNlJnNob3dQcmljZT10cnVlJnNjaGVkdWxlVmlld1R5cGU9bGlzdCZzY2hlZHVsZVZpZXdUeXBlT3JkZXI9JTVCJTIybGlzdCUyMiUyQyUyMmdyaWQlMjIlNUQmc2NoZWR1bGVWaWV3VHlwZVZpc2liaWxpdHk9JTdCJTIybGlzdCUyMiUzQXRydWUlMkMlMjJncmlkJTIyJTNBdHJ1ZSU3RA==">Memberships</button>
+    </div>
+    <div id="booking-panel" role="tabpanel" aria-labelledby="booking-tab-timetable" tabindex="0" hidden>
+      <p class="booking__status" role="status" data-booking-status></p>
+      <iframe class="booking__frame" loading="lazy" data-booking-frame title="Book a class" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
 
+    <noscript><div class="actions"><a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vdGltZXRhYmxl" data-rezerv-direct href="https://book.healthtinity.com/timetable">Live schedule</a><a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vcGFja2FnZQ==" data-rezerv-direct href="https://book.healthtinity.com/package">Class packages</a><a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vbWVtYmVyc2hpcA==" data-rezerv-direct href="https://book.healthtinity.com/membership">Memberships</a></div></noscript>
+  </div></dialog>
+  <script src="../../assets/js/main.js?v=0bedc3c1" defer></script>
+  <script src="../../assets/js/booking.js?v=74badb5a" defer></script>
 
-  <script src="../../assets/js/promotions.js?v=0bf6f7e0" defer></script>
+  <script src="../../assets/js/promotions.js?v=dd4abb1d" defer></script>
 </body>
 </html>

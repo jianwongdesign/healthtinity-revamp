@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { t, isZh, ar } from './i18n.mjs';
-import { esc, icon, photoUrl } from './layout.mjs';
+import { esc, icon, photoUrl, classMenuLinks } from './layout.mjs';
 import { wa } from './data.mjs';
 
 export const classPages = JSON.parse(readFileSync(new URL('../wordpress/healthtinity-classes/defaults.json', import.meta.url), 'utf8'));
@@ -14,7 +14,7 @@ export function classPage(c) {
   const title = classLabel(c);
   const intro = isZh() ? c.intro_zh : c.intro;
   const enquiry = wa(t(`Hi Healthtinity! I'd like to find out more about ${c.title}.`, `您好 Healthtinity！我想了解${c.title_zh}。`));
-  const schedule = `${r}timetable/?c=${c.category}`;
+  const schedule = r + 'timetable/';
   return {
     path: `classes/${c.slug}/`, title, description: intro, active: 'classes',
     body: `
@@ -25,14 +25,14 @@ export function classPage(c) {
       <h1>${esc(title)}</h1>
       <p class="lead" data-class-intro>${esc(intro)}</p>
       <div class="actions">
-        <a class="btn btn--sun" href="${c.category === 'private' ? enquiry : schedule}"><span class="desktop-label">${t(c.category === 'private' ? 'Ask about Private 1:1' : 'View class schedule', c.category === 'private' ? '咨询私人一对一' : '查看课程时间')}</span><span class="mobile-label">${t(c.category === 'private' ? 'Enquire about Private 1:1' : 'View schedule', c.category === 'private' ? '咨询私人一对一' : '查看课表')}</span>${icon.arrow}</a>
+        <a class="btn btn--sun" href="${c.category === 'private' ? enquiry : schedule}"><span class="desktop-label">${t(c.category === 'private' ? 'Ask about Private 1:1' : 'Book a class', c.category === 'private' ? '咨询私人一对一' : '预约课程')}</span><span class="mobile-label">${t(c.category === 'private' ? 'Enquire about Private 1:1' : 'Book a class', c.category === 'private' ? '咨询私人一对一' : '预约课程')}</span>${icon.arrow}</a>
         ${c.category === 'private' ? '' : `<a class="btn btn--outline-light" href="${enquiry}">${t('Help me choose', '帮我选择课程')}</a>`}
       </div>
     </div>
     <img class="class-hero__image" data-class-image src="${ar(r)}${photoUrl(c.image)}" alt="${esc(title)}" width="1200" height="900">
   </section>
   <nav class="class-nav container" aria-label="${t('Explore classes', '浏览课程')}">
-    ${classPages.map(item => `<a href="../${item.slug}/"${item.slug === c.slug ? ' aria-current="page"' : ''}>${esc(classLabel(item))}</a>`).join('')}
+    ${classMenuLinks(r, `classes/${c.slug}/`)}
   </nav>
   <section class="section class-directory">
     <div class="container class-details${c.category === 'private' ? ' coaching-goals' : ''}">

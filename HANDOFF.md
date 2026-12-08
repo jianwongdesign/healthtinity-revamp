@@ -1,4 +1,11 @@
-# Healthtinity Hostinger staging
+# Healthtinity website handoff
+
+## Live booking and Classes navigation — 8 December 2026
+
+- Public site: `https://healthtinity.com/`. The DNS preparation notes below describe the earlier, pre-cutover state.
+- Classes opens two choices on mobile and desktop. Group Classes links to `/timetable/` (Chinese `/zh/timetable/`) with the Rezerv group timetable as the first content after the heading. Class descriptions are available below it. Private 1:1 opens the existing coaching and enquiry page.
+- The homepage embeds the group schedule. Pricing pages open on the matching live catalogue. The 13 non-app pricing cards link to the exact Rezerv product selected. The S$60 new-member offer stays with HT Life. Other pages can open booking in place. The legacy `/book/?view=...` routes remain available.
+- Before publication, all 65 affected origin files matched the previous production build. Their backup is `~/healthtinity-backups/before-group-schedule-ZDOsJQ/website-files.tgz`. To roll back this release, restore those files into `domains/healthtinity.com/public_html/`.
 
 ## Main-domain cutover — 8 December 2026
 
