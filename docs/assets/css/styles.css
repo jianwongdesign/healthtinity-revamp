@@ -1007,9 +1007,9 @@ html:lang(zh-Hans) .marquee__track { letter-spacing: .04em; }
 .academy-courses, .academy-workshops { display: grid; gap: 24px; align-items: start; }
 .academy-course { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; overflow: hidden; }
 .academy-course > *, .academy-workshops > * { min-width: 0; }
-.academy-course__image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.academy-course__image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+#yoga-200 .academy-course__image { object-position: center 23%; }
 .academy-course figure { margin: 0; }
-.academy-course figure img { width: 100%; height: auto; }
 .academy-course figcaption { padding: 8px 16px; background: var(--sky); color: var(--navy); font-size: .9rem; }
 .academy-course__content { padding: 28px; display: flex; flex-direction: column; flex: 1; }
 .academy-course h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.2; margin-bottom: 10px; }
@@ -1299,7 +1299,6 @@ body[data-booking-active] .wa-fab { display: none; }
   .academy-courses.mobile-carousel, .academy-workshops.mobile-carousel { grid-auto-columns: min(88%, 340px); gap: 12px; align-items: stretch; margin-bottom: 0; }
   .academy-courses .academy-course { padding: 0; border-radius: 20px; }
   .academy-course__content, .academy-workshops article { padding: 16px; }
-  .academy-course__image { aspect-ratio: 16 / 10; }
   .academy-course h3, .academy-workshops h3 { font-size: 1.2rem; line-height: 1.3; }
   .academy-course p, .academy-workshops p { font-size: .9rem; line-height: 1.5; }
   .academy-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; padding: 10px; margin: 12px 0 16px; }
