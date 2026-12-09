@@ -98,7 +98,7 @@ function home() {
     ['yoga', t('Yoga', '瑜伽'), 'class-yoga.jpg', t('A Healthtinity yoga class practising lunges with arms raised', 'Healthtinity 瑜伽班学员双臂上举，练习弓步')],
     ['mat-pilates', t('Mat Pilates &amp; Conditioning', '垫上普拉提与体能训练'), 'pilates-conditioning.jpg', t('A Healthtinity class holding light weights overhead in a wide squat', '团体课学员宽距下蹲，双手将轻哑铃举过头顶')],
     ['therapy-stretch', t('Therapy &amp; Stretch', '理疗伸展'), 'hero.jpg', t('A therapy and stretch class easing into a knee hug', '理疗伸展课学员抱膝放松')],
-    ['private-1-to-1', t('Private 1:1', '私人一对一'), 'hero-coach.jpg', t('A participant practising an arm movement in front of the studio mirror', '学员在工作室镜子前练习手臂动作')],
+    ['private-1-to-1', t('Private 1:1', '私人一对一'), 'hero-coach.jpg', t('A coach supports a participant practising balance on a board', '教练在一旁扶着学员，协助她使用平衡板练习')],
   ];
   const reel = [...reelBase, ...reelBase];
   // Headline split into words (EN) or phrases (ZH) for the staggered rise

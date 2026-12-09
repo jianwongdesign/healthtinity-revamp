@@ -15,9 +15,8 @@ Read the course index and all four linked detail pages:
 - `/courses/reiki-level-2`
 
 All paths are on the Wix site above. Yoga curriculum and assessments are
-condensed and translated. Photographs on the English and Chinese pages come from the client's Academy Drive folder.
-The course cards use general teacher-training photographs: `Ytt5.jpg` for study and
-`YTT2.jpg` for outdoor practice. The filenames do not establish a specific cohort.
+condensed and translated. The 200-hour course card shows the graduation photo supplied by the client on 9 December 2026.
+The 300-hour course card uses the general outdoor practice photograph `YTT2.jpg` from the client's Academy Drive folder.
 The workshop and graduation gallery uses `Therapy workshop2.jpg`, `Therapyworkshop4.jpg`
 and `graduates.jpg`, in that order. Web-sized exports are under `src/assets/img/academy/`.
 

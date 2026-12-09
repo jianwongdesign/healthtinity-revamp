@@ -240,6 +240,7 @@ svg.fill { fill: currentColor; stroke: none; }
 .reel__card:nth-child(even) { rotate: 3deg; translate: 0 6px; }
 .reel__card:hover, .reel__card:focus-visible { rotate: 0deg; translate: 0 -6px; }
 .reel__card img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.reel__card img[src*="/hero-coach.jpg"] { object-view-box: inset(12.25% 0); object-position: center 14%; }
 .reel__name {
   position: absolute; left: 6px; bottom: 12px; rotate: -3deg;
   background: var(--sun); color: var(--navy); border-radius: 6px; padding: 3px 6px 4px;
@@ -894,7 +895,14 @@ img { -webkit-user-drag: none; }
 html:lang(zh-Hans) h1, html:lang(zh-Hans) h2, html:lang(zh-Hans) h3, html:lang(zh-Hans) h4 { letter-spacing: 0; line-height: 1.22; }
 html:lang(zh-Hans) body { line-height: 1.75; }
 html:lang(zh-Hans) .hero h1 { max-width: 12em; }
-html:lang(zh-Hans) .reel__name { font-family: var(--font-display); font-size: 1rem; font-weight: 600; padding: 3px 9px 4px; }
+html:lang(zh-Hans) .reel__card { min-width: 11.5rem; }
+html:lang(zh-Hans) .reel__name { font-size: .875rem; white-space: nowrap; }
+@media (min-width: 960px) {
+  html:lang(zh-Hans) .hero__panel { height: auto; min-height: calc(100svh - var(--top-h) - var(--strip-h)); }
+  html:lang(zh-Hans) .reel { flex: 1 0 auto; align-items: center; }
+  html:lang(zh-Hans) .reel__track { height: auto; }
+  html:lang(zh-Hans) .reel__card { height: clamp(130px, calc(100svh - 530px), 300px); }
+}
 html:lang(zh-Hans) .marquee__track { letter-spacing: .04em; }
 .legal__note { background: var(--sun-soft); border-radius: var(--r-sm); padding: 14px 18px; font-size: .95rem; }
 
@@ -1000,6 +1008,9 @@ html:lang(zh-Hans) .marquee__track { letter-spacing: .04em; }
 .academy-course { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; overflow: hidden; }
 .academy-course > *, .academy-workshops > * { min-width: 0; }
 .academy-course__image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.academy-course figure { margin: 0; }
+.academy-course figure img { width: 100%; height: auto; }
+.academy-course figcaption { padding: 8px 16px; background: var(--sky); color: var(--navy); font-size: .9rem; }
 .academy-course__content { padding: 28px; display: flex; flex-direction: column; flex: 1; }
 .academy-course h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.2; margin-bottom: 10px; }
 .academy-course__style { align-self: start; background: var(--sky); color: var(--blue-text); border-radius: 8px; padding: 6px 10px; font-size: .85rem; font-weight: 600; margin-bottom: 18px; }
@@ -1403,6 +1414,11 @@ body[data-booking-active] .wa-fab { display: none; }
 .group-schedule .booking__frame { height: clamp(480px, 76dvh, 850px); }
 .group-schedule .booking__fallback { display: inline-block; padding-block: 10px; }
 .class-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tile__img img[src*="/hero-coach.jpg"] { object-position: center 27%; }
+.class-hero__image[src*="/hero-coach.jpg"] { aspect-ratio: 945 / 1546; height: auto; max-height: 520px; object-view-box: inset(12.25% 0); }
+@media (min-width: 720px) {
+  .class-hero:has(.class-hero__image[src*="/hero-coach.jpg"]) { grid-template-columns: minmax(0, 1fr) min(42%, 318px); align-items: center; }
+}
 @media (max-width: 639px) { .class-choices { grid-template-columns: 1fr; } }
 
 

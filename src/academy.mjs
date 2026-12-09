@@ -8,8 +8,9 @@ import { site } from './data.mjs';
 const courses = () => [
   {
     id: 'yoga-200', title: t('200-hour Yoga Teacher Training', '200 小时瑜伽导师培训'),
-    style: t('Hatha & Vinyasa', '哈他瑜伽与流瑜伽'), fee: '3,250', duration: t('10 weeks', '10 周'), image: 'teacher-training-study.webp',
-    alt: t('Yoga trainees review written material together at the studio', '瑜伽学员在工作室一起研读培训资料'),
+    style: t('Hatha & Vinyasa', '哈他瑜伽与流瑜伽'), fee: '3,250', duration: t('10 weeks', '10 周'), image: 'graduation-200-hour.webp',
+    alt: t('Graduates holding their yoga teacher certificates in a group photo', '学员们手持瑜伽导师证书合影'),
+    caption: t('200-hour yoga teacher training graduation', '200 小时瑜伽导师培训毕业合影'),
     intro: t('Build a foundation for teaching Hatha and Vinyasa yoga, with guided practice, alignment, anatomy and lesson planning.', '从哈他瑜伽与流瑜伽开始，学习体式练习、身体顺位、解剖知识与课程编排，为瑜伽教学打好基础。'),
     modules: [
       [t('Yoga philosophy', '瑜伽哲学'), t('History of yoga; the Vedas, Upanishads, Bhagavad Gita and Patanjali Sutras; Gunas, Koshas, Prana and Doshas; the four paths and eight limbs of yoga.', '瑜伽历史；吠陀、奥义书、薄伽梵歌与帕坦伽利瑜伽经；三德、五鞘、生命能量与三种体质；瑜伽四大路径与八支瑜伽。')],
@@ -86,7 +87,7 @@ ${pageHero({ r, title: t('Training &amp; Education', '培训与进修'), lead: t
     <div class="section__head"><h2>${t('Yoga teacher training', '瑜伽导师培训')}</h2><p class="lead">${t('Choose a foundation in Hatha and Vinyasa, or build on your experience with multi-style training.', '从哈他与流瑜伽的基础培训开始，或通过多风格课程深化现有的练习与教学经验。')}</p><p class="academy-note">${t('Fees and durations below are from our previous course listings. Contact us to confirm current fees, course arrangements and the next intake.', '以下学费与课时安排来自以往课程资料。最新费用、课程安排及下一期开课日期，请联系我们确认。')}</p></div>
     <div class="academy-courses mobile-carousel" id="academy-yoga-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Yoga teacher training courses', '瑜伽导师培训课程')}">
     ${yoga.map(c => `<article class="academy-course" id="${c.id}">
-      <img class="academy-course__image" src="${ar(r)}assets/img/academy/${c.image}" alt="${esc(c.alt)}" width="1120" height="700" loading="lazy">
+      ${c.caption ? `<figure><img src="${ar(r)}assets/img/academy/${c.image}" alt="${esc(c.alt)}" width="1200" height="1200" loading="lazy"><figcaption>${esc(c.caption)}</figcaption></figure>` : `<img class="academy-course__image" src="${ar(r)}assets/img/academy/${c.image}" alt="${esc(c.alt)}" width="1120" height="700" loading="lazy">`}
       <div class="academy-course__content"><h3>${c.title}</h3><p class="academy-course__style">${c.style}</p><p class="academy-course__intro">${c.intro}</p>${facts(c)}
         <details class="academy-outline"><summary>${t('View the course outline', '查看课程大纲')}</summary><div>${c.modules.map(([title, text])=>`<h4>${title}</h4><p>${text}</p>`).join('')}<h4>${t('Assessment', '评估方式')}</h4><p>${c.assessment}</p></div></details>
         <div class="actions">${enquire(c)}</div>
