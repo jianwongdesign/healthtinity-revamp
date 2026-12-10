@@ -1,10 +1,37 @@
 /* Class content is edited in WordPress; built copy remains available offline. */
 (() => {
+  const zh = document.documentElement.lang.startsWith('zh');
+  async function loadService(element) {
+    const endpoint = new URL(element.dataset.classesApi, location.origin);
+    endpoint.searchParams.set('lang', zh ? 'zh' : 'en');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch(endpoint, { signal: controller.signal, cache: 'no-store' });
+      if (!response.ok) throw new Error('Class content unavailable');
+      const data = await response.json();
+      if (typeof data.intro !== 'string' || !Array.isArray(data.types)) throw new Error('Invalid class content');
+      const intro = element.querySelector('[data-class-intro]');
+      intro.textContent = data.intro;
+      intro.hidden = !data.intro;
+      if (data.image?.src) {
+        const url = new URL(data.image.src, endpoint.origin);
+        if (url.protocol === 'https:') {
+          const image = element.querySelector('[data-class-image]');
+          image.src = url.href;
+          image.alt = data.image.alt || '';
+        }
+      }
+      return data;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  for (const card of document.querySelectorAll('[data-class-card]')) {
+    loadService(card).catch(() => { /* Keep the built photo and introduction. */ });
+  }
   const page = document.querySelector('[data-class-page]');
   if (!page?.dataset.classesApi) return;
-  const zh = document.documentElement.lang.startsWith('zh');
-  const endpoint = new URL(page.dataset.classesApi, location.origin);
-  endpoint.searchParams.set('lang', zh ? 'zh' : 'en');
   const make = (tag, text, cls) => {
     const node = document.createElement(tag);
     if (text) node.textContent = text;
@@ -89,13 +116,7 @@
   list.after(browser);
   list.classList.add('class-types--enhanced');
   render(initial);
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
-  fetch(endpoint, { signal: controller.signal, cache: 'no-store' }).then(response => {
-    if (!response.ok) throw new Error('Class content unavailable');
-    return response.json();
-  }).then(data => {
-    if (typeof data.intro !== 'string' || !Array.isArray(data.types)) return;
+  loadService(page).then(data => {
     for (const heading of page.querySelectorAll('[data-directory-heading]')) {
       if (data.directory_heading) heading.textContent = data.directory_heading;
       if (!data.directory_copy) continue;
@@ -105,18 +126,9 @@
       originals[0].before(...paragraphs);
       originals.forEach(node => node.remove());
     }
-    const intro = page.querySelector('[data-class-intro]');
-    intro.textContent = data.intro; intro.hidden = !data.intro;
     const expect = page.querySelector('[data-class-expect]');
     expect.textContent = data.expect || '';
     page.querySelector('[data-class-expect-section]').hidden = !data.expect;
-    if (data.image?.src) {
-      const url = new URL(data.image.src, endpoint.origin);
-      if (url.protocol === 'https:') {
-        const image = page.querySelector('[data-class-image]');
-        image.src = url.href; image.alt = data.image.alt || '';
-      }
-    }
     const fragment = document.createDocumentFragment();
     for (const type of data.types) {
       if (!type || typeof type.name !== 'string' || !type.name.trim()) continue;
@@ -137,5 +149,5 @@
     if (!fragment.childElementCount) fragment.append(make('p', empty.textContent));
     list.replaceChildren(fragment);
     render(data.types);
-  }).catch(() => { /* Keep the built introduction and class names on failure. */ }).finally(() => clearTimeout(timeout));
+  }).catch(() => { /* Keep the built introduction and class names on failure. */ });
 })();

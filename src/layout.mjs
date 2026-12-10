@@ -136,7 +136,8 @@ export function layout({ path = '', title, description, body, active = '', schem
   <link rel="stylesheet" href="${A}assets/css/starter-pack.css?v=${assetVersion('css/starter-pack.css')}">` : ''}
 ${body.includes('data-live-list') ? `  <link rel="stylesheet" href="${A}assets/css/live-schedule.css?v=${assetVersion('css/live-schedule.css')}">
   <script src="${A}assets/js/live-schedule.js?v=${assetVersion('js/live-schedule.js')}" defer></script>` : ''}
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js')</script>${active === 'timetable' ? `
+  <link rel="stylesheet" href="${A}assets/css/class-guide.css?v=${assetVersion('css/class-guide.css')}">` : ''}
   ${schema}
 </head>
 <body data-booking-page="${r}book/" data-booking-origin="${Buffer.from(BOOK).toString('base64')}"${active === 'book' ? ' data-booking-active="true"' : ''}${active === 'classes' ? ' data-classes-active="true"' : ''}>
@@ -272,7 +273,7 @@ ${ctaBand(r)}
 ${inlineBooking ? '' : bookingWidget('timetable', true)}
   <script src="${A}assets/js/main.js?v=${ver.js}" defer></script>
   <script src="${A}assets/js/booking.js?v=${ver.booking}" defer></script>
-${active === 'classes' ? `  <script src="${A}assets/js/classes.js?v=${ver.classes}" defer></script>` : ''}
+${active === 'classes' || active === 'timetable' ? `  <script src="${A}assets/js/classes.js?v=${ver.classes}" defer></script>` : ''}
   <script src="${A}assets/js/promotions.js?v=${ver.promos}" defer></script>
 </body>
 </html>

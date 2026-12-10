@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="../assets/css/live-schedule.css?v=7d56f215">
   <script src="../assets/js/live-schedule.js?v=68e3753c" defer></script>
   <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../assets/css/class-guide.css?v=acf1964d">
   
 </head>
 <body data-booking-page="../book/" data-booking-origin="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20=">
@@ -122,10 +123,33 @@
   </div>
     </div>
   </section>
-<section class="section section--flush"><div class="container">
-  <h2>About the classes</h2>
-  <nav class="class-nav" aria-label="Class descriptions">
-    <a href="../classes/yoga/">Yoga</a><a href="../classes/mat-pilates/">Mat Pilates &amp; Conditioning</a><a href="../classes/therapy-stretch/">Therapy &amp; Stretch</a>
+<section class="class-guide" aria-labelledby="class-guide-title"><div class="container">
+  <h2 id="class-guide-title">About the classes</h2>
+  <nav class="class-guide__grid" aria-labelledby="class-guide-title">
+    <a class="class-guide__card" href="../classes/yoga/" data-class-card data-classes-api="https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/classes/yoga" aria-labelledby="guide-yoga">
+      <img data-class-image src="../assets/img/class-yoga.jpg?v=60117b2b" alt="" loading="lazy">
+      <div class="class-guide__copy">
+        <h3 id="guide-yoga">Yoga</h3>
+        <p data-class-intro>A guided practice combining movement, breath and mindful attention. Explore Hatha, Vinyasa, Ashtanga, Wheel Yoga, Yin &amp; Restore, and Hot &amp; Warm flows at our studio.</p>
+        <span class="class-guide__link">Explore classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="class-guide__card" href="../classes/mat-pilates/" data-class-card data-classes-api="https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/classes/mat-pilates" aria-labelledby="guide-mat-pilates">
+      <img data-class-image src="../assets/img/pilates-conditioning.jpg?v=50e9a602" alt="" loading="lazy">
+      <div class="class-guide__copy">
+        <h3 id="guide-mat-pilates">Mat Pilates &amp; Conditioning</h3>
+        <p data-class-intro>Explore mat Pilates for core strength and stability, or choose a Tone &amp; Sculpt class for low-impact conditioning with Barre-inspired exercises.</p>
+        <span class="class-guide__link">Explore classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="class-guide__card" href="../classes/therapy-stretch/" data-class-card data-classes-api="https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/classes/therapy-stretch" aria-labelledby="guide-therapy-stretch">
+      <img data-class-image src="../assets/img/hero.jpg?v=2a27e1ce" alt="" loading="lazy">
+      <div class="class-guide__copy">
+        <h3 id="guide-therapy-stretch">Therapy &amp; Stretch</h3>
+        <p data-class-intro>Guided group classes focused on mobility, stretching and release. Explore full-body and upper-body stretches, alongside myofascial release sessions.</p>
+        <span class="class-guide__link">Explore classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
   </nav>
 </div></section>
 <section id="studio-offers" class="promotions" data-promotions-api="https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/promotions" data-terms-url="../terms/terms-and-conditions/" aria-label="Studio promotions" hidden></section>
@@ -194,7 +218,7 @@
 
   <script src="../assets/js/main.js?v=c735ff8e" defer></script>
   <script src="../assets/js/booking.js?v=d7305573" defer></script>
-
+  <script src="../assets/js/classes.js?v=5d81d068" defer></script>
   <script src="../assets/js/promotions.js?v=dd4abb1d" defer></script>
 </body>
 </html>

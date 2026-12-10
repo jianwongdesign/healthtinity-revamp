@@ -2,7 +2,7 @@ import { site as siteEn, wa, topups } from './data.mjs';
 import { terms, privacy } from './legal.mjs';
 import { photoUrl, esc, icon, initials, pageHero, contactFormActions, mobileCarouselControls } from './layout.mjs';
 import { t, ar, isZh, L } from './i18n.mjs';
-import { classPages, classPage } from './classes.mjs';
+import { classPages, classPage, classLabel, classesApi } from './classes.mjs';
 import { academyPage } from './academy.mjs';
 import { bookingPage, bookingWidget, groupSchedule, trainerSchedule } from './booking.mjs';
 
@@ -643,10 +643,17 @@ function timetable() {
     path: 'timetable/', active: 'timetable', title: t('Group Classes', '团体课程'),
     description: t('See class times, instructors and availability for Yoga, Mat Pilates & Conditioning, and Therapy & Stretch at Upper Thomson. Select a class to book.', '查看 Upper Thomson 瑜伽、垫上普拉提与体能训练、理疗伸展的上课时间、导师与名额，选择课程即可预约。'),
     body: `${groupSchedule(true)}
-<section class="section section--flush"><div class="container">
-  <h2>${t('About the classes', '了解团体课程')}</h2>
-  <nav class="class-nav" aria-label="${t('Class descriptions', '课程介绍')}">
-    ${classPages.filter(c => c.category !== 'private').map(c => `<a href="${r}classes/${c.slug}/">${esc(isZh() ? c.title_zh : c.title)}</a>`).join('')}
+<section class="class-guide" aria-labelledby="class-guide-title"><div class="container">
+  <h2 id="class-guide-title">${t('About the classes', '了解团体课程')}</h2>
+  <nav class="class-guide__grid" aria-labelledby="class-guide-title">${classPages.filter(c => c.category !== 'private').map(c => `
+    <a class="class-guide__card" href="${r}classes/${c.slug}/" data-class-card data-classes-api="${esc(classesApi + c.slug)}" aria-labelledby="guide-${c.slug}">
+      <img data-class-image src="${ar(r)}${photoUrl(c.image)}" alt="" loading="lazy">
+      <div class="class-guide__copy">
+        <h3 id="guide-${c.slug}">${esc(classLabel(c))}</h3>
+        <p data-class-intro>${esc(t(c.intro, c.intro_zh))}</p>
+        <span class="class-guide__link">${t('Explore classes', '查看课程种类')} ${icon.arrow}</span>
+      </div>
+    </a>`).join('')}
   </nav>
 </div></section>`,
   };

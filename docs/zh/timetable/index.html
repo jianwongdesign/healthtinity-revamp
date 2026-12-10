@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="../../assets/css/live-schedule.css?v=7d56f215">
   <script src="../../assets/js/live-schedule.js?v=68e3753c" defer></script>
   <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../../assets/css/class-guide.css?v=acf1964d">
   
 </head>
 <body data-booking-page="../book/" data-booking-origin="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20=">
@@ -122,10 +123,33 @@
   </div>
     </div>
   </section>
-<section class="section section--flush"><div class="container">
-  <h2>了解团体课程</h2>
-  <nav class="class-nav" aria-label="课程介绍">
-    <a href="../classes/yoga/">瑜伽</a><a href="../classes/mat-pilates/">垫上普拉提与体能训练</a><a href="../classes/therapy-stretch/">理疗伸展</a>
+<section class="class-guide" aria-labelledby="class-guide-title"><div class="container">
+  <h2 id="class-guide-title">了解团体课程</h2>
+  <nav class="class-guide__grid" aria-labelledby="class-guide-title">
+    <a class="class-guide__card" href="../classes/yoga/" data-class-card data-classes-api="https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/classes/yoga" aria-labelledby="guide-yoga">
+      <img data-class-image src="../../assets/img/class-yoga.jpg?v=60117b2b" alt="" loading="lazy">
+      <div class="class-guide__copy">
+        <h3 id="guide-yoga">瑜伽</h3>
+        <p data-class-intro>在导师引导下，结合动作、呼吸与专注的瑜伽练习。探索哈他、流瑜伽、阿斯汤加、瑜伽轮、阴瑜伽与修复，以及热瑜伽与温热流瑜伽。</p>
+        <span class="class-guide__link">查看课程种类 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="class-guide__card" href="../classes/mat-pilates/" data-class-card data-classes-api="https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/classes/mat-pilates" aria-labelledby="guide-mat-pilates">
+      <img data-class-image src="../../assets/img/pilates-conditioning.jpg?v=50e9a602" alt="" loading="lazy">
+      <div class="class-guide__copy">
+        <h3 id="guide-mat-pilates">垫上普拉提与体能训练</h3>
+        <p data-class-intro>通过垫上普拉提锻炼核心力量与稳定性，或选择紧致塑形课，体验融合芭蕾动作的低冲击体能训练。</p>
+        <span class="class-guide__link">查看课程种类 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="class-guide__card" href="../classes/therapy-stretch/" data-class-card data-classes-api="https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/classes/therapy-stretch" aria-labelledby="guide-therapy-stretch">
+      <img data-class-image src="../../assets/img/hero.jpg?v=2a27e1ce" alt="" loading="lazy">
+      <div class="class-guide__copy">
+        <h3 id="guide-therapy-stretch">理疗伸展</h3>
+        <p data-class-intro>在导师引导下进行关节灵活、伸展与放松练习。探索全身伸展、上半身伸展与筋膜放松课程。</p>
+        <span class="class-guide__link">查看课程种类 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
   </nav>
 </div></section>
 <section id="studio-offers" class="promotions" data-promotions-api="https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/promotions" data-terms-url="../terms/terms-and-conditions/" aria-label="工作室优惠" hidden></section>
@@ -194,7 +218,7 @@
 
   <script src="../../assets/js/main.js?v=c735ff8e" defer></script>
   <script src="../../assets/js/booking.js?v=d7305573" defer></script>
-
+  <script src="../../assets/js/classes.js?v=5d81d068" defer></script>
   <script src="../../assets/js/promotions.js?v=dd4abb1d" defer></script>
 </body>
 </html>
