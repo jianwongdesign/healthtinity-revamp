@@ -2,6 +2,18 @@
 (() => {
   const root = document.querySelector('[data-rezerv-booking]');
   if (!root) return;
+  if (root.hasAttribute('data-fixed-schedule')) {
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[data-open-booking="timetable"]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      link.closest('.promo-dialog')?.close();
+      if (document.querySelector('[data-menu].is-open')) document.querySelector('[data-menu-toggle]').click();
+      root.scrollIntoView({ behavior: 'instant' });
+      root.querySelector('#booking-title').focus({ preventScroll: true });
+    });
+    return;
+  }
   const dialog = root.closest('dialog');
   const bookingPage = document.body.hasAttribute('data-booking-active');
   const tabs = [...root.querySelectorAll('[data-booking-view]')];
@@ -29,28 +41,22 @@
     sendUtms();
     timers = [setTimeout(sendUtms, 500), setTimeout(sendUtms, 1500)];
   });
-  if (root.hasAttribute('data-fixed-schedule')) {
-    document.addEventListener('click', event => {
-      const link = event.target.closest('a[data-open-booking="timetable"]');
-      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      link.closest('.promo-dialog')?.close();
-      if (document.querySelector('[data-menu].is-open')) document.querySelector('[data-menu-toggle]').click();
-      root.scrollIntoView({ behavior: 'instant' });
-      root.querySelector('#booking-title').focus({ preventScroll: true });
-    });
-    return;
-  }
   frame.addEventListener('error', () => {
     status.textContent = zh ? '暂时无法加载，请在 Rezerv 中打开。' : 'Unable to load. Open directly in Rezerv.';
   });
   const views = JSON.parse(root.dataset.views);
   const instruction = root.querySelector('.booking__instruction');
+  const livePanel = root.querySelector('[data-live-panel]');
+  let currentView;
   function select(requestedView, updateHistory = false) {
     const option = views.find(item => item.view === requestedView) || views.find(item => item.view === root.dataset.initialView);
     const { view, label, path, widget } = option;
     const url = new URL(atob(widget));
-    if (url.origin !== widgetOrigin || url.pathname !== '/' + view || frame.getAttribute('src') === url.href) return;
+    if (url.origin !== widgetOrigin || url.pathname !== '/' + (view === 'appointments' ? 'timetable' : view) || currentView === view) return;
+    currentView = view;
+    const nativeSchedule = Boolean(livePanel && view === 'timetable');
+    if (livePanel) livePanel.hidden = !nativeSchedule;
+    frame.hidden = fallback.hidden = nativeSchedule;
     tabs.forEach(item => {
       const selected = item.dataset.bookingView === view;
       item.setAttribute('aria-selected', String(selected));
@@ -58,17 +64,23 @@
       if (selected) panel.setAttribute('aria-labelledby', item.id);
     });
     root.querySelector('h2').textContent = label;
-    instruction.textContent = view === 'timetable'
-      ? (zh ? '选择时间和导师，再点选「Book Now」。如有提示，请登录以继续预约。' : 'Choose a time and instructor, then tap Book Now. Sign in if prompted.')
+    instruction.textContent = nativeSchedule
+      ? (zh ? '选择场次即可预约。以下均为新加坡时间。' : 'Choose a class to book. All times are Singapore time.')
+      : view === 'appointments' || view === 'timetable'
+      ? (zh ? '选择场次，并按提示登录预约。' : 'Choose a session, then sign in when prompted.')
       : (zh ? '选择方案，再点选「Buy Now」。如有提示，请登录以继续购买。' : 'Choose a plan, then tap Buy Now. Sign in if prompted.');
     frame.title = `Healthtinity — ${label}`;
     fallback.href = new URL(path, url.searchParams.get('businessUrl')).href;
-    status.textContent = zh ? '正在加载实时预约信息…' : 'Loading live booking options…';
     timers.forEach(clearTimeout);
-    timers = [setTimeout(() => {
-      status.textContent = zh ? '加载时间较长？请在 Rezerv 中打开。' : 'Taking a while? Open directly in Rezerv.';
-    }, 12000)];
-    frame.src = url.href;
+    if (nativeSchedule) {
+      status.textContent = '';
+    } else {
+      status.textContent = zh ? '正在加载实时预约信息…' : 'Loading live booking options…';
+      timers = [setTimeout(() => {
+        status.textContent = zh ? '加载时间较长？请在 Rezerv 中打开。' : 'Taking a while? Open directly in Rezerv.';
+      }, 12000)];
+      if (frame.getAttribute('src') !== url.href) frame.src = url.href;
+    }
     if (!bookingPage) return;
     if (updateHistory) {
       const next = new URL(location.href);
@@ -97,6 +109,7 @@
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const link = event.target.closest('a[data-open-booking]');
     if (!link || !views.some(item => item.view === link.dataset.openBooking) || (dialog && !dialog.showModal)) return;
+    if (dialog && link.dataset.openBooking === 'timetable') return;
     event.preventDefault();
     link.closest('.promo-dialog')?.close();
     const menu = document.querySelector('[data-menu].is-open');

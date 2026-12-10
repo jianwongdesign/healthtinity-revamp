@@ -1,7 +1,7 @@
 // =====================================================================
 // Healthtinity: site content
 // All copy below is taken from the current healthtinity.com (Nov 2026).
-// English only. Chinese lives in zh.mjs; schedule names carry both (split at build).
+// English only. Chinese lives in zh.mjs.
 // Edit here, then run `npm run build`.
 // =====================================================================
 
@@ -203,6 +203,7 @@ export const team = [
   {
     slug: 'kai',
     name: 'Dr Kai',
+    rezervTrainerId: '8f7b85cf-eb3f-425c-a234-cb40f5b24cd2',
     role: 'Master Therapist & Lead Coach',
     skills: "Doctor of Osteopathy | Master Therapist | Lead Coach",
     photo: 'kai.jpg',
@@ -217,6 +218,7 @@ export const team = [
   {
     slug: 'mary-low',
     name: 'Mary Low',
+    rezervTrainerId: '0f4f2915-1fc1-4bd6-9d8d-00b6d0d1b8b7',
     role: 'Manager & Senior Coach',
     skills: 'Yoga, Therapy, Stretch, Private 1:1',
     photo: 'mary-low.jpg',
@@ -243,6 +245,7 @@ export const team = [
   {
     slug: 'zenn-lim',
     name: 'Zenn Lim',
+    rezervTrainerId: 'fd00d55a-f7be-424b-9d45-0a4f480a4107',
     role: 'Yoga Instructor',
     skills: 'Yoga',
     photo: 'zenn-lim.jpg',
@@ -257,6 +260,7 @@ export const team = [
   {
     slug: 'pei-qing-yeo',
     name: 'Pei Qing Yeo',
+    rezervTrainerId: '1b2fbc66-1884-4c3b-8236-15d1151c27c8',
     role: 'Yoga & Mat Pilates Instructor',
     photo: 'pei-qing-yeo.jpg',
     bio: [
@@ -269,6 +273,7 @@ export const team = [
   {
     slug: 'hasita-j',
     name: 'Hasita J',
+    rezervTrainerId: 'a77b760c-31ee-4070-aa26-2e7ce6657c28',
     role: 'Yoga, Mat Pilates & Barre Instructor',
     skills: 'Yoga, Mat Pilates & Barre',
     photo: 'hasita-j.jpg',
@@ -281,6 +286,7 @@ export const team = [
   {
     slug: 'daniel-ding',
     name: 'Daniel Ding',
+    rezervTrainerId: '5f93fcd6-29d0-43f6-bf36-7f4baf5a661c',
     role: 'Yoga & Mat Pilates Instructor',
     skills: 'Yoga & Mat Pilates',
     photo: 'daniel-ding.jpg',
@@ -293,6 +299,7 @@ export const team = [
   {
     slug: 'ben-ting',
     name: 'Ben Ting',
+    rezervTrainerId: 'e97564e8-900a-41f5-8e24-a6bf21265dad',
     role: 'Yoga Instructor · YTT Assistant Trainer',
     skills: 'Yoga',
     photo: 'ben-ting.jpg',
@@ -305,6 +312,7 @@ export const team = [
   {
     slug: 'jade-lim',
     name: 'Jade Lim',
+    rezervTrainerId: '649f2907-a43f-4266-a7ff-892d03d7a607',
     role: 'Yoga Instructor',
     skills: 'Yoga & Mat Pilates',
     photo: 'jade-lim.jpg',
@@ -317,6 +325,7 @@ export const team = [
   {
     slug: 'stacey-wong',
     name: 'Stacey Wong',
+    rezervTrainerId: '01963359-589a-4c87-b142-51f29df2e038',
     role: 'Mat Pilates Instructor',
     skills: 'Mat Pilates',
     photo: 'stacey-wong.jpg',
@@ -329,6 +338,7 @@ export const team = [
   {
     slug: 'angie-choo',
     name: 'Angie Choo',
+    rezervTrainerId: '4e4359f8-61a1-4af2-aa25-6a7e6a537053',
     role: 'Yoga & Mat Pilates Instructor',
     skills: 'Yoga, Mat Pilates, Therapy',
     photo: 'angie-choo.jpg',
@@ -341,79 +351,6 @@ export const team = [
 ];
 
 // ---------------------------------------------------------------------
-// Weekly schedule (typical week, taken from the live timetable 13–19 Nov 2026)
-// ---------------------------------------------------------------------
-const C = (time, name, coach, mins = 60) => ({ time, name, coach, mins });
-export const schedule = [
-  { day: 'Mon', full: 'Monday', classes: [
-    C('7:45am', 'Vinyasa Dynamic 动态流瑜伽', 'Mary Low'),
-    C('9:00am', 'Therapy: Mobility 关节灵活与伸展', 'Mary Low'),
-    C('11:15am', 'Hatha Yoga 哈他瑜伽 · Off Peak', 'Angie Choo'),
-    C('12:30pm', 'Therapy: Myofascial Release & Stretch 筋膜放松与伸展 · Off Peak', 'Angie Choo'),
-    C('4:45pm', 'Tone & Sculpt 紧致塑形 · Off Peak', 'Mary Low'),
-    C('6:00pm', 'Split & Balance 劈叉与平衡', 'Mary Low'),
-    C('7:15pm', 'Warm Mat Pilates 温热垫上普拉提', 'Cindy Tan'),
-    C('8:30pm', 'Yin & Restore 阴瑜伽与修复', 'Cindy Tan'),
-  ]},
-  { day: 'Tue', full: 'Tuesday', classes: [
-    C('7:45am', 'Hatha Yoga 哈他瑜伽'),
-    C('9:00am', 'Warm Tone & Sculpt 温热紧致塑形'),
-    C('11:15am', 'Yoga Foundation 瑜伽基础 · Off Peak', 'Cindy Tan'),
-    C('12:30pm', 'Mat Pilates 垫上普拉提 · Off Peak', 'Cindy Tan'),
-    C('4:45pm', 'Warm Hatha 温热哈达 · Off Peak', 'Daniel Ding'),
-    C('6:00pm', 'Mat Pilates Foundation 基础垫上普拉提', 'Daniel Ding'),
-    C('7:15pm', 'Hatha Yoga 哈他瑜伽', 'Daniel Ding'),
-    C('8:30pm', 'Therapy: Upper Body Stretch 上半身舒缓伸展', 'Daniel Ding'),
-  ]},
-  { day: 'Wed', full: 'Wednesday', classes: [
-    C('7:45am', 'Hot Detox 热排毒'),
-    C('9:00am', 'Wheel Yoga 瑜伽轮'),
-    C('11:15am', 'Mat Pilates 垫上普拉提 · Off Peak', 'Ethan Lim'),
-    C('12:30pm', 'Therapy: Full Body Stretch 全身舒缓伸展 · Off Peak', 'Ethan Lim'),
-    C('4:45pm', 'Yoga Foundation 瑜伽基础 · Off Peak', 'Jade Lim'),
-    C('6:00pm', 'Therapy: Upper Body Stretch 上半身舒缓伸展', 'Jade Lim'),
-    C('7:15pm', 'Hot Vinyasa 热流瑜伽', 'Zenn Lim'),
-    C('8:30pm', 'Therapy: Mobility 关节灵活与伸展', 'Zenn Lim'),
-  ]},
-  { day: 'Thu', full: 'Thursday', classes: [
-    C('7:45am', 'Tone & Sculpt 紧致塑形', 'Hasita J'),
-    C('9:00am', 'Mat Pilates Foundation 基础垫上普拉提', 'Cindy Tan'),
-    C('11:15am', 'Therapy: Full Body Stretch 全身舒缓伸展 · Off Peak', 'Cindy Tan'),
-    C('12:30pm', 'Mat Pilates Foundation 基础垫上普拉提 · Off Peak', 'Cindy Tan'),
-    C('4:45pm', 'Mat Pilates 垫上普拉提 · Off Peak', 'Hasita J'),
-    C('6:00pm', 'Hot Core Flow 热核心流动', 'Mary Low'),
-    C('7:15pm', 'Therapy: Mobility 关节灵活与伸展', 'Mary Low'),
-    C('8:30pm', 'Gentle Flow 温和流瑜伽', 'Mary Low'),
-  ]},
-  { day: 'Fri', full: 'Friday', classes: [
-    C('7:45am', 'Mat Pilates Dynamic 动态垫上普拉提', 'Ethan Lim'),
-    C('9:00am', 'Therapy: Myofascial Release & Stretch 筋膜放松与伸展', 'Ethan Lim'),
-    C('11:15am', 'Gentle Flow 温和流瑜伽 · Off Peak', 'Ethan Lim'),
-    C('12:30pm', 'Warm Hatha 温热哈达 · Off Peak', 'Ethan Lim'),
-    C('4:45pm', 'Therapy: Full Body Stretch 全身舒缓伸展 · Off Peak', 'Jade Lim'),
-    C('6:00pm', 'Warm Hatha 热哈达', 'Jade Lim'),
-    C('7:15pm', 'Inversion & Arm Balance 倒立手臂平衡瑜伽', 'Zenn Lim'),
-    C('8:30pm', 'Therapy: Full Body Stretch 全身舒缓伸展', 'Zenn Lim'),
-  ]},
-  { day: 'Sat', full: 'Saturday', classes: [
-    C('8:00am', 'Hot Vinyasa 热流瑜伽', 'Zenn Lim'),
-    C('9:15am', 'Therapy: Mobility 关节灵活与伸展', 'Zenn Lim'),
-    C('10:30am', 'Hot Core Flow 热核心流动', 'Zenn Lim'),
-    C('11:45am', 'Yoga Foundation 瑜伽基础', 'Ben Ting'),
-    C('1:00pm', 'Wheel Yoga 瑜伽轮', 'Ben Ting'),
-    C('2:15pm', 'Ashtanga Primary Series 阿斯汤加瑜伽初级序列', 'Jade Lim', 90),
-  ]},
-  { day: 'Sun', full: 'Sunday', classes: [
-    C('8:00am', 'Gentle Flow 温和流瑜伽'),
-    C('9:15am', 'Wheel Yoga 瑜伽轮'),
-    C('10:30am', 'Therapy: Full Body Stretch 全身舒缓伸展'),
-    C('11:45am', 'Hot Tone & Sculpt 热紧致塑形'),
-    C('1:00pm', 'Core Flow 核心流动', 'Mary Low'),
-    C('2:15pm', 'Hatha Yoga 哈他瑜伽', 'Zi Wei Ng'),
-    C('3:30pm', 'Gentle Flow 温和流瑜伽', 'Zi Wei Ng'),
-  ]},
-];
-
 export function classCategory(name) {
   if (/^Therapy/i.test(name)) return 'therapy';
   if (/Pilates|Sculpt|Barre/i.test(name)) return 'pilates';

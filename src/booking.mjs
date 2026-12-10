@@ -5,7 +5,7 @@ import { esc, pageHero } from './layout.mjs';
 // Public business ID and widget options copied from Rezerv > Settings > Embed Widget.
 // No API key, payment credential or customer data belongs in this integration.
 export const REZERV_BUSINESS_ID = 'a693bc84-8c0a-4266-bb42-0e796efe1cb0';
-export function widgetUrl(view, groupsOnly = false) {
+export function widgetUrl(view, groupsOnly = false, appointmentsOnly = false) {
   if (!['timetable', 'packages', 'memberships'].includes(view)) throw new Error('Unknown booking view');
   const params = new URLSearchParams({
     businessId: REZERV_BUSINESS_ID, businessUrl: BOOK,
@@ -20,24 +20,42 @@ export function widgetUrl(view, groupsOnly = false) {
   if (view === 'timetable') {
     params.set('noClassDisplay', '4');
     params.set('showSlotsLeft', 'false');
-    params.set('showSwitcherTabs', String(!groupsOnly));
+    params.set('showSwitcherTabs', String(!groupsOnly && !appointmentsOnly));
     params.set('scheduleTabs', JSON.stringify([
-      { id: 'classes', label: 'Classes', source: 'classes', visible: true },
+      { id: 'classes', label: 'Classes', source: 'classes', visible: !appointmentsOnly },
       { id: 'appointments', label: 'Appointments', source: 'appointments', visible: !groupsOnly },
     ]));
   }
   return `https://widgets.rezerv.co/${view}?${params}`;
 }
 
-// A group class is selected inside Rezerv's live list, which also shows its instructor.
+// Class times and trainer assignments are read together from the public Rezerv feed.
+function scheduleList(trainerId = '') {
+  return `<div class="live-list" data-live-list data-domain="${esc(BOOK)}" data-trainer="${esc(trainerId)}">
+    <div class="live-list__controls" data-schedule-controls hidden></div>
+    <p class="live-list__message" data-schedule-status role="status"></p>
+    <div data-schedule-rows></div>
+    <a class="booking__fallback" data-rezerv-direct href="${esc(BOOK + '/timetable')}" target="_blank" rel="noopener">${t('Full timetable on Rezerv', '在 Rezerv 查看完整课表')} ↗</a>
+  </div>`;
+}
+
 export function groupSchedule(pageHeading = false) {
   const tag = pageHeading ? 'h1' : 'h2';
   return `<section id="live-booking" class="group-schedule" data-rezerv-booking data-fixed-schedule>
     <div class="container">
       <${tag} id="booking-title" tabindex="-1">${t('Group Classes', '团体课程')}</${tag}>
-      <p>${t('Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch. Choose a session below. Sign in when prompted to finish booking.', '瑜伽、垫上普拉提与体能训练、理疗伸展。选择下方场次，按提示登录即可继续预约。')}</p>
-      <iframe class="booking__frame" data-booking-frame src="${esc(widgetUrl('timetable', true))}" title="${t('Live group class schedule and instructors', '团体课程实时课表及导师')}" loading="${pageHeading ? 'eager' : 'lazy'}" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <a class="booking__fallback" data-rezerv-direct href="${esc(BOOK + '/timetable')}" target="_blank" rel="noopener">${t('Open schedule in Rezerv', '在 Rezerv 中查看课表')} ↗</a>
+      <p>${t('Choose a class to book. All times are Singapore time.', '选择场次即可预约。以下均为新加坡时间。')}</p>
+      ${scheduleList()}
+    </div>
+  </section>`;
+}
+
+export function trainerSchedule(m) {
+  return `<section id="trainer-schedule" class="group-schedule">
+    <div class="container">
+      <h2>${esc(t(`Classes with ${m.name}`, `${m.name} 的团体课`))}</h2>
+      <p>${t('Upcoming sessions in the next seven days, in Singapore time.', '未来七天的场次，均为新加坡时间。')}</p>
+      ${scheduleList(m.rezervTrainerId)}
     </div>
   </section>`;
 }
@@ -45,12 +63,13 @@ export function groupSchedule(pageHeading = false) {
 export function bookingWidget(initial = 'timetable', dialog = false, showTabs = false) {
   const views = [
     ['timetable', t('Live class schedule', '实时团体课表'), '/timetable'],
+    ...(showTabs ? [['appointments', t('Appointments', '私人预约'), '/timetable']] : []),
     ['packages', t('Class packages', '课程配套'), '/package'],
     ['memberships', t('Memberships', '会员方案'), '/membership'],
   ].filter(([view]) => dialog || showTabs || view === initial);
   const [, heading, path] = views.find(([view]) => view === initial);
   const config = views.map(([view, label, path]) => ({
-    view, label, path, widget: Buffer.from(widgetUrl(view, view === 'timetable' && !showTabs)).toString('base64'),
+    view, label, path, widget: Buffer.from(view === 'appointments' ? widgetUrl('timetable', false, true) : widgetUrl(view, view === 'timetable' && !showTabs)).toString('base64'),
   }));
   const content = `<div class="booking" data-rezerv-booking data-initial-view="${initial}" data-views="${esc(JSON.stringify(config))}">
     <div class="booking__heading">
@@ -61,7 +80,8 @@ ${dialog ? `<form method="dialog"><button class="booking__close" aria-label="${t
 ${showTabs ? `    <div class="booking__tabs" role="tablist" aria-label="${t('Booking options', '预约选项')}" hidden>
       ${views.map(([view, text]) => `<button type="button" role="tab" id="booking-tab-${view}" aria-controls="booking-panel" aria-selected="${view === initial}" tabindex="${view === initial ? 0 : -1}" data-booking-view="${view}">${text}</button>`).join('')}
     </div>` : ''}
-    <div id="booking-panel" role="${showTabs ? 'tabpanel' : 'region'}" aria-labelledby="${showTabs ? 'booking-tab-' + initial : 'booking-title'}" tabindex="0" hidden>
+    <div id="booking-panel" role="${showTabs ? 'tabpanel' : 'region'}" aria-labelledby="${showTabs ? 'booking-tab-' + initial : 'booking-title'}" tabindex="0" hidden>${showTabs ? `
+      <div data-live-panel hidden>${scheduleList()}</div>` : ''}
       <p class="booking__status" role="status" data-booking-status></p>
       <iframe class="booking__frame" loading="lazy" data-booking-frame title="${heading}" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>

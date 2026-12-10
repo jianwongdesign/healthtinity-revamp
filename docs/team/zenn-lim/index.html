@@ -33,6 +33,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/styles.css?v=710bdac4">
+  <link rel="stylesheet" href="../../assets/css/live-schedule.css?v=7d56f215">
+  <script src="../../assets/js/live-schedule.js?v=68e3753c" defer></script>
   <script>document.documentElement.classList.add('js')</script>
   
 </head>
@@ -120,7 +122,7 @@
         <p class="lead">Yoga Teacher | Hot Yoga Specialist | Vinyasa &amp; Hatha Instructor</p>
         <p class="profile__skills"><strong>Skilled in</strong> Yoga</p>
         <div class="actions">
-          <a class="btn btn--primary" data-open-booking="timetable" href="../../timetable/">Book a class</a>
+          <a class="btn btn--primary" href="#trainer-schedule">Book a class</a>
           <a class="btn btn--ghost" href="https://wa.me/6582829515?text=Hi%20Healthtinity!%20I'd%20like%20to%20enquire%20about%20a%20private%20session%20with%20Zenn%20Lim." target="_blank" rel="noopener" aria-label="Enquire about 1:1"><span class="desktop-label">Enquire about 1:1</span><span class="mobile-label">Private 1:1</span></a>
         </div>
       </div>
@@ -137,12 +139,20 @@
 <p>Whether you're new to yoga or an experienced practitioner, Zenn's classes are designed to inspire you to push your limits while always moving with awareness and intention.</p>
       
     </div>
-    <aside class="profile-aside">
-      
-      <div class="aside-card"><h3>Weekly classes</h3><ul class="mini-sched"><li><span>Wed · 7:15pm</span>Hot Vinyasa</li><li><span>Wed · 8:30pm</span>Therapy: Mobility</li><li><span>Fri · 7:15pm</span>Inversion &amp; Arm Balance</li><li><span>Fri · 8:30pm</span>Therapy: Full Body Stretch</li><li><span>Sat · 8:00am</span>Hot Vinyasa</li><li><span>Sat · 9:15am</span>Therapy: Mobility</li><li><span>Sat · 10:30am</span>Hot Core Flow</li></ul><a class="arrow-link" href="../../timetable/">Full schedule <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    </aside>
   </div>
 </section>
+<section id="trainer-schedule" class="group-schedule">
+    <div class="container">
+      <h2>Classes with Zenn Lim</h2>
+      <p>Upcoming sessions in the next seven days, in Singapore time.</p>
+      <div class="live-list" data-live-list data-domain="https://book.healthtinity.com" data-trainer="fd00d55a-f7be-424b-9d45-0a4f480a4107">
+    <div class="live-list__controls" data-schedule-controls hidden></div>
+    <p class="live-list__message" data-schedule-status role="status"></p>
+    <div data-schedule-rows></div>
+    <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vdGltZXRhYmxl" class="booking__fallback" data-rezerv-direct href="https://book.healthtinity.com/timetable" target="_blank" rel="noopener">Full timetable on Rezerv ↗</a>
+  </div>
+    </div>
+  </section>
 <section class="section section--sand">
   <div class="container">
     <div class="section__head section__head--row reveal"><div><h2>Meet more <em>coaches</em>.</h2></div><a class="arrow-link" href="../../team/">All coaches <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
@@ -229,7 +239,7 @@
 
   </div></dialog>
   <script src="../../assets/js/main.js?v=c735ff8e" defer></script>
-  <script src="../../assets/js/booking.js?v=3a116cef" defer></script>
+  <script src="../../assets/js/booking.js?v=d7305573" defer></script>
 
   <script src="../../assets/js/promotions.js?v=dd4abb1d" defer></script>
 </body>

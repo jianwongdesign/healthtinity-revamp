@@ -34,6 +34,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=710bdac4">
   <link rel="stylesheet" href="assets/css/starter-pack.css?v=e81a23fc">
+  <link rel="stylesheet" href="assets/css/live-schedule.css?v=7d56f215">
+  <script src="assets/js/live-schedule.js?v=68e3753c" defer></script>
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthClub","name":"Healthtinity","url":"https://healthtinity.com","telephone":"+65 8282 9515","email":"ask\u0040healthtinity\u002ecom","foundingDate":"2019","address":{"@type":"PostalAddress","streetAddress":"246J Upper Thomson Road","addressLocality":"Singapore","postalCode":"574370","addressCountry":"SG"},"sameAs":["https://www.instagram.com/healthtinity/","https://www.facebook.com/healthtinity","https://www.tiktok.com/@healthtinity"]}</script>
 </head>
@@ -149,9 +151,13 @@
 <section id="live-booking" class="group-schedule" data-rezerv-booking data-fixed-schedule>
     <div class="container">
       <h2 id="booking-title" tabindex="-1">Group Classes</h2>
-      <p>Yoga, Mat Pilates &amp; Conditioning, and Therapy &amp; Stretch. Choose a session below. Sign in when prompted to finish booking.</p>
-      <iframe class="booking__frame" data-booking-frame src="https://widgets.rezerv.co/timetable?businessId=a693bc84-8c0a-4266-bb42-0e796efe1cb0&amp;businessUrl=https%3A%2F%2Fbook.healthtinity.com&amp;fontFamily=Inter&amp;gaEnabled=false&amp;gaId=&amp;hideBranding=false&amp;layout=list&amp;openInNewTab=true&amp;outlinedButtonColor=%2300708F&amp;primaryBackground=%23FFFFFF&amp;secondaryBackground=%23EAF6FA&amp;solidButtonBackground=%23007EA1&amp;solidButtonText=%23FFFFFF&amp;textColor=%230F2B46&amp;subCategory=Show+all&amp;showRatings=false&amp;showPrice=true&amp;scheduleViewType=list&amp;scheduleViewTypeOrder=%5B%22list%22%2C%22grid%22%5D&amp;scheduleViewTypeVisibility=%7B%22list%22%3Atrue%2C%22grid%22%3Atrue%7D&amp;noClassDisplay=4&amp;showSlotsLeft=false&amp;showSwitcherTabs=false&amp;scheduleTabs=%5B%7B%22id%22%3A%22classes%22%2C%22label%22%3A%22Classes%22%2C%22source%22%3A%22classes%22%2C%22visible%22%3Atrue%7D%2C%7B%22id%22%3A%22appointments%22%2C%22label%22%3A%22Appointments%22%2C%22source%22%3A%22appointments%22%2C%22visible%22%3Afalse%7D%5D" title="Live group class schedule and instructors" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vdGltZXRhYmxl" class="booking__fallback" data-rezerv-direct href="https://book.healthtinity.com/timetable" target="_blank" rel="noopener">Open schedule in Rezerv ↗</a>
+      <p>Choose a class to book. All times are Singapore time.</p>
+      <div class="live-list" data-live-list data-domain="https://book.healthtinity.com" data-trainer="">
+    <div class="live-list__controls" data-schedule-controls hidden></div>
+    <p class="live-list__message" data-schedule-status role="status"></p>
+    <div data-schedule-rows></div>
+    <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vdGltZXRhYmxl" class="booking__fallback" data-rezerv-direct href="https://book.healthtinity.com/timetable" target="_blank" rel="noopener">Full timetable on Rezerv ↗</a>
+  </div>
     </div>
   </section>
 <section class="starter-pack" id="start" aria-labelledby="starter-pack-title">
@@ -401,7 +407,7 @@
 
 
   <script src="assets/js/main.js?v=c735ff8e" defer></script>
-  <script src="assets/js/booking.js?v=3a116cef" defer></script>
+  <script src="assets/js/booking.js?v=d7305573" defer></script>
 
   <script src="assets/js/promotions.js?v=dd4abb1d" defer></script>
 </body>

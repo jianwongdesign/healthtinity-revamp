@@ -1,5 +1,16 @@
 # Rezerv booking integration — 21 November 2026
 
+## Live group classes and instructor schedules — 10 December 2026
+
+Update the individual class session in Rezerv when a time or instructor changes.
+The homepage, Group Classes and Book pages read the public Rezerv timetable by
+Singapore date. Trainer profiles use the same sessions for the next seven days
+and match the instructor by Rezerv trainer ID. Add that ID to each new profile
+in `src/data.mjs`. The website reloads the feed on page load, on return to the
+tab and every minute while the tab is visible. Each booking link carries the
+session ID and selected date into Rezerv. A feed error shows a link to the
+hosted timetable.
+
 ## Booking domain preparation — 22 November 2026
 
 - Further diagnosis after the user reported the booking error: an SNI TLS

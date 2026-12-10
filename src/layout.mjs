@@ -134,6 +134,8 @@ export function layout({ path = '', title, description, body, active = '', schem
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${A}assets/css/styles.css?v=${ver.css}">${active === 'home' ? `
   <link rel="stylesheet" href="${A}assets/css/starter-pack.css?v=${assetVersion('css/starter-pack.css')}">` : ''}
+${body.includes('data-live-list') ? `  <link rel="stylesheet" href="${A}assets/css/live-schedule.css?v=${assetVersion('css/live-schedule.css')}">
+  <script src="${A}assets/js/live-schedule.js?v=${assetVersion('js/live-schedule.js')}" defer></script>` : ''}
   <script>document.documentElement.classList.add('js')</script>
   ${schema}
 </head>

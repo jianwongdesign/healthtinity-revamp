@@ -33,6 +33,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/styles.css?v=710bdac4">
+  <link rel="stylesheet" href="../../../assets/css/live-schedule.css?v=7d56f215">
+  <script src="../../../assets/js/live-schedule.js?v=68e3753c" defer></script>
   <script>document.documentElement.classList.add('js')</script>
   
 </head>
@@ -120,7 +122,7 @@
         <p class="lead">首席治疗师 · 总教练 · 整骨医学博士（Doctor of Osteopathy）</p>
         <p class="profile__skills"><strong>专长</strong> 整骨医学博士｜首席治疗师｜总教练</p>
         <div class="actions">
-          <a class="btn btn--primary" data-open-booking="timetable" href="../../timetable/">预约课程</a>
+          <a class="btn btn--primary" href="#trainer-schedule">预约课程</a>
           <a class="btn btn--ghost" href="https://wa.me/6582829515?text=%E6%82%A8%E5%A5%BD%20Healthtinity%EF%BC%81%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E4%B8%8E%20Dr%20Kai%20%E7%9A%84%E7%A7%81%E4%BA%BA%E8%AF%BE%E7%A8%8B%E3%80%82" target="_blank" rel="noopener" aria-label="咨询一对一课程"><span class="desktop-label">咨询一对一课程</span><span class="mobile-label">私人课程</span></a>
         </div>
       </div>
@@ -139,6 +141,18 @@
     </div>
   </div>
 </section>
+<section id="trainer-schedule" class="group-schedule">
+    <div class="container">
+      <h2>Dr Kai 的团体课</h2>
+      <p>未来七天的场次，均为新加坡时间。</p>
+      <div class="live-list" data-live-list data-domain="https://book.healthtinity.com" data-trainer="8f7b85cf-eb3f-425c-a234-cb40f5b24cd2">
+    <div class="live-list__controls" data-schedule-controls hidden></div>
+    <p class="live-list__message" data-schedule-status role="status"></p>
+    <div data-schedule-rows></div>
+    <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vdGltZXRhYmxl" class="booking__fallback" data-rezerv-direct href="https://book.healthtinity.com/timetable" target="_blank" rel="noopener">在 Rezerv 查看完整课表 ↗</a>
+  </div>
+    </div>
+  </section>
 <section class="section section--sand">
   <div class="container">
     <div class="section__head section__head--row reveal"><div><h2>认识更多<em>导师</em>。</h2></div><a class="arrow-link" href="../../team/">所有导师 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
@@ -225,7 +239,7 @@
 
   </div></dialog>
   <script src="../../../assets/js/main.js?v=c735ff8e" defer></script>
-  <script src="../../../assets/js/booking.js?v=3a116cef" defer></script>
+  <script src="../../../assets/js/booking.js?v=d7305573" defer></script>
 
   <script src="../../../assets/js/promotions.js?v=dd4abb1d" defer></script>
 </body>

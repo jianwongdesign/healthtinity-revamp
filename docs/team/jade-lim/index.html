@@ -33,6 +33,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/styles.css?v=710bdac4">
+  <link rel="stylesheet" href="../../assets/css/live-schedule.css?v=7d56f215">
+  <script src="../../assets/js/live-schedule.js?v=68e3753c" defer></script>
   <script>document.documentElement.classList.add('js')</script>
   
 </head>
@@ -119,7 +121,7 @@
         <h1>Jade Lim</h1>
         <p class="profile__skills"><strong>Skilled in</strong> Yoga &amp; Mat Pilates</p>
         <div class="actions">
-          <a class="btn btn--primary" data-open-booking="timetable" href="../../timetable/">Book a class</a>
+          <a class="btn btn--primary" href="#trainer-schedule">Book a class</a>
           <a class="btn btn--ghost" href="https://wa.me/6582829515?text=Hi%20Healthtinity!%20I'd%20like%20to%20enquire%20about%20a%20private%20session%20with%20Jade%20Lim." target="_blank" rel="noopener" aria-label="Enquire about 1:1"><span class="desktop-label">Enquire about 1:1</span><span class="mobile-label">Private 1:1</span></a>
         </div>
       </div>
@@ -135,12 +137,20 @@
 <p>Whether you're new to yoga or an experienced practitioner, Jade creates a supportive environment that empowers you to move better, feel stronger, and build a sustainable lifelong practice.</p>
       
     </div>
-    <aside class="profile-aside">
-      
-      <div class="aside-card"><h3>Weekly classes</h3><ul class="mini-sched"><li><span>Wed · 4:45pm</span>Yoga Foundation</li><li><span>Wed · 6:00pm</span>Therapy: Upper Body Stretch</li><li><span>Fri · 4:45pm</span>Therapy: Full Body Stretch</li><li><span>Fri · 6:00pm</span>Warm Hatha</li><li><span>Sat · 2:15pm</span>Ashtanga Primary Series</li></ul><a class="arrow-link" href="../../timetable/">Full schedule <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    </aside>
   </div>
 </section>
+<section id="trainer-schedule" class="group-schedule">
+    <div class="container">
+      <h2>Classes with Jade Lim</h2>
+      <p>Upcoming sessions in the next seven days, in Singapore time.</p>
+      <div class="live-list" data-live-list data-domain="https://book.healthtinity.com" data-trainer="649f2907-a43f-4266-a7ff-892d03d7a607">
+    <div class="live-list__controls" data-schedule-controls hidden></div>
+    <p class="live-list__message" data-schedule-status role="status"></p>
+    <div data-schedule-rows></div>
+    <a data-booking-href="aHR0cHM6Ly9ib29rLmhlYWx0aHRpbml0eS5jb20vdGltZXRhYmxl" class="booking__fallback" data-rezerv-direct href="https://book.healthtinity.com/timetable" target="_blank" rel="noopener">Full timetable on Rezerv ↗</a>
+  </div>
+    </div>
+  </section>
 <section class="section section--sand">
   <div class="container">
     <div class="section__head section__head--row reveal"><div><h2>Meet more <em>coaches</em>.</h2></div><a class="arrow-link" href="../../team/">All coaches <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
@@ -227,7 +237,7 @@
 
   </div></dialog>
   <script src="../../assets/js/main.js?v=c735ff8e" defer></script>
-  <script src="../../assets/js/booking.js?v=3a116cef" defer></script>
+  <script src="../../assets/js/booking.js?v=d7305573" defer></script>
 
   <script src="../../assets/js/promotions.js?v=dd4abb1d" defer></script>
 </body>
