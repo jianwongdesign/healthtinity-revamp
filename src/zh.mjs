@@ -188,6 +188,7 @@ export const zhPosts = {
   },
   'yoga-for-better-sleep-in-singapore-healthtinity-featured-in-lianhe-zaobao': {
     title: '瑜伽助眠｜Healthtinity 登上《联合早报》',
+    searchTitle: '睡前瑜伽练习获《联合早报》报道',
     excerpt: 'Healthtinity 于 2026 年 9 月 8 日获《联合早报》报道，分享有助睡眠与放松的温和瑜伽练习。',
     category: '理疗',
     body: `

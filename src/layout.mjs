@@ -75,7 +75,7 @@ export function layout({ path = '', title, description, body, active = '', schem
   const home = r || './';
   const inlineBooking = body.includes('data-rezerv-booking');
   const a = (key) => (active === key ? ' aria-current="page"' : '');
-  const fullTitle = path === '' ? t('Healthtinity | Yoga, Pilates & Rehab Therapy Studio in Singapore', 'Healthtinity | 新加坡瑜伽、普拉提与康复疗法工作室') : `${title} | Healthtinity`;
+  const fullTitle = `${title} | Healthtinity`;
   // Same page in the other language
   const enHref = isZh() ? `${r}../${path}` : `${r}${path}`;
   const zhHref = isZh() ? `${r}${path}` : `${r}zh/${path}`;

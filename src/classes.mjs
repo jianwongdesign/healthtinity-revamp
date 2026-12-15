@@ -12,11 +12,17 @@ export const classLabel = c => isZh() ? c.title_zh : c.title;
 export function classPage(c) {
   const r = '../../';
   const title = classLabel(c);
+  const searchTitles = {
+    yoga: t('Yoga Classes in Upper Thomson', '汤申路上段瑜伽团体课程'),
+    'mat-pilates': t('Mat Pilates & Conditioning Classes in Upper Thomson', '汤申路上段垫上普拉提与体能训练'),
+    'therapy-stretch': t('Stretch & Mobility Classes in Upper Thomson', '汤申路上段伸展与关节灵活度课程'),
+    'private-1-to-1': t('Private Yoga & Pilates Coaching in Upper Thomson', '汤申路上段一对一私人瑜伽与普拉提'),
+  };
   const intro = isZh() ? c.intro_zh : c.intro;
   const enquiry = wa(t(`Hi Healthtinity! I'd like to find out more about ${c.title}.`, `您好 Healthtinity！我想了解${c.title_zh}。`));
   const schedule = r + 'timetable/';
   return {
-    path: `classes/${c.slug}/`, title, description: intro, active: 'classes',
+    path: `classes/${c.slug}/`, title: searchTitles[c.slug] || title, description: intro, active: 'classes',
     body: `
 <article data-class-page data-classes-api="${esc(classesApi + c.slug)}">
   <section class="class-hero container">

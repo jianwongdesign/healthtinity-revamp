@@ -394,6 +394,7 @@ export const posts = [
     slug: 'yoga-for-better-sleep-in-singapore-healthtinity-featured-in-lianhe-zaobao',
     legacy: 'yoga-for-better-sleep-in-singapore--healthtinity-featured-in-lianhe-zaobao',
     title: 'Yoga for Better Sleep in Singapore | Healthtinity Featured in Lianhe Zaobao',
+    searchTitle: 'Yoga for Better Sleep in Lianhe Zaobao',
     excerpt: 'Healthtinity was featured in Lianhe Zaobao on 8 September 2026, sharing gentle yoga practices for better sleep and relaxation.',
     category: 'Therapy',
     author: 'Robin',

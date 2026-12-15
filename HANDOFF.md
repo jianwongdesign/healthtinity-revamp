@@ -1,5 +1,9 @@
 # Healthtinity website handoff
 
+## Google search appearance — 15 December 2026
+
+Published revised titles and descriptions for 48 English and Chinese pages, plus a corrected 404 page title. The homepages identify the studio, logo and website in structured data. Verified the published HTML head elements against the production build for all 60 sitemap URLs. Search Console accepted the sitemap and reported 60 discovered pages. The backup of the 49 replaced HTML files is `~/healthtinity-backups/before-search-appearance-fjlJt6/files.tgz`.
+
 ## Focused booking views — 9 December 2026
 
 The class booking button opens the live class list. Packages and Memberships each show the relevant live catalogue with an optional price comparison below. The legacy Book & Buy page retains its three tabs and view links. Packages also links to the S$60 app-only offer before the catalogue.

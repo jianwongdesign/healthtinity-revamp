@@ -74,7 +74,7 @@ export function academyPage() {
   const enquire = (c, label = t('Enquire about this course', '咨询此课程')) => `<a class="btn btn--primary" href="#academy-enquiry" data-course-enquiry="${esc(c.title)}">${label} ${icon.arrow}</a>`;
   const facts = c => `<dl class="academy-facts"><div><dt>${t('Previously listed fee', '原公布学费')}</dt><dd>S$${c.fee}</dd></div><div><dt>${t('Listed duration', '原公布课时安排')}</dt><dd>${c.duration}</dd></div></dl>`;
   return {
-    path: 'academy/', active: 'academy', title: t('Training & Education — Healthtinity Academy', '培训与进修 — Healthtinity 学院'),
+    path: 'academy/', active: 'academy', title: t('200 & 300-Hour Yoga Teacher Training in Singapore', '新加坡 200 与 300 小时瑜伽导师培训'),
     description: t('Explore 200-hour and 300-hour yoga teacher training, the 50-hour Yoga Rehab Therapy Level 1 foundation course, and continuing education at Healthtinity.', '了解 Healthtinity 学院的 200 与 300 小时瑜伽导师培训、50 小时瑜伽康复训练一级基础课程及进修工作坊。'),
     body: `
 ${pageHero({ r, title: t('Training &amp; Education', '培训与进修'), lead: t('Explore yoga teacher training, movement education and rehabilitation-based coaching at Healthtinity Academy.', '在 Healthtinity 学院探索瑜伽导师培训、动作教育与康复运动指导。'), crumbs: [[t('Training & Education', '培训与进修')]], extra: `<div class="actions"><a class="btn btn--primary" href="#academy-courses-nav"><span class="desktop-label">${t('Explore the courses', '浏览课程')}</span><span class="mobile-label">${t('View courses', '浏览课程')}</span></a><a class="btn btn--ghost" href="#academy-enquiry"><span class="desktop-label">${t('Ask about the next intake', '咨询下一期开课安排')}</span><span class="mobile-label">${t('Next intake', '咨询开课')}</span></a></div>` })}

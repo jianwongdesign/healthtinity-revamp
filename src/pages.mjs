@@ -1,4 +1,4 @@
-import { site as siteEn, wa, topups } from './data.mjs';
+import { site as siteEn, SITE_URL, wa, topups } from './data.mjs';
 import { terms, privacy } from './legal.mjs';
 import { photoUrl, esc, icon, initials, pageHero, contactFormActions, mobileCarouselControls } from './layout.mjs';
 import { t, ar, isZh, L } from './i18n.mjs';
@@ -45,15 +45,6 @@ const faqList = (items) => `
 </div>`;
 
 const getting = () => L.site().getting;
-
-/** First sentence(s) of a bio, trimmed to fit a share preview (~160 chars EN, ~80 ZH) */
-const snippet = (text) => {
-  const max = isZh() ? 80 : 160;
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max);
-  const stop = Math.max(cut.lastIndexOf(isZh() ? '。' : '. '), cut.lastIndexOf(isZh() ? '，' : ', '));
-  return (stop > max * 0.5 ? cut.slice(0, stop) : cut.replace(/\s+\S*$/, '')) + '…';
-};
 
 // ---------------------------------------------------------------------
 // Pricing cards
@@ -110,13 +101,19 @@ function home() {
       title: t('Healthtinity · Coaches who know your name', 'Healthtinity · 用心指导，陪您一起进步'),
       description: t('Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, led by a Doctor of Osteopathy and taught in English and Mandarin. New here? Your first 5 classes are $60.', 'Upper Thomson 的瑜伽、垫上普拉提与瑜伽康复疗法工作室，由整骨医学博士带领，提供英语及华语教学。新朋友前 5 堂课只需 $60。'),
     },
-    title: t('Home', '首页'),
-    description: t("Singapore's first boutique Yoga, Pilates & Rehab Therapy studio at Upper Thomson. Expert-led yoga, Mat Pilates, private coaching, yoga therapy and rehabilitation for back, neck and shoulder pain.", '新加坡首家精品瑜伽、普拉提与康复疗法工作室，位于 Upper Thomson。专业导师带领瑜伽、垫上普拉提、私人教练、瑜伽疗法，以及针对腰背、颈部和肩膀疼痛的康复课程。'),
+    title: t('Yoga & Mat Pilates Studio in Upper Thomson', '新加坡汤申路上段瑜伽与垫上普拉提工作室'),
+    description: t('Join a yoga, mat Pilates or stretch class near Upper Thomson MRT in Singapore. See live class times and instructors, or enquire about private one-to-one coaching.', '在新加坡汤申路上段地铁站（Upper Thomson MRT）附近练习瑜伽、垫上普拉提或伸展。查看团体课的实时课表与授课导师，或咨询一对一私人指导。'),
     schema: `<script type="application/ld+json">${JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'HealthClub', name: 'Healthtinity', url: 'https://healthtinity.com',
-      telephone: site.phone, email: site.email, foundingDate: '2019',
-      address: { '@type': 'PostalAddress', streetAddress: '246J Upper Thomson Road', addressLocality: 'Singapore', postalCode: '574370', addressCountry: 'SG' },
-      sameAs: Object.values(site.social),
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebSite', '@id': SITE_URL + '#website', url: SITE_URL, name: site.name,
+          inLanguage: ['en', 'zh-Hans'], publisher: { '@id': SITE_URL + '#studio' } },
+        { '@type': 'HealthClub', '@id': SITE_URL + '#studio', name: site.name, legalName: site.legalName, url: SITE_URL,
+          telephone: site.phone, email: site.email, foundingDate: '2019',
+          logo: SITE_URL + 'assets/img/logo-512.png', image: SITE_URL + 'assets/img/hero-studio.jpg',
+          address: { '@type': 'PostalAddress', streetAddress: site.address[0], addressLocality: 'Singapore', postalCode: '574370', addressCountry: 'SG' },
+          sameAs: Object.values(site.social) },
+      ],
     })}</script>`,
     body: `
 <section class="hero">
@@ -318,7 +315,7 @@ function blogPost(p) {
       type: 'article',
       meta: [['article:published_time', p.iso], ['article:author', p.author], ['article:section', p.category]],
     },
-    title: p.title,
+    title: p.searchTitle || p.title,
     description: p.excerpt,
     body: `
 <article>
@@ -347,7 +344,7 @@ function blogPost(p) {
 function aboutPage() {
   const r = '../';
   return {
-    path: 'about-us/', active: 'about', title: t('About Us', '关于我们'),
+    path: 'about-us/', active: 'about', title: t('About Our Upper Thomson Studio', '关于我们的汤申路上段工作室'),
     description: t('Get to know Healthtinity, our Upper Thomson studio and the instructors behind our Yoga, Mat Pilates and Rehab Therapy classes.', '认识 Healthtinity、我们的 Upper Thomson 工作室，以及瑜伽、垫上普拉提与康复疗法导师。'),
     body: `
 ${pageHero({ r, title: t('About Healthtinity', '关于 Healthtinity'), lead: t('Established in 2019, Healthtinity is a boutique Yoga, Pilates and movement wellness studio in Upper Thomson, Singapore.', 'Healthtinity 成立于 2019 年，是一家位于新加坡 Upper Thomson 的精品瑜伽、普拉提与运动健康工作室。'), crumbs: [[t('About Us', '关于我们')]] })}
@@ -385,7 +382,7 @@ function teamIndex() {
       title: t('Meet the Healthtinity coaches', '认识 Healthtinity 导师团队'),
       description: t(`${team.length} instructors led by a Doctor of Osteopathy and a senior rehab coach, teaching Yoga, Mat Pilates and Barre in English and Mandarin at Upper Thomson.`, `${team.length} 位导师，由整骨医学博士与资深康复教练带领，在 Upper Thomson 以英语及华语教授瑜伽、垫上普拉提与芭蕾。`),
     },
-    title: t('Our Team', '我们的团队'),
+    title: t('Yoga, Pilates & Rehab Instructors', '瑜伽、普拉提与康复训练导师'),
     description: t('Meet the Healthtinity team: Doctor of Osteopathy, rehab therapists and certified Yoga, Mat Pilates and Barre instructors in Singapore.', '认识 Healthtinity 团队：整骨医学博士、康复治疗师，以及持证的瑜伽、垫上普拉提与芭蕾导师。'),
     body: `
 ${pageHero({ r, title: t('Coaches who <em>care</em>.', '<em>用心</em>的教练团队。'), lead: t(`Led by a Doctor of Osteopathy and our senior rehab coach, our ${team.length} instructors teach in English and Mandarin. All of them are passionate about helping you move with confidence.`, `由整骨医学博士与资深康复教练带领，我们的 ${team.length} 位导师提供英语及华语教学，热衷于帮助您自信地活动身体。`), crumbs: [[t('Team', '团队')]] })}
@@ -422,20 +419,22 @@ function teamMember(m) {
   const r = '../../';
   const others = L.team().filter((x) => x.slug !== m.slug && x.photo).slice(0, 4);
   const first = m.name.split(' ')[0];
+  const sentences = new Intl.Segmenter(t('en-SG', 'zh-SG'), { granularity: 'sentence' });
+  const description = [...sentences.segment(m.bio[0])][0].segment.trim();
   return {
     path: `team/${m.slug}/`,
     active: 'team',
     og: {
       title: t(`${m.name} · ${m.role} at Healthtinity`, `${m.name} · Healthtinity ${m.role}`),
-      description: snippet(m.bio[0]),
+      description,
       image: m.photo ? teamPhoto(m.photo) : null,
       width: m.photo ? 560 : null,
       height: m.photo ? 560 : null,
       alt: m.photo ? t(`${m.name}, ${m.role} at Healthtinity`, `Healthtinity ${m.role} ${m.name}`) : null,
       type: 'profile',
     },
-    title: `${m.name}, ${m.role}`,
-    description: t(`${m.name}, ${m.role} at Healthtinity Singapore. ${m.bio[0].slice(0, 120)}`, `${m.name}，Healthtinity 新加坡${m.role}。${m.bio[0].slice(0, 60)}`),
+    title: t(`${m.name}, ${m.role}`, `${m.name} · ${m.role}`),
+    description,
     body: `
 <section class="page-hero">
   <div class="container">
@@ -491,7 +490,7 @@ function packagePage() {
       title: t('Class packs from $60 · Healthtinity', '课程配套 $60 起 · Healthtinity'),
       description: t('Start with 5 classes for $60, or save with shareable class packs that come with up to 20 bonus classes. Yoga, Mat Pilates and Therapy at Upper Thomson.', '$60 体验 5 堂课，或选择可共享的课程配套，最多赠送 20 堂课。Upper Thomson 的瑜伽、垫上普拉提与理疗课程。'),
     },
-    title: t('Class Packages', '课程配套'),
+    title: t('Yoga & Mat Pilates Class Packages', '瑜伽与垫上普拉提课程配套'),
     description: t('Healthtinity class packages: New Members Starter Pack (5 classes for $60), shareable class packs with bonus classes, and HT Wallet Top Up & Flow.', 'Healthtinity 课程配套：新会员体验配套（$60 体验 5 堂课）、可共享并附赠课程的课程配套，以及 HT 钱包储值随心练。'),
     body: `
 ${pageHero({ r, title: t('Class <em>packages</em>.', '课程<em>配套</em>。'), lead: t('Practise at your own pace. Larger packs come with bonus classes, and many are shareable with family and friends.', '按自己的节奏练习。较大的配套附赠更多课程，而且多数可与家人朋友共享。'), crumbs: [[t('Pricing', '价格')], [t('Packages', '课程配套')]], extra: pricingTabs('package') })}
@@ -533,7 +532,7 @@ function membershipPage() {
       title: t('Unlimited classes from $162/month · Healthtinity', '团体课无限上，每月 $162 起 · Healthtinity'),
       description: t('Unlimited Yoga, Mat Pilates and Therapy group classes at Upper Thomson. Pay upfront or monthly; the longer you commit, the lower the rate.', 'Upper Thomson 瑜伽、垫上普拉提与理疗团体课无限上。可一次性付款或按月付款，承诺期越长，月费越低。'),
     },
-    title: t('Memberships', '会员方案'),
+    title: t('Unlimited Yoga & Mat Pilates Memberships', '瑜伽与垫上普拉提无限次团课会员'),
     description: t('Unlimited group class memberships at Healthtinity Singapore, from $162/month. Upfront and recurring options.', 'Healthtinity 新加坡团体课无限上会员方案，每月 $162 起，提供一次性付款及自动续费选项。'),
     body: `
 ${pageHero({ r, title: t('Unlimited <em>memberships</em>.', '无限上课<em>会员</em>。'), lead: t('Build a consistent practice with unlimited group classes: Yoga, Mat Pilates, Therapy and more.', '团体课无限上：瑜伽、垫上普拉提、理疗等，帮助您建立持续的练习习惯。'), crumbs: [[t('Pricing', '价格')], [t('Memberships', '会员')]], extra: pricingTabs('membership') })}
@@ -565,7 +564,7 @@ function corporateWellnessPage() {
   return {
     path: 'corporate-wellness/',
     active: 'pricing',
-    title: t('Corporate Wellness', '企业健康活动'),
+    title: t('Corporate Yoga & Workplace Wellness in Singapore', '新加坡企业瑜伽与员工健康活动'),
     description: t('Corporate yoga with Healthtinity. $30 per person with a minimum of 15 participants; from $20 per person for groups of 30 or more. Contact us to plan your session.', 'Healthtinity 企业瑜伽活动：每人 $30，至少 15 人；30 人及以上每人 $20 起。欢迎联系团队安排活动。'),
     body: `
 ${pageHero({ r, title: t('Corporate <em>wellness</em>.', '企业<em>健康活动</em>。'), lead: t('Make time for your team to move together. Bring yoga into your corporate wellness programme with Healthtinity.', '与同事一起动起来。让 Healthtinity 为您的企业健康活动安排瑜伽课程。'), crumbs: [[t('Pricing', '价格')], [t('Corporate Wellness', '企业健康活动')]], extra: pricingTabs('corporate') })}
@@ -640,7 +639,7 @@ const faqSection = (r, items) => `
 function timetable() {
   const r = '../';
   return {
-    path: 'timetable/', active: 'timetable', title: t('Group Classes', '团体课程'),
+    path: 'timetable/', active: 'timetable', title: t('Yoga & Pilates Class Timetable in Upper Thomson', '汤申路上段瑜伽与普拉提团体课表'),
     description: t('See class times, instructors and availability for Yoga, Mat Pilates & Conditioning, and Therapy & Stretch at Upper Thomson. Select a class to book.', '查看 Upper Thomson 瑜伽、垫上普拉提与体能训练、理疗伸展的上课时间、导师与名额，选择课程即可预约。'),
     body: `${groupSchedule(true)}
 <section class="class-guide" aria-labelledby="class-guide-title"><div class="container">
@@ -675,7 +674,7 @@ function contact() {
       title: t('Contact Healthtinity', '联系 Healthtinity'),
       description: t('WhatsApp +65 8282 9515 for the fastest reply, email ask@healthtinity.com, or drop by 246J Upper Thomson Road.', 'WhatsApp +65 8282 9515 回复最快，或电邮 ask@healthtinity.com，也欢迎亲临 246J Upper Thomson Road。'),
     },
-    title: t('Contact Us', '联系我们'),
+    title: t('Studio Location & Directions in Upper Thomson', '汤申路上段工作室地址、交通与联系方式'),
     description: t('Contact Healthtinity: WhatsApp +65 8282 9515, email ask@healthtinity.com, or visit us at 246J Upper Thomson Road, Singapore 574370.', '联系 Healthtinity：WhatsApp +65 8282 9515，电邮 ask@healthtinity.com，或亲临 246J Upper Thomson Road, Singapore 574370。'),
     body: `
 ${pageHero({ r, title: t("We're here to <em>help</em>.", '我们随时为您<em>服务</em>。'), lead: t('Questions about classes or planning a visit? Contact our team, send an enquiry or find your way to our Upper Thomson studio.', '对课程有疑问，或计划来访？联系我们、发送咨询，或查看前往 Upper Thomson 工作室的路线。'), crumbs: [[t('Contact us', '联系我们')]], extra: `<div class="actions"><a class="btn btn--primary" href="#enquiry"><span class="desktop-label">${t('Send an enquiry', '发送咨询')}</span><span class="mobile-label">${t('Enquire', '发送咨询')}</span></a><a class="btn btn--ghost" href="#visit"><span class="desktop-label">${t('Map & directions', '地图与路线')}</span><span class="mobile-label">${t('Directions', '地图路线')}</span></a></div>` })}
