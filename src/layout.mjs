@@ -138,7 +138,8 @@ export function layout({ path = '', title, description, body, active = '', schem
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${A}assets/css/styles.css?v=${ver.css}">${active === 'home' ? `
-  <link rel="stylesheet" href="${A}assets/css/starter-pack.css?v=${assetVersion('css/starter-pack.css')}">` : ''}
+  <link rel="stylesheet" href="${A}assets/css/starter-pack.css?v=${assetVersion('css/starter-pack.css')}">` : ''}${path === 'package/' ? `
+  <link rel="stylesheet" href="${A}assets/css/packages.css?v=${assetVersion('css/packages.css')}">` : ''}
 ${body.includes('data-live-list') ? `  <link rel="stylesheet" href="${A}assets/css/live-schedule.css?v=${assetVersion('css/live-schedule.css')}">
   <script src="${A}assets/js/live-schedule.js?v=${assetVersion('js/live-schedule.js')}" defer></script>` : ''}
   <script>document.documentElement.classList.add('js')</script>${active === 'timetable' ? `
@@ -283,7 +284,7 @@ ${ctaBand(r)}
 
 ${inlineBooking ? '' : bookingWidget('timetable', true)}
   <script src="${A}assets/js/main.js?v=${ver.js}" defer></script>
-  <script src="${A}assets/js/booking.js?v=${ver.booking}" defer></script>
+  ${path === 'package/' ? `<script src="${A}assets/js/packages.js?v=${assetVersion('js/packages.js')}" defer></script>` : `<script src="${A}assets/js/booking.js?v=${ver.booking}" defer></script>`}
 ${active === 'classes' || active === 'timetable' ? `  <script src="${A}assets/js/classes.js?v=${ver.classes}" defer></script>` : ''}
   <script src="${A}assets/js/promotions.js?v=${ver.promos}" defer></script>
 </body>

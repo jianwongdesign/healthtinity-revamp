@@ -1,5 +1,11 @@
 # Healthtinity website handoff
 
+## Class packages on mobile — 16 December 2026
+
+The English and Chinese Packages pages now show the S$60 new-member app offer above the online packs. Both pages read names, standard prices, credits, validity, descriptions and purchase IDs from Rezerv’s public package feed. A native category selector and expandable details fit the phone screen. Each Buy pack button points to the selected Rezerv product. The store buttons still follow the visitor’s device.
+
+The page rechecks its catalogue every minute while visible and when the visitor returns. If it cannot read the feed, it displays the official Rezerv widget and keeps a direct catalogue link. The release replaced the two Packages HTML files and added `assets/css/packages.css` and `assets/js/packages.js`. The previous HTML and the list of added files are in `~/healthtinity-backups/before-package-layout-C3y4zP/`.
+
 ## HT Life app downloads — 16 December 2026
 
 The download buttons in both languages now use one device check for the Starter Pack, FAQs and WordPress promotion banners and pop-ups. Recognized Apple mobile devices and Android devices go directly to their respective HT Life store listings. Existing shared `#download` links use the same routing. Desktop and unrecognized browsers show both store choices in a small dialog. The footer also has ordinary store links for visitors with JavaScript disabled.

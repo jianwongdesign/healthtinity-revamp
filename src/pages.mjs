@@ -4,7 +4,7 @@ import { photoUrl, esc, icon, initials, pageHero, contactFormActions, mobileCaro
 import { t, ar, isZh, L } from './i18n.mjs';
 import { classPages, classPage, classLabel, classesApi } from './classes.mjs';
 import { academyPage } from './academy.mjs';
-import { bookingPage, bookingWidget, groupSchedule, trainerSchedule } from './booking.mjs';
+import { bookingPage, bookingWidget, groupSchedule, trainerSchedule, widgetUrl } from './booking.mjs';
 
 const pressLogos = r => `<span class="press-logos">
   <a href="${r}blog/yoga-for-better-sleep-in-singapore-healthtinity-featured-in-lianhe-zaobao/" aria-label="${t('Read the Lianhe Zaobao feature', '阅读《联合早报》报道')}"><img src="${ar(r)}assets/img/press/zaobao.svg" alt="Lianhe Zaobao" width="251" height="78"></a>
@@ -493,20 +493,38 @@ function packagePage() {
     title: t('Yoga & Mat Pilates Class Packages', '瑜伽与垫上普拉提课程配套'),
     description: t('Healthtinity class packages: New Members Starter Pack (5 classes for $60), shareable class packs with bonus classes, and HT Wallet Top Up & Flow.', 'Healthtinity 课程配套：新会员体验配套（$60 体验 5 堂课）、可共享并附赠课程的课程配套，以及 HT 钱包储值随心练。'),
     body: `
-${pageHero({ r, title: t('Class <em>packages</em>.', '课程<em>配套</em>。'), lead: t('Practise at your own pace. Larger packs come with bonus classes, and many are shareable with family and friends.', '按自己的节奏练习。较大的配套附赠更多课程，而且多数可与家人朋友共享。'), crumbs: [[t('Pricing', '价格')], [t('Packages', '课程配套')]], extra: pricingTabs('package') })}
-<div class="container app-starter">
-  <strong>${t('New members: 5 classes for $60 in HT Life', '新会员专享：在 HT Life 购买 5 堂课，仅需 $60')}</strong>
-  <div class="actions" aria-label="HT Life"><a class="arrow-link" data-offer-store="ios" href="${site.apps.ios}">App Store</a><a class="arrow-link" data-offer-store="android" href="${site.apps.android}">Google Play</a></div>
-</div>
-${bookingWidget('packages')}
+<header class="container packs-intro">
+  <h1>${t('Class packages', '课程配套')}</h1>
+  <p>${t('Choose a pack for yoga, Mat Pilates or therapy and stretch classes.', '可用于瑜伽、垫上普拉提或理疗伸展团体课。')}</p>
+</header>
+<section class="container packs-offer" aria-labelledby="packs-offer-title">
+  <div class="packs-offer__copy">
+    <p>${t('New member offer', '新会员专享')}</p>
+    <h2 id="packs-offer-title">${t('5 classes for S$60', '5 堂课 S$60')}</h2>
+    <span>${t('Buy in the HT Life app. Valid for 30 days from purchase.', '在 HT Life 应用内购买，自购买日起 30 天内有效。')}</span>
+  </div>
+  <div class="packs-offer__stores">
+    <a class="btn btn--primary" data-offer-store="ios" href="${site.apps.ios}">${icon.apple} App Store</a>
+    <a class="btn btn--primary" data-offer-store="android" href="${site.apps.android}">${icon.googlePlay} Google Play</a>
+  </div>
+</section>
+<section id="live-booking" class="container pack-catalogue" aria-labelledby="pack-heading" data-rezerv-booking data-package-catalogue data-portal="${esc(site.links.packages)}">
+  <div class="pack-catalogue__head">
+    <h2 id="pack-heading">${t('Online class packs', '网上选购配套')}</h2>
+    <label hidden data-pack-filter>${t('Category', '类别')} <select></select></label>
+  </div>
+  <p data-pack-status role="status"></p>
+  <ul class="pack-list" id="package-cards" data-pack-list></ul>
+  <iframe class="booking__frame" data-pack-frame data-src="${esc(widgetUrl('packages'))}" title="${t('Rezerv class packages', 'Rezerv 课程配套')}" hidden></iframe>
+  <a class="booking__fallback" data-rezerv-direct href="${esc(site.links.packages)}">${t('Full catalogue and package details on Rezerv', '在 Rezerv 查看完整配套及详情')} ↗</a>
+</section>
 <section class="section section--flush">
   <div class="container">
-    <details class="plan-comparison"><summary>${t('Compare class pack prices and validity', '比较课程配套价格及有效期')}</summary>
-    <div class="pricing pricing--packs mobile-carousel" id="package-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Browse class packages', '浏览课程配套')}">
-      ${L.packages().map((p) => p.appOffer ? priceCard(p, '#download', t('Get the HT Life app', '下载 HT Life 应用程序')) : priceCard(p, site.links.packages)).join('')}
-    </div>
-    ${mobileCarouselControls('package-cards', L.packages().length)}
-    </details>
+    <nav class="packs-related" aria-label="${t('Other pricing options', '其他价格方案')}">
+      <a href="${r}membership/">${t('Memberships', '会员方案')}</a>
+      <a href="#topup">${t('Top Up &amp; Flow', '储值随心练')}</a>
+      <a href="${r}corporate-wellness/">${t('Corporate wellness', '企业健康活动')}</a>
+    </nav>
     ${topupBlock()}
     <div class="compare reveal">
       <h2>${t('Which option is right for <em>me</em>?', '哪个方案<em>适合我</em>？')}</h2>
