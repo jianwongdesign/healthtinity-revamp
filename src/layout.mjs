@@ -239,6 +239,7 @@ ${ctaBand(r)}
       </div>
       <div class="footer__pricing">
         <h4>${t('Booking & pricing', '预约与价格')}</h4>
+        <a href="${r}book/">${t('All booking options', '全部预约选项')}</a>
         <a href="${site.links.schedule}">${t('Live class schedule', '实时课表')}</a>
         <a href="${r}package/">${t('Packages', '课程配套')}</a>
         <a href="${r}membership/">${t('Memberships', '会员')}</a>

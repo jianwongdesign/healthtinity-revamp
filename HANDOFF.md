@@ -1,5 +1,15 @@
 # Healthtinity website handoff
 
+## Search Console coverage and mobile layout — 16 December 2026
+
+Google read the 60-page sitemap on 16 December. Its 11 December domain report listed 105 excluded URL examples across nine reasons. None matched a current sitemap URL and none was grouped under a `noindex` directive. The indexed-pages export contained 58 current URLs. Individual inspections on 16 December confirmed that Angie Choo’s English profile was also indexed and Jade Lim’s Chinese profile had been discovered. Google accepted the indexing request for Jade’s profile.
+
+Restored 12 former studio URLs with permanent redirects to their closest current pages or sections. The old sitemap index now redirects to the current sitemap. Confirmed the destination and section anchor for both trailing-slash forms of all 12 paths. Retired content without an equivalent returns HTTP 404. Search Console showed **Validation started** on 16 December for both the server error and soft 404 groups.
+
+Both booking hubs now have a footer link. All 60 sitemap pages are reachable from the homepage and passed HTTP, canonical, language-alternate and indexing checks. Checked all 60 at seven widths from 320 to 1440 pixels after making the mobile timetable’s Book and Join waitlist buttons the same width. No clipped text, navigation overlaps or page errors were detected in that check.
+
+The production backups are `~/healthtinity-backups/before-layout-sitemap-13isjI/files.tgz` and `~/healthtinity-backups/before-legacy-indexing-ATnBcH/files.tgz`, in release order.
+
 ## Google search appearance — 15 December 2026
 
 Published revised titles and descriptions for 48 English and Chinese pages, plus a corrected 404 page title. The homepages identify the studio, logo and website in structured data. Verified the published HTML head elements against the production build for all 60 sitemap URLs. Search Console accepted the sitemap and reported 60 discovered pages. The backup of the 49 replaced HTML files is `~/healthtinity-backups/before-search-appearance-fjlJt6/files.tgz`.
