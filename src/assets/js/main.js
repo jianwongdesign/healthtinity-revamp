@@ -4,6 +4,42 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  // Prefer a normal store link so mobile browsers can hand the tap to the store.
+  const platform = navigator.userAgentData?.platform || navigator.platform || '';
+  const device = platform + ' ' + navigator.userAgent;
+  const isIPadDesktop = /Mac/i.test(platform) && navigator.maxTouchPoints > 1;
+  const appStore = /Android/i.test(device) ? 'android'
+    : /iPhone|iPad|iPod/i.test(device) || isIPadDesktop ? 'ios' : '';
+  const storeLink = appStore && $(`#download [data-app-store="${appStore}"]`);
+  const chooser = $('.download-dialog');
+  const downloadOrigins = new Set([location.origin, 'https://healthtinity.com', 'https://www.healthtinity.com']);
+
+  // Static buttons and freshly rendered WordPress offers use the same destination.
+  window.healthtinitySetupDownload = link => {
+    if (link.hash !== '#download' || !downloadOrigins.has(link.origin)) return false;
+    link.href = storeLink ? storeLink.href : '#download';
+    if (!storeLink && chooser?.showModal) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (!chooser.open) chooser.showModal();
+      });
+    }
+    return true;
+  };
+  $$('a[href$="#download"]').forEach(window.healthtinitySetupDownload);
+  if (storeLink) $$('[data-offer-store]').forEach(link => { link.hidden = link.dataset.offerStore !== appStore; });
+
+  // Support existing download links shared outside the website.
+  function openDownloadFragment() {
+    if (location.hash !== '#download') return;
+    if (storeLink) location.replace(storeLink.href);
+    else if (chooser?.showModal && !chooser.open) chooser.showModal();
+  }
+  openDownloadFragment();
+  window.addEventListener('hashchange', openDownloadFragment);
+
   // The desktop home hero fills the viewport left by the actual header and strip.
   if ($('.hero')) {
     const headerParts = [$('.announce'), $('[data-nav]')].filter(Boolean);
@@ -97,12 +133,6 @@
       if (url.protocol === 'https:') link.href = url.href;
     } catch { /* Leave the rendered link intact if a value is invalid. */ }
   });
-
-  const appStore = /Android/i.test(navigator.userAgent) ? 'android'
-    : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios' : '';
-  const storeLink = appStore && document.querySelector(`[data-app-store="${appStore}"]`);
-  if (storeLink) $$('[data-offer-store]').forEach(link => { link.hidden = link.dataset.offerStore !== appStore; });
-  if (storeLink) $$('a[href="#download"]').forEach(link => { link.href = storeLink.href; });
 
   // ---- Sticky nav state
   const nav = $('[data-nav]');

@@ -115,14 +115,8 @@
         link.replaceChildren(el('span', 'desktop-label', label), el('span', 'mobile-label', mobileLabel));
       }
       const destination = new URL(safeUrl(url));
-      if (destination.hostname === 'healthtinity.com' && destination.hash === '#download') {
-        const platform = /Android/i.test(navigator.userAgent) ? 'android'
-          : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios' : '';
-        const store = platform && document.querySelector('[data-app-store="' + platform + '"]');
-        link.href = store ? store.href : '#download';
-        link.addEventListener('click', () => { if (popup) dialog?.close(); });
-      } else {
-        link.href = destination.href;
+      link.href = destination.href;
+      if (!window.healthtinitySetupDownload?.(link)) {
         const bookingPage = new URL(document.body.dataset.bookingPage, document.baseURI);
         if (destination.origin === bookingPage.origin && destination.pathname === bookingPage.pathname && destination.searchParams.has('view')) {
           link.dataset.openBooking = destination.searchParams.get('view');

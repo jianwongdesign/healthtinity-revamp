@@ -1,5 +1,11 @@
 # Healthtinity website handoff
 
+## HT Life app downloads — 16 December 2026
+
+The download buttons in both languages now use one device check for the Starter Pack, FAQs and WordPress promotion banners and pop-ups. Recognized Apple mobile devices and Android devices go directly to their respective HT Life store listings. Existing shared `#download` links use the same routing. Desktop and unrecognized browsers show both store choices in a small dialog. The footer also has ordinary store links for visitors with JavaScript disabled.
+
+Verified the public release files, both store listings, the English and Chinese button destinations and the desktop chooser. Tested with emulated iPhone, Android and desktop-mode iPad browsers. Physical app installation was outside the test. The production backup is `~/healthtinity-backups/before-mobile-store-46L6sY/files.tgz`.
+
 ## Search Console coverage and mobile layout — 16 December 2026
 
 Google read the 60-page sitemap on 16 December. Its 11 December domain report listed 105 excluded URL examples across nine reasons. None matched a current sitemap URL and none was grouped under a `noindex` directive. The indexed-pages export contained 58 current URLs. Individual inspections on 16 December confirmed that Angie Choo’s English profile was also indexed and Jade Lim’s Chinese profile had been discovered. Google accepted the indexing request for Jade’s profile.

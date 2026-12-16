@@ -62,6 +62,11 @@ export const ctaBand = (r) => {
   return `<section id="studio-offers" class="promotions" data-promotions-api="${esc(promotionsApi)}"${fallback} data-terms-url="${r}terms/terms-and-conditions/" aria-label="${t('Studio promotions', '工作室优惠')}" hidden></section>`;
 };
 
+const appStoreLinks = ({ ios, android }) => `<div class="apps">
+  <a data-app-store="ios" href="${ios}" target="_blank" rel="noopener">${icon.apple}<span>App Store</span></a>
+  <a data-app-store="android" href="${android}" target="_blank" rel="noopener">${icon.googlePlay}<span>Google Play</span></a>
+</div>`;
+
 export function classMenuLinks(r, path = '') {
   return [['timetable/', t('Group Classes', '团体课程')], ['classes/private-1-to-1/', t('Private 1:1', '私人一对一')]]
     .map(([url, label]) => `<a href="${r}${url}"${path === url ? ' aria-current="page"' : ''}>${label}</a>`).join('');
@@ -254,10 +259,7 @@ ${ctaBand(r)}
         </div>
         <div class="footer__downloads" id="download" tabindex="-1">
         <h4>${t('Download', '下载应用')}</h4>
-        <div class="apps">
-          <a data-app-store="ios" href="${site.apps.ios}" target="_blank" rel="noopener">${icon.apple}<span>App Store</span></a>
-          <a data-app-store="android" href="${site.apps.android}" target="_blank" rel="noopener">${icon.googlePlay}<span>Google Play</span></a>
-        </div>
+        ${appStoreLinks(site.apps)}
         </div>
       </div>
     </div>
@@ -266,6 +268,14 @@ ${ctaBand(r)}
       <span><a href="${r}terms/terms-and-conditions/">${t('Terms &amp; Conditions', '条款与细则')}</a> · <a href="${r}terms/private-policy/">${t('Privacy Policy', '隐私政策')}</a> · <a href="${r}faqs/">${t('FAQ', '常见问题')}</a></span>
     </div>
   </footer>
+
+  <dialog class="download-dialog" aria-labelledby="download-heading">
+    <form method="dialog">
+      <h2 id="download-heading">${t('Download HT Life', '下载 HT Life')}</h2>
+      <button type="submit" aria-label="${t('Close', '关闭')}" autofocus>×</button>
+    </form>
+    ${appStoreLinks(site.apps)}
+  </dialog>
 
   <a class="wa-fab" href="${wa(t('Hi Healthtinity! 👋 I have a question.', '您好 Healthtinity！👋 我想咨询一下。'))}" target="_blank" rel="noopener" aria-label="${t('Chat with us on WhatsApp', '通过 WhatsApp 联系我们')}">
     ${icon.wa}<span>${t('Chat with us', '联系我们')}</span>
