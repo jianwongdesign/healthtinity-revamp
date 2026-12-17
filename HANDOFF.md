@@ -1,5 +1,11 @@
 # Healthtinity website handoff
 
+## WordPress admin cleanup — 17 December 2026
+
+Removed the default comment on “Hello world!”, closed comments and pings on existing entries, and turned off the WordPress discussion defaults. The active Healthtinity Comments Off plugin closes comments and pingbacks across post types and hides the Comments menu and toolbar shortcut.
+
+Removed Twenty Twenty-Three and Twenty Twenty-Four. Twenty Twenty-Five is active and Ipsum is the installed WordPress recovery theme. All 60 public pages and the classes and promotions feeds responded successfully after cleanup. The original comment, discussion settings and removed theme files are backed up in `~/healthtinity-backups/before-admin-cleanup-VtynOu/` on the host.
+
 ## Class packages on mobile — 16 December 2026
 
 The English and Chinese Packages pages now show the S$60 new-member app offer above the online packs. Both pages read names, standard prices, credits, validity, descriptions and purchase IDs from Rezerv’s public package feed. A native category selector and expandable details fit the phone screen. Each Buy pack button points to the selected Rezerv product. The store buttons still follow the visitor’s device.
