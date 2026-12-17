@@ -1,5 +1,13 @@
 # Healthtinity website handoff
 
+## WordPress security plugin — 17 December 2026
+
+Installed and activated AIOS Free 5.5.1 from WordPress.org. Verified its checksums and enabled automatic updates for AIOS. Its security features use the installation defaults. The other active WordPress plugins are Healthtinity Classes, Comments Off and Promotions.
+
+Removed Hostinger Tools, AI Assistant, Easy Onboarding, Reach, Preview Domain and Smart Auto Updates from the live installation. Hostinger’s update setting is now Native auto-updates with minor core updates. The previous setting managed security updates for core, plugins and themes. Existing plugin data and a database and file backup are available in `~/healthtinity-backups/before-hostinger-aios-VgYkLm/` on the host.
+
+Verified the signed-in Plugins screen, the signed-out login form, WordPress cron, all 60 public pages and the English and Chinese classes and promotions feeds on both the live and preview domains.
+
 ## WordPress admin cleanup — 17 December 2026
 
 Removed the default comment on “Hello world!”, closed comments and pings on existing entries, and turned off the WordPress discussion defaults. The active Healthtinity Comments Off plugin closes comments and pingbacks across post types and hides the Comments menu and toolbar shortcut.
