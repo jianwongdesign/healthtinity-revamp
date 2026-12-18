@@ -40,7 +40,7 @@ for (const [lang, prefix] of [['en', ''], ['zh', 'zh']]) {
   <title>${page.title || (lang === 'zh' ? '联系我们' : 'Contact Us')} | Healthtinity</title>
   <link rel="canonical" href="${destination.href.split('#')[0]}">
   <meta http-equiv="refresh" content="0;url=${page.redirect}">
-  <script>location.replace(${JSON.stringify(page.redirect)})</script>
+  <script>location.replace(${JSON.stringify(page.redirect)}${page.preserveLocation ? ' + location.search + location.hash' : ''})</script>
 </head><body><a href="${page.redirect}">${page.title || (lang === 'zh' ? '查看联系方式、地图与路线' : 'View contact details, map and directions')}</a></body></html>` : layout(page);
     if (production && !page.redirect && !page.file) publicUrls.push(new URL((prefix ? prefix + '/' : '') + page.path, SITE_URL).href);
     if (staging) html = html.replace('<head>', '<head>\n  <meta name="robots" content="noindex, nofollow, noarchive">');
@@ -54,8 +54,20 @@ for (const [lang, prefix] of [['en', ''], ['zh', 'zh']]) {
 setLang('en');
 await writeFile(join(out, '.nojekyll'), '');
 if (production) {
+  for (const file of ['studio-booking-view.php', 'studio-classes-view.php']) {
+    await cp(join(root, 'scripts', file), join(out, file));
+  }
   const urls = publicUrls.map(url => `  <url><loc>${url}</loc></url>`).join('\n');
   await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  await writeFile(join(out, 'llms.txt'), `# Healthtinity
+Yoga, Mat Pilates and rehab therapy studio in Upper Thomson, Singapore.
+
+- [Certification](${SITE_URL}certification/): Yoga teacher certification courses, Intergrative Movement Therapy Level 1 and workshops.
+- [认证课程](${SITE_URL}zh/certification/): 瑜伽导师认证课程、整合运动疗法及进修工作坊。
+- [Group classes](${SITE_URL}timetable/): Live timetable and instructors.
+- [Contact the studio](${SITE_URL}contact-us/): Studio address and enquiries.
+- [XML sitemap](${SITE_URL}sitemap.xml): English and Chinese public pages.
+`);
   await writeFile(join(out, 'robots.txt'), `User-agent: *\nDisallow: /staging/\nDisallow: /wp-admin/\nSitemap: ${SITE_URL}sitemap.xml\n`);
 }
 if (staging) {

@@ -1,6 +1,6 @@
 import { site as siteEn, SITE_URL, wa, topups } from './data.mjs';
 import { terms, privacy } from './legal.mjs';
-import { photoUrl, esc, icon, initials, pageHero, contactFormActions, mobileCarouselControls } from './layout.mjs';
+import { assetVersion, photoUrl, esc, icon, initials, pageHero, contactFormActions, mobileCarouselControls } from './layout.mjs';
 import { t, ar, isZh, L } from './i18n.mjs';
 import { classPages, classPage, classLabel, classesApi } from './classes.mjs';
 import { academyPage } from './academy.mjs';
@@ -92,6 +92,7 @@ function home() {
     ['private-1-to-1', t('Private 1:1', '私人一对一'), 'hero-coach.jpg', t('A coach supports a participant practising balance on a board', '教练在一旁扶着学员，协助她使用平衡板练习')],
   ];
   const reel = [...reelBase, ...reelBase];
+  const ticker = reel.map(([, label]) => `<span>${label}</span><i></i>`).join('');
   // Headline split into words (EN) or phrases (ZH) for the staggered rise
   const words = t('Coaches who know your name.', '用心指导，|陪您一起进步。').split(t(' ', '|'));
   return {
@@ -99,7 +100,7 @@ function home() {
     active: 'home',
     og: {
       title: t('Healthtinity · Coaches who know your name', 'Healthtinity · 用心指导，陪您一起进步'),
-      description: t('Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, led by a Doctor of Osteopathy and taught in English and Mandarin. New here? Your first 5 classes are $60.', 'Upper Thomson 的瑜伽、垫上普拉提与瑜伽康复疗法工作室，由整骨医学博士带领，提供英语及华语教学。新朋友前 5 堂课只需 $60。'),
+      description: t('Yoga, Mat Pilates and Intergrative Movement Therapy at Upper Thomson, led by a Doctor of Osteopathy and taught in English and Mandarin. New here? Your first 5 classes are $60.', 'Upper Thomson 的瑜伽、垫上普拉提与整合运动疗法工作室，由整骨医学博士带领，提供英语及华语教学。新朋友前 5 堂课只需 $60。'),
     },
     title: t('Yoga & Mat Pilates Studio in Upper Thomson', '新加坡汤申路上段瑜伽与垫上普拉提工作室'),
     description: t('Join a yoga, mat Pilates or stretch class near Upper Thomson MRT in Singapore. See live class times and instructors, or enquire about private one-to-one coaching.', '在新加坡汤申路上段地铁站（Upper Thomson MRT）附近练习瑜伽、垫上普拉提或伸展。查看团体课的实时课表与授课导师，或咨询一对一私人指导。'),
@@ -118,8 +119,9 @@ function home() {
     body: `
 <section class="hero">
   <picture>
+    <source media="(max-width: 640px)" type="image/webp" srcset="${A}${photoUrl('hero-studio-mobile.webp')}">
     <source media="(max-width: 640px)" srcset="${A}${photoUrl('hero-studio-mobile.jpg')}">
-    <img class="hero__bg" src="${A}${photoUrl('hero-studio.jpg')}" srcset="${A}${photoUrl('hero-studio-1200.jpg')} 1200w, ${A}${photoUrl('hero-studio.jpg')} 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high">
+    <img class="hero__bg" src="${A}${photoUrl('hero-studio.jpg')}" srcset="${A}${photoUrl('hero-studio-1200.jpg')} 1200w, ${A}${photoUrl('hero-studio.jpg')} 2400w" sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high">
   </picture>
   <div class="hero__panel">
     <div class="hero__copy">
@@ -128,15 +130,20 @@ function home() {
         ${pressLogos(r)}
       </div>
       <h1>${words.map((w, i) => `<span class="hero__word" style="--i:${i}">${w}</span>`).join(t(' ', ''))}</h1>
-      <p class="hero__lead">${t('Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, taught in English and Mandarin and led by Dr Kai, Doctor of Osteopathy.', '在 Upper Thomson，与我们一起练习瑜伽、垫上普拉提，或体验瑜伽康复疗法。由整骨医学博士 Dr Kai 带领的导师团队，提供英语及华语教学。')}</p>
+      <p class="hero__lead">${t('Yoga, Mat Pilates and Intergrative Movement Therapy at Upper Thomson, taught in English and Mandarin and led by Dr Kai, Doctor of Osteopathy.', '在 Upper Thomson，与我们一起练习瑜伽、垫上普拉提，或体验整合运动疗法。由整骨医学博士 Dr Kai 带领的导师团队，提供英语及华语教学。')}</p>
       <div class="actions">
         <a class="btn btn--primary" href="${site.links.schedule}">${t('Book a class', '预约课程')} ${icon.arrow}</a>
+        <a class="btn btn--ghost hero__download" href="#download">
+          <span>${t('Download HT Life', '下载 HT Life')}</span>
+          <span data-offer-store="ios" hidden>${icon.apple} App Store</span>
+          <span data-offer-store="android" hidden>${icon.googlePlay} Google Play</span>
+        </a>
         <a class="arrow-link" href="#start">${t('5 classes for $60', '$60 体验 5 堂课')}</a>
       </div>
     </div>
     <div class="reel">
       <div class="reel__track">
-        ${[...reel, ...reel].map(([c, label, img, alt], i) => { const dup = i >= reelBase.length; return `<a class="reel__card" href="${c === 'private-1-to-1' ? r + 'classes/private-1-to-1/' : r + 'timetable/'}"${dup ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${A}${photoUrl('hero-reel/' + img)}" alt="${dup ? '' : alt}" width="480" height="640"${i < 3 ? ' fetchpriority="high"' : ''}><span class="reel__name">${label}</span></a>`; }).join('')}
+        ${[...reel, ...reel].map(([c, label, img, alt], i) => { const dup = i >= reelBase.length; return `<a class="reel__card" href="${c === 'private-1-to-1' ? r + 'classes/private-1-to-1/' : r + 'timetable/'}"${dup ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${A}${photoUrl('hero-reel/' + img)}" alt="${dup ? '' : alt}" width="480" height="640" loading="lazy" decoding="async" fetchpriority="low"><span class="reel__name">${label}</span></a>`; }).join('')}
       </div>
     </div>
   </div>
@@ -144,7 +151,8 @@ function home() {
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
-    ${Array(4).fill(reelBase.map(([, label]) => `<span>${label}</span><i></i>`).join('')).join('')}
+    <div class="marquee__group">${ticker}</div>
+    <div class="marquee__group">${ticker}</div>
   </div>
 </div>
 
@@ -222,7 +230,7 @@ ${groupSchedule()}
       <a class="arrow-link" href="${r}blog/">${t('See all articles', '查看所有文章')} ${icon.arrow}</a>
     </div>
     <div class="posts">
-      ${L.posts().map((p) => postCard(p, r)).join('')}
+      ${journalCards(r)}
     </div>
   </div>
 </section>
@@ -239,6 +247,14 @@ const postCard = (p, r) => `
   <h3>${esc(p.title)}</h3>
   <p class="muted">${esc(p.excerpt)}</p>
 </a>`;
+
+// Unlisted articles keep their original URLs for existing readers.
+const journalCards = r => `${L.posts().filter(p => p.listed !== false).map(p => postCard(p, r)).join('')}
+  <div class="press-card reveal">
+    <h3>${t('In the media', '媒体报道')}</h3>
+    ${pressLogos(r)}
+    <p class="muted">${t('Healthtinity shared gentle yoga practices for better sleep and relaxation in Lianhe Zaobao in September 2026. The studio has also been featured on Kiss92 and 97.2FM.', 'Healthtinity 于 2026 年 9 月在《联合早报》分享有助睡眠与放松的温和瑜伽练习，也曾受 Kiss92 和 97.2FM 电台报道。')}</p>
+  </div>`;
 
 const directions = 'https://www.google.com/maps/dir/?api=1&amp;destination=246J+Upper+Thomson+Road+Singapore+574370';
 
@@ -267,7 +283,6 @@ const visitBlock = (r, withMap = true) => `
 // =====================================================================
 function blogIndex() {
   const r = '../';
-  const [first, ...rest] = L.posts();
   return {
     path: 'blog/',
     active: 'blog',
@@ -281,22 +296,8 @@ function blogIndex() {
 ${pageHero({ r, title: t('Stories, news &amp; <em>gentle wisdom</em>.', '故事、新闻与<em>温柔的智慧</em>。'), lead: t('Studio news, press features and practical tips to help you move better, feel stronger and live brighter.', '工作室新闻、媒体报道和实用小贴士，帮助您动得更好、感觉更强壮、活得更精彩。'), crumbs: [[t('Articles', '文章')]] })}
 <section class="section section--flush">
   <div class="container">
-    <a class="post-feature reveal" href="${first.slug}/">
-      <div class="post-feature__img"><img src="${ar(r)}assets/img/${first.image}" alt="" width="640" height="360"></div>
-      <div class="post-feature__copy">
-        <div class="post__meta"><span class="tag tag--soft">${esc(first.category)}</span><span>${esc(first.date)}</span></div>
-        <h2>${esc(first.title)}</h2>
-        <p class="muted">${esc(first.excerpt)}</p>
-        <span class="arrow-link">${t('Read article', '阅读文章')} ${icon.arrow}</span>
-      </div>
-    </a>
-    <div class="posts posts--spaced">
-      ${rest.map((p) => postCard(p, r)).join('')}
-      <div class="press-card reveal">
-        <h3>${t('In the media', '媒体报道')}</h3>
-        ${pressLogos(r)}
-        <p class="muted">${t('Healthtinity shared gentle yoga practices for better sleep and relaxation in Lianhe Zaobao in September 2026. The studio has also been featured on Kiss92 and 97.2FM.', 'Healthtinity 于 2026 年 9 月在《联合早报》分享有助睡眠与放松的温和瑜伽练习，也曾受 Kiss92 和 97.2FM 电台报道。')}</p>
-      </div>
+    <div class="posts">
+      ${journalCards(r)}
     </div>
   </div>
 </section>
@@ -328,7 +329,8 @@ function blogPost(p) {
   </section>
   <div class="container container--narrow">
     <div class="post-cover reveal"><img src="${ar(r)}assets/img/${p.image}" alt="" width="640" height="360"></div>
-    <div class="prose">${isZh() ? p.body : p.body.replace(/\s*\(联合早报\)/g, '')}</div>
+    <div class="prose">${isZh() ? p.body : p.body.replace(/\s*\(联合早报\)/g, '')}</div>${p.slug === 'yoga-for-better-sleep-in-singapore-healthtinity-featured-in-lianhe-zaobao' ? `
+    <p><a class="arrow-link" href="https://www.zaobao.com.sg/lifestyle/health/story20260908-9608393">${t('Read the original Lianhe Zaobao interview (in Chinese)', '阅读《联合早报》采访原文')} ${icon.arrow}</a></p>` : ''}
     <div class="post-cta">
       <div><strong>${t('Ready to try a class?', '准备好来上课了吗？')}</strong><span>${t('New members: 5 classes for $60.', '新会员：$60 体验 5 堂课。')}</span></div>
       <a class="btn btn--primary" href="#download">${t('Get the Starter Pack', '购买体验配套')}</a>
@@ -423,6 +425,13 @@ function teamMember(m) {
   const description = [...sentences.segment(m.bio[0])][0].segment.trim();
   return {
     path: `team/${m.slug}/`,
+    schema: `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Person',
+      '@id': new URL(`team/${m.slug}/#person`, SITE_URL).href,
+      name: m.name, jobTitle: m.role, description,
+      url: new URL(`${isZh() ? 'zh/' : ''}team/${m.slug}/`, SITE_URL).href,
+      worksFor: { '@id': SITE_URL + '#studio', name: 'Healthtinity' },
+    }).replace(/</g, '\\u003c')}</script>`,
     active: 'team',
     og: {
       title: t(`${m.name} · ${m.role} at Healthtinity`, `${m.name} · Healthtinity ${m.role}`),
@@ -508,7 +517,7 @@ function packagePage() {
     <a class="btn btn--primary" data-offer-store="android" href="${site.apps.android}">${icon.googlePlay} Google Play</a>
   </div>
 </section>
-<section id="live-booking" class="container pack-catalogue" aria-labelledby="pack-heading" data-rezerv-booking data-package-catalogue data-portal="${esc(site.links.packages)}">
+<section id="live-booking" class="container pack-catalogue" aria-labelledby="pack-heading" data-rezerv-booking data-package-catalogue data-terms="${ar(r)}assets/data/package-terms.json?v=${assetVersion('data/package-terms.json')}" data-portal="${esc(site.links.packages)}">
   <div class="pack-catalogue__head">
     <h2 id="pack-heading">${t('Online class packs', '网上选购配套')}</h2>
     <label hidden data-pack-filter>${t('Category', '类别')} <select></select></label>
@@ -682,8 +691,8 @@ function timetable() {
 function contact() {
   const r = '../';
   const subjects = t(
-    ['General', 'Group classes', 'Yoga Rehab Therapy', 'Private 1:1 sessions', 'Packages &amp; memberships', 'Corporate Wellness', 'My account / booking'],
-    ['一般咨询', '团体课', '瑜伽康复疗法', '私人一对一课程', '配套与会员', '企业健康活动', '我的账户／预约'],
+    ['General', 'Group classes', 'Intergrative Movement Therapy', 'Private 1:1 sessions', 'Packages &amp; memberships', 'Corporate Wellness', 'My account / booking'],
+    ['一般咨询', '团体课', '整合运动疗法', '私人一对一课程', '配套与会员', '企业健康活动', '我的账户／预约'],
   );
   return {
     path: 'contact-us/',
@@ -876,6 +885,7 @@ export function allPages() {
     home(),
     aboutPage(),
     academyPage(),
+    { path: 'academy/', redirect: '../certification/', preserveLocation: true, title: t('Certification', '认证课程') },
     bookingPage(),
     ...classPages.map(classPage),
     { path: 'classes/tone-sculpt/', redirect: '../mat-pilates/', title: t('Mat Pilates &amp; Conditioning', '垫上普拉提与体能训练') },

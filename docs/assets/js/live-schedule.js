@@ -25,7 +25,15 @@
   datePicker.type = 'date';
   const instructor = make('select');
   const category = make('select');
-  let date = today();
+  const params = new URLSearchParams(location.search);
+  const requestedDate = params.get('classDate') || '';
+  const validDate = /^\d{4}-\d{2}-\d{2}$/.test(requestedDate) && Number.isFinite(Date.parse(requestedDate)) && shift(requestedDate, 0) === requestedDate;
+  let date = !trainer && validDate && requestedDate >= today() ? requestedDate : today();
+  let selectedInstructor = params.get('instructor') || '';
+  let selectedCategory = params.get('classType') || '';
+  const lastGood = new Map();
+  const staleMessage = t('Showing the last available timetable. Check availability on Rezerv before booking.', '当前显示上次载入的课表。预约前请在 Rezerv 确认余位。');
+  const unavailable = t('The live timetable could not refresh. Check the full timetable on Rezerv.', '实时课表暂时无法更新，请前往 Rezerv 查看完整课表。');
   let days = [];
   let controller;
   let lastRender;
@@ -42,10 +50,29 @@
     controls.hidden = false;
   }
 
+  function updateSelectionLinks() {
+    if (trainer) return;
+    const values = { classDate: date === today() ? '' : date, instructor: selectedInstructor, classType: selectedCategory };
+    function withSelection(href) {
+      const url = new URL(href, location.href);
+      for (const [key, value] of Object.entries(values)) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      return url.href;
+    }
+    const next = withSelection(location.href);
+    if (next !== location.href) history.replaceState(history.state, '', next);
+    for (const link of document.querySelectorAll('.lang a[hreflang]')) {
+      link.href = withSelection(link.href);
+    }
+  }
+
   function selectDate(value) {
     date = value >= today() ? value : today();
-    instructor.value = '';
-    category.value = '';
+    selectedInstructor = selectedCategory = '';
+    instructor.value = category.value = '';
+    updateSelectionLinks();
     refresh(true);
   }
   datePicker.addEventListener('change', () => selectDate(datePicker.value));
@@ -68,13 +95,13 @@
       dayStrip.append(button);
     }
   }
-  function options(select, entries, all) {
+  function options(select, entries, all, selected) {
     const previous = select.value;
     const previousName = select.selectedOptions[0]?.text;
     select.replaceChildren(new Option(all, ''));
     for (const [key, name] of [...new Map(entries)].sort((a, b) => a[1].localeCompare(b[1]))) select.add(new Option(name, key));
-    if (previous && ![...select.options].some(o => o.value === previous)) select.add(new Option(previousName, previous));
-    select.value = previous;
+    if (selected && previous === selected && ![...select.options].some(o => o.value === previous)) select.add(new Option(previousName, previous));
+    select.value = [...select.options].some(o => o.value === selected) ? selected : '';
   }
 
   async function loadDay(day, signal) {
@@ -98,7 +125,7 @@
     return { day, sessions: trainer ? sessions.filter(s => !s.started || s.late) : sessions };
   }
 
-  function row(s, day) {
+  function row(s, day, stale) {
     const item = make('li', '', 'live-list__row');
     const clock = make('time', formatDateTime(s.time), 'live-list__time');
     clock.dateTime = day + 'T' + s.time + ':00+08:00';
@@ -119,7 +146,9 @@
     } else info.append(name);
     info.append(make('span', [teacher, length > 0 && (length + t(' min', ' 分钟')), s.room].filter(Boolean).join(' · ')));
     const action = make('div', '', 'live-list__action');
-    if (s.bookable && (!s.started || s.late) && (s.available > 0 || s.waitlist)) {
+    if (stale) {
+      action.append(make('small', t('Check Rezerv', '请查看 Rezerv')));
+    } else if (s.bookable && (!s.started || s.late) && (s.available > 0 || s.waitlist)) {
       const waiting = s.available === 0;
       const link = make('a', waiting ? t('Join waitlist', '加入候补') : actionLabel, 'btn btn--primary btn--sm');
       const target = new URL('/booking', domain);
@@ -145,47 +174,82 @@
   function render() {
     const content = document.createDocumentFragment();
     let count = 0;
-    for (const { day, sessions } of days) {
+    for (const { day, sessions, stale } of days) {
       const shown = sessions.filter(s => (!instructor.value || s.teachers.some(p => p.id === instructor.value)) && (!category.value || s.category === category.value));
       if (!shown.length) continue;
       content.append(make('h3', formatDate(day, { weekday: 'long', month: 'short', day: 'numeric' })));
       const list = make('ul');
-      for (const s of shown) list.append(row(s, day));
+      for (const s of shown) list.append(row(s, day, stale));
       content.append(list);
       count += shown.length;
     }
     rows.replaceChildren(content);
-    if (failures) status.textContent = t('Some schedule information is unavailable. Check the full timetable on Rezerv.', '部分场次暂时无法载入，请查看 Rezerv 完整课表。');
+    if (failures) status.textContent = days.some(x => x.stale) ? staleMessage : unavailable;
     else if (!count) status.textContent = trainer ? t('No group classes listed for this instructor in the next seven days.', '这位导师在未来七天暂无团体课。') : t('No classes match this selection. Try another date or instructor.', '没有符合条件的课程，请选择其他日期或导师。');
     else status.textContent = '';
   }
-  for (const select of [instructor, category]) select.addEventListener('change', render);
+  for (const select of [instructor, category]) select.addEventListener('change', () => {
+    selectedInstructor = instructor.value;
+    selectedCategory = category.value;
+    updateSelectionLinks();
+    if (days.length) render();
+  });
   async function refresh(reset = false) {
     if (controller) controller.abort();
     const request = new AbortController();
     controller = request;
-    if (date < today()) { date = today(); reset = true; }
+    if (date < today()) { date = today(); selectedInstructor = selectedCategory = ''; reset = true; }
     if (!trainer && (reset || datePicker.min !== today())) updateDateControls();
     if (reset) {
       days = [];
       lastRender = null;
-      rows.replaceChildren();
-      status.textContent = t('Loading classes…', '正在载入课表…');
+      if (rows.dataset.day !== date || selectedInstructor || selectedCategory) rows.replaceChildren();
+      updateSelectionLinks();
+      status.textContent = rows.childElementCount ? (rows.dataset.stale ? staleMessage : '') : t('Loading classes…', '正在载入课表…');
+      instructor.disabled = category.disabled = true;
     }
     const timeout = setTimeout(() => request.abort(), 12000);
     const dates = trainer ? Array.from({ length: 7 }, (_, i) => shift(today(), i)) : [date];
     const results = await Promise.allSettled(dates.map(day => loadDay(day, request.signal)));
     clearTimeout(timeout);
     if (controller !== request) return;
-    days = results.filter(r => r.status === 'fulfilled').map(r => r.value);
-    failures = dates.length - days.length;
+    days = [];
+    failures = 0;
+    for (const [index, result] of results.entries()) {
+      const day = dates[index];
+      if (result.status === 'fulfilled') {
+        lastGood.set(day, result.value);
+        days.push(result.value);
+      } else {
+        failures++;
+        if (lastGood.has(day)) days.push({ ...lastGood.get(day), stale: true });
+      }
+    }
+    // Keep only days in the current view. An unavailable new date must never show another day's rows.
+    for (const day of lastGood.keys()) if (!dates.includes(day)) lastGood.delete(day);
+    if (failures && !days.length) {
+      lastRender = null;
+      const hasSnapshot = rows.dataset.day === date && rows.childElementCount > 0;
+      if (hasSnapshot) {
+        for (const action of rows.querySelectorAll('.live-list__action')) action.replaceChildren();
+      } else rows.replaceChildren();
+      status.textContent = hasSnapshot ? staleMessage : unavailable;
+      return;
+    }
     const state = JSON.stringify([days, failures]);
     if (state === lastRender) return;
     lastRender = state;
     if (!trainer) {
       const sessions = days[0]?.sessions || [];
-      options(instructor, sessions.flatMap(s => s.teachers.map(p => [p.id, p.name])), t('All instructors', '全部导师'));
-      options(category, sessions.filter(s => s.category).map(s => [s.category, s.category]), t('All class types', '全部类别'));
+      options(instructor, sessions.flatMap(s => s.teachers.map(p => [p.id, p.name])), t('All instructors', '全部导师'), selectedInstructor);
+      options(category, sessions.filter(s => s.category).map(s => [s.category, s.category]), t('All class types', '全部类别'), selectedCategory);
+      selectedInstructor = instructor.value;
+      selectedCategory = category.value;
+      instructor.disabled = category.disabled = false;
+      rows.dataset.day = date;
+      if (failures) rows.dataset.stale = 'true';
+      else delete rows.dataset.stale;
+      updateSelectionLinks();
     }
     render();
   }

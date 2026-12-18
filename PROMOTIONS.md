@@ -1,10 +1,6 @@
 # Managing Healthtinity promotions
 
-Open the new Healthtinity installation through Hostinger **WP Admin**, then choose
-**Promotions** in the left menu. This controls both the Hostinger staging design and the GitHub Pages preview.
-The existing production domain has not been changed.
-
-Hostinger preview: https://welcome-lightsteelblue-mosquito-41.hostingersite.com/staging/?promo=1
+Open **Promotions** in the studio’s [WordPress dashboard](https://healthtinity.com/wp-admin/). Preview the current offer on the [live homepage](https://healthtinity.com/?promo=1).
 
 The `promo=1` review link opens eligible pop-ups immediately, even if previously
 dismissed. Normal visits retain the configured delay and frequency. It never
@@ -37,7 +33,7 @@ and homepage article links remain; the What's new navigation item is removed.
 for the page area, and a separate switch for pop-ups. Each promotion also has its
 own enable and placement switches.
 
-Pop-ups currently appear after **8 seconds**, at most once every **24 hours** in
+Pop-ups currently appear **2 seconds after the promotion feed loads**, at most once every **24 hours** in
 that browser. Both values are adjustable. Closing uses the close button, Escape,
 or the backdrop. The site defers a pop-up while a visitor is editing a form or
 using the mobile menu. If browser storage is blocked, frequency can only be

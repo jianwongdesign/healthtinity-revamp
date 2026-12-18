@@ -1,3 +1,97 @@
+/* Lower the studio wall in the frame while the introduction stays in place. */
+.hero .hero__bg { object-position: center top; }
+.hero::before {
+  background: linear-gradient(to bottom,
+    rgba(252, 246, 236, .28),
+    rgba(252, 246, 236, .48) 32%,
+    rgba(252, 246, 236, .74) 58%,
+    rgba(252, 246, 236, .82));
+}
+
+/* Reserve the upper wall for the sign, including when the photo scales by height. */
+@media (max-width: 959px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(13.7vw, 1fr) 3fr;
+  }
+  .hero > picture { grid-area: 1 / 1 / 3 / 2; }
+  .hero .hero__panel { grid-area: 2 / 1; padding-top: 20px; gap: clamp(36px, 5svh, 56px); }
+  /* The upper track is one third of the panel. Keep the intro 40px from the top. */
+  .hero .hero__copy { position: relative; top: calc(20px - (100% + 46px) / 3); }
+}
+@media (max-width: 640px) {
+  .hero { grid-template-rows: minmax(31.5vw, 1fr) 3fr; }
+}
+
+/* The booking and app buttons share the first row on phones. */
+.hero .actions { align-items: stretch; }
+.hero .hero__download { flex-direction: column; gap: 2px; line-height: 1.15; }
+.hero__download [data-offer-store]:not([hidden]) { display: inline-flex; gap: 4px; align-items: center; font-size: .8rem; font-weight: 500; }
+.hero__download svg { width: 14px; height: 14px; fill: currentColor; stroke: none; }
+.hero__download:hover svg { transform: none; }
+.hero .reel:focus-within .reel__track { animation: none; }
+.marquee__track { flex: none; gap: 0; }
+.marquee__group { display: flex; flex: none; align-items: center; justify-content: space-around; gap: 26px; min-width: 100vw; padding-inline: 13px; }
+@media (max-width: 600px) {
+  .hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; width: min(100%, 22rem); }
+  .hero .btn { padding: 10px 8px; min-height: 44px; gap: 6px; font-size: 1rem; }
+  .hero .hero__download { gap: 2px; font-size: .9375rem; }
+  .hero .actions .arrow-link { grid-column: 1 / -1; justify-self: center; min-height: 44px; }
+}
+
+@media (max-width: 359px) {
+  .hero .btn { padding-inline: 5px; }
+}
+
+/* Keep the photos wide enough for their captions throughout the desktop loop. */
+@media (min-width: 960px) {
+  .hero .hero__panel {
+    height: auto;
+    min-height: calc(100svh - var(--top-h) - var(--strip-h));
+    justify-content: center;
+    gap: clamp(16px, 3svh, 32px);
+  }
+  .hero .reel {
+    display: block;
+    flex: none;
+    margin: 0;
+    padding: 6px 0 10px;
+  }
+  .hero .reel__track {
+    --reel-gap: clamp(16px, 2vw, 32px);
+    gap: var(--reel-gap);
+    height: auto;
+    min-height: clamp(136px, 22svh, 225px);
+    padding-right: var(--reel-gap);
+  }
+  .hero .reel .reel__card {
+    width: max(13rem, min(18vw, 17rem), 12.5vw);
+    min-width: 0;
+    height: clamp(136px, 22svh, 225px);
+    aspect-ratio: auto;
+    rotate: none;
+    translate: none;
+  }
+  .hero .reel__card img[src*="/hero-coach.jpg"] { object-view-box: none; object-position: center 23%; }
+  .hero .reel .reel__name { left: 8px; bottom: 8px; max-width: calc(100% - 16px); rotate: none; }
+}
+@media (min-width: 960px) and (max-height: 1120px) {
+  .hero .reel .reel__card { height: clamp(136px, 18.5svh, 200px); }
+}
+@media (min-width: 960px) and (max-height: 740px) {
+  .hero .hero__panel { padding-block: 12px 8px; gap: 10px; }
+  .hero .hero__copy h1 { max-width: 100%; margin-block: 8px 6px; }
+  .hero .hero__lead { max-width: 72ch; }
+  .hero .actions { margin-top: 10px; }
+}
+@media (min-width: 960px) and (prefers-reduced-motion: reduce) {
+  .hero .reel__track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(calc(100% - 64px), 64rem); margin-inline: auto; padding: 0; }
+  .hero .reel .reel__card { width: 100%; }
+  .hero .reel__card[aria-hidden="true"] { display: none; }
+  .hero .reel { -webkit-mask-image: none; mask-image: none; }
+}
+
 /* The homepage schedule and starter offer sit together before the team section. */
 .group-schedule:has(+ .starter-pack) { padding-bottom: 0; }
 .starter-pack { padding-block: 12px clamp(28px, 4vw, 52px); }

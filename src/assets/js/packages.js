@@ -14,6 +14,9 @@
   const frame = catalogue.querySelector('[data-pack-frame]');
   const currency = new Intl.NumberFormat(zh ? 'zh-SG' : 'en-SG', { maximumFractionDigits: 2 });
   const campaign = new URLSearchParams(location.search);
+  const copy = catalogue.dataset.terms
+    ? fetch(catalogue.dataset.terms, { signal: AbortSignal.timeout(4000) }).then(response => response.ok ? response.json() : {}).catch(() => ({}))
+    : {};
   let previous = '';
   let loading = false;
 
@@ -24,7 +27,15 @@
     return node;
   }
 
-  function renderPack(pack, group) {
+  async function reviewedCopy(pack) {
+    const entry = (await copy)[pack.packageId];
+    if (!entry || !pack.description || !window.crypto?.subtle) return null;
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pack.description));
+    const hash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    return hash === entry.sourceHash ? entry : null;
+  }
+
+  async function renderPack(pack, group) {
     const price = pack.packagePricing?.price;
     if (!pack.packageId || !pack.packageName || !pack.currency || !Number.isFinite(price)) {
       throw new Error('Use the hosted catalogue for this price format');
@@ -49,6 +60,15 @@
     if (pack.isShareable) facts.push(t('Shareable', '可共享'));
     if (facts.length) card.append(element('p', facts.join(' · ')));
 
+    const reviewed = await reviewedCopy(pack);
+    if (reviewed?.note) {
+      const note = element('p', reviewed.note[zh ? 'zh' : 'en'], 'pack-list__notice');
+      const contact = element('a', t('Ask the studio', '咨询工作室'));
+      contact.href = '../contact-us/#enquiry';
+      note.append(' ', contact);
+      card.append(note);
+    }
+
     const actions = element('div', '', 'pack-list__actions');
     if (pack.description) {
       const template = element('template');
@@ -58,7 +78,9 @@
       const terms = template.content.textContent.replace(/\u00a0/g, ' ').replace(/\n\s*\n/g, '\n\n').trim();
       if (terms) {
         const details = element('details');
-        details.append(element('summary', t('Pack details', '配套详情')), element('div', terms, 'pack-list__terms'));
+        const studioTerms = reviewed?.[zh ? 'zh' : 'en'];
+        const summary = zh && !studioTerms ? '配套详情（Rezerv 原文）' : t('Pack details', '配套详情');
+        details.append(element('summary', summary), element('div', studioTerms || terms, 'pack-list__terms'));
         actions.append(details);
       }
     }
@@ -97,7 +119,8 @@
         const name = group.packageCategoryName;
         const label = zh ? name.replace(/^Starter Pack$/i, '入门配套').replace(/^(\d{4}) Year End Holiday Promotion$/i, '$1 年终优惠') : name;
         options.push(new Option(label, group.packageCategoryId));
-        for (const pack of packs) cards.append(renderPack(pack, group.packageCategoryId));
+        const groupCards = await Promise.all(packs.map(pack => renderPack(pack, group.packageCategoryId)));
+        cards.append(...groupCards);
       }
       const selected = select.value;
       select.replaceChildren(...options);
@@ -119,7 +142,7 @@
       loading = false;
     }
   }
-  status.textContent = t('Loading class packs…', '正在加载课程配套…');
+  if (!list.childElementCount) status.textContent = t('Loading class packs…', '正在加载课程配套…');
   refresh();
   document.addEventListener('visibilitychange', refresh);
   setInterval(refresh, 60000);

@@ -1,6 +1,6 @@
-# Academy content and enquiries
+# Certification courses and enquiries
 
-Updated 1 December 2026. Page source: `src/academy.mjs` (English and Chinese).
+Updated 17 December 2026. Public pages are `/certification/` and `/zh/certification/`. The former Academy URLs redirect permanently. Page source: `src/academy.mjs` (English and Chinese).
 This remains a static site page, not a WordPress admin content editor.
 
 ## Source and content decisions
@@ -24,18 +24,16 @@ The original intakes were in 2023. Do not reinstate their dates, remaining seats
 early-bird offers, deposits, instalments or inclusions without client confirmation.
 The old address (230A) is not used; the current site's 246J address is retained.
 
-The teacher-training cards label these historical fees and durations:
+The cards show the studio’s current fees and identify durations as those of previous intakes.
 
-| Course | Previously listed fee | Listed duration |
+| Course | Current fee | Previous intake duration |
 | --- | --- | --- |
-| 200-hour Hatha & Vinyasa | S$3,250 | 10 weeks |
-| 300-hour Multi-style | S$5,400 | 13 weeks |
+| 200-hour Hatha & Vinyasa | S$3,800 | 10 weeks |
+| 300-hour Multi-style | S$6,000 | 13 weeks |
 
-The 300-hour S$5,400 was itself a 2023 early-bird rate on the detailed source;
-it is retained only as a clearly historical listing value, not an active offer.
 The old 200-hour World Yoga Alliance (India) recognition and certificate claims
 need current confirmation. No present accreditation claim is published.
-The client replaced both Reiki workshops with a 50-hour Yoga Rehab Therapy Level 1 foundation course on 1 December 2026. Its fee and next intake are available by enquiry. Continuing Education & Workshops links to the enquiry form.
+Intergrative Movement Therapy – Level 1 (整合运动疗法（一级）) lists its 50 hours in Course Information. Its learning outcomes include fundamentals of sports massage and its audience includes caregivers. Enquire about its fee and next intake. Continuing Education & Workshops links to the enquiry form.
 
 ## Enquiry form
 

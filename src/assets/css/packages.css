@@ -39,3 +39,6 @@
   .pack-catalogue__head { display: grid; }
   .pack-catalogue select { flex: 1; }
 }
+
+.pack-list .pack-list__notice { padding:10px 14px; border-inline-start:3px solid #ddaa44; background:#fff7e1; color:var(--navy); }
+.pack-list__notice a { font-weight:600; text-decoration:underline; }

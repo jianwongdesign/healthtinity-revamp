@@ -226,7 +226,9 @@
           // Revalidate the dates after the delay using elapsed server time.
           const valid = popups.filter(p => !p.endsAt || p.endsAt > data.serverTime + delay);
           const booking = document.querySelector('[data-rezerv-booking]');
-          const box = booking?.getBoundingClientRect();
+          // On schedule pages, protect the timetable itself when it is in view.
+          const bookingArea = booking?.querySelector('[data-live-list]') || booking;
+          const box = bookingArea?.getBoundingClientRect();
           if (box?.height && box.top < innerHeight && box.bottom > 0) return;
           openPopup(valid); if (dialog) dialog.dataset.items = JSON.stringify(popups);
         }, delay * 1000);

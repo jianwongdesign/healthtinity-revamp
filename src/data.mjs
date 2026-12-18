@@ -99,7 +99,7 @@ export const packages = [
     rezervId: 'ee5bdc43-20fd-481e-9746-062c16569b11',
     price: 990,
     credits: '45 class credits',
-    validity: 'Valid for 8 months from date of first booking',
+    validity: '8 months from first booking, plus a 2-month complimentary extension',
     perks: ['10 bonus classes', 'Shareable'],
     featured: true,
     badge: 'Most popular',
@@ -211,7 +211,7 @@ export const team = [
     bio: [
       'With over a decade of experience in movement rehabilitation and holistic health, Kai is the Master Therapist and Lead Coach at Healthtinity. As a Doctor of Osteopathy, he combines evidence-informed osteopathic principles with Yoga Therapy, Pilates, functional movement, and manual therapy to help clients restore movement, reduce pain, and optimise physical performance.',
       'Kai specialises in treating chronic neck and back pain, scoliosis, sciatica, sports injuries, postural dysfunction, joint mobility restrictions, and post-surgical rehabilitation. His approach focuses on identifying the root cause rather than simply managing symptoms, creating personalised treatment plans that empower clients to move with confidence and live pain-free.',
-      "As the pioneer behind Healthtinity's signature Yoga Rehab Therapy methodology, Kai has helped thousands of individuals—from office professionals and athletes to seniors and stroke survivors—regain strength, mobility, and quality of life. His sessions seamlessly blend clinical expertise with compassionate coaching, making rehabilitation both effective and sustainable.",
+      "As the pioneer behind Healthtinity's signature Intergrative Movement Therapy methodology, Kai has helped thousands of individuals—from office professionals and athletes to seniors and stroke survivors—regain strength, mobility, and quality of life. His sessions seamlessly blend clinical expertise with compassionate coaching, making rehabilitation both effective and sustainable.",
       "Whether you're recovering from an injury, managing chronic pain, or striving to perform at your best, Kai is dedicated to helping you unlock your body's full potential.",
     ],
   },
@@ -300,13 +300,13 @@ export const team = [
     slug: 'ben-ting',
     name: 'Ben Ting',
     rezervTrainerId: 'e97564e8-900a-41f5-8e24-a6bf21265dad',
-    role: 'Yoga Instructor · YTT Assistant Trainer',
+    role: 'Yoga Instructor',
     skills: 'Yoga',
     photo: 'ben-ting.jpg',
     bio: [
       'Ben is a passionate Yoga Instructor dedicated to helping students build strength, mobility, and confidence through mindful movement. Known for his energetic yet approachable teaching style, he creates an encouraging environment where students of all levels can challenge themselves safely while enjoying their practice.',
       "His classes focus on proper alignment, flexibility, balance, functional strength, and breath awareness, helping students develop a strong foundation while improving overall movement quality and physical well-being. Whether you're new to yoga or looking to deepen your practice, Ben provides clear guidance and personalised modifications to support your progress.",
-      "In addition to leading group classes, Ben also offers personalised 1-to-1 private yoga sessions tailored to individual goals, including improving flexibility, building strength, enhancing mobility, and refining yoga techniques. As an Assistant Trainer in Healthtinity's Yoga Teacher Training (YTT) Programme, he also mentors aspiring yoga teachers, sharing his knowledge, practical experience, and passion for teaching. Ben believes that yoga is a lifelong journey of growth, and he is committed to helping every student move with confidence and purpose.",
+      "In addition to leading group classes, Ben also offers personalised 1-to-1 private yoga sessions tailored to individual goals, including improving flexibility, building strength, enhancing mobility, and refining yoga techniques. Ben believes that yoga is a lifelong journey of growth, and he is committed to helping every student move with confidence and purpose.",
     ],
   },
   {
@@ -369,6 +369,7 @@ export const categories = [
 export const posts = [
   {
     slug: 'yoga-pilates-in-singapore-without-the-big-package-commitment',
+    listed: false,
     legacy: 'yoga-%26-pilates-in-singapore-without-the-big-package-commitment',
     title: 'Yoga & Pilates in Singapore Without the Big Package Commitment',
     excerpt: 'No class package? No problem. A more flexible way to enjoy Yoga & Pilates in Singapore with HT Wallet Top Up & Flow.',
@@ -446,7 +447,7 @@ export const faqs = [
   ['How do I book a class?', 'Open Group Classes, choose a session by time and instructor, then tap Book Now. Bookings open seven days in advance and close one hour before the class begins. Your place is secured only after the booking is shown as confirmed in your account.', 'schedule'],
   ['How early should I arrive?', 'Please arrive at least 10 minutes before the class begins so that you have enough time to check in and prepare. Late entry may be refused for safety reasons and to avoid disrupting the class. A refused late entry will be treated as a late cancellation or no-show.'],
   ["What is Healthtinity's cancellation policy?", 'Cancel in the HT Life app at least 10 hours before classes that start before 10am, or at least 5 hours before classes that start at 10am or later. Cancellations after the applicable deadline count as late. Check the app for the latest cancellation policy.', 'download'],
-  ['I am a beginner. Which class should I choose?', 'Beginners are welcome at Healthtinity. Please check the class description and choose a class appropriate for your current experience and fitness level. If you are unsure, contact us before booking and our team can help you select a suitable class.'],
+  ['I am a beginner. Which class should I choose?', 'For your first yoga class, try Yoga Foundation to learn the basic poses and breathing, or Gentle Flow for a slower moving practice. For Pilates, choose Mat Pilates Foundation to start with alignment and core control. If you are unsure, contact us before booking and our team can help you select a suitable class.'],
   ['Do I need to bring my own equipment?', 'Healthtinity provides the standard equipment needed for its regular classes unless the class description states otherwise. Please wear suitable exercise clothing and bring a towel and water bottle. Customers may bring their own mat if they prefer.'],
   ['Is there a minimum age?', 'Participants must be at least 16 years old to attend group classes. Participants under 18 must have permission from a parent or legal guardian before purchasing or attending any class.'],
   ['What happens if a class is cancelled by the studio?', 'A minimum of three participants is generally needed for a group class to proceed. Where Healthtinity cancels a class before it begins, the class credit used for that booking will ordinarily be returned to your account.'],

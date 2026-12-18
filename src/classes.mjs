@@ -62,7 +62,7 @@ ${c.category === 'private' ? `
         <div data-class-expect-section hidden><h3>${t('What to expect', '课程体验')}</h3><p data-class-expect></p></div>
       </div>
       <div class="class-types" data-class-types data-class-enquiry="${esc(enquiry)}">
-        ${c.types.map(type => `<details class="class-type"><summary>${esc(isZh() ? type.name_zh || type.name : type.name)}</summary><div class="class-type__body"><p>${esc((isZh() ? type.description_zh || type.description : type.description) || t('Contact our team for details about this class and help choosing a session.', '欢迎联系我们，了解课程详情并选择合适的课程。'))}</p></div></details>`).join('')}
+        <!--class-entries-->${c.types.map(type => `<details class="class-type"><summary>${esc(isZh() ? type.name_zh || type.name : type.name)}</summary><div class="class-type__body"><p>${esc((isZh() ? type.description_zh || type.description : type.description) || t('Contact our team for details about this class and help choosing a session.', '欢迎联系我们，了解课程详情并选择合适的课程。'))}</p></div></details>`).join('')}<!--/class-entries-->
       </div>
     </div>
   </section>

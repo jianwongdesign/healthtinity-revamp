@@ -1,0 +1,38 @@
+{
+  "73e8fb9f-616b-4cce-abce-20df26f4a500": {
+    "name": "5 Class Pack",
+    "sourceHash": "a69d01b1e7e8011e9ada753112cff9d6912cbf45cbb0557fb816aa9da146bdc1",
+    "zh": "优惠截至 2026 年 12 月 31 日。新会员首次购买可享 S$60 优惠。\n自购买日起 30 天内有效，不可延期。仅限购买者本人使用，不可共享。\n如需无限次上课，可选每周 S$69 的无限次会员方案，每次购买两周。"
+  },
+  "0e404559-05cb-4359-95c7-5c7a35f8688c": {
+    "name": "8 Class Pack",
+    "sourceHash": "5bfb73e1699ba54c38303facfc7d115ede71460b6c46dd382b69ccd6800fe218",
+    "zh": "自购买日起 40 天内有效，仅限本人使用，不可共享。\n不提供免费延期。每份配套可在到期前申请一次付费延期，每周 S$18，最长一个月。\n请通过 HT Life 应用预约和取消。预约从上课前 7 天开放，至上课前 1 小时截止。\n上午 10 点前开始的课程须提前至少 10 小时取消，其余课程须提前至少 5 小时取消。逾时取消或缺席扣 1 个课时。\n名额视余位而定，课程须达到最低人数才会开班。参加者须年满 16 岁。此配套不适用于产前或产后学员。近期出院者须先获医生许可。"
+  },
+  "b75d74f0-ea25-419d-8ca2-93ab9e88efe6": {
+    "name": "15 Class Pack",
+    "sourceHash": "31d0526596f305f065a0a23b4b7bbd460cc2ec94388b8878115109f07b23287f",
+    "zh": "自购买日起 4 个月内有效，仅限本人使用，不可共享。\n延期每周 S$18，不提供免费延期。\n无论平日或周末，上午 10 点前的头两堂早课均须至少提前 10 小时取消。上午 10 点后开始的课程须至少提前 5 小时取消。逾时取消或缺席，每个垫位扣 1 个课时。\n购买后不可退款或换购其他服务。所有条款均为最终条款，恕不议价。每堂课至少 3 人开班。",
+    "en": "Valid for 4 months from purchase. For individual use only.\nExtensions cost S$18 per week. No complimentary extension is included.\nOn weekdays and weekends, cancel at least 10 hours before either of the first two morning classes (before 10am). For classes starting after 10am, cancel at least 5 hours before class. A late cancellation or no-show costs one credit per mat.\nPurchases are non-refundable and cannot be exchanged for other services. All terms are final and non-negotiable. A minimum of three participants is required for a class to run."
+  },
+  "3b80d0b2-3fcd-4732-a1cb-990d5d02ba66": {
+    "name": "20 + 6 Class Pack",
+    "sourceHash": "a71568f0b784a4208f2b22f197691a3dc9f76437e1821589dafb5029296a549c",
+    "zh": "有效期为 6 个月，可自购买日起延后 1 个月启用。\n可与 1 位朋友共享，支持多人预约。\n含 1 个月免费延期，其后每周延期费为 S$18。\n配套条款列明须提前至少 5 小时取消。逾时取消或缺席，每个垫位扣 1 个课时。\n不可退款或换购。所有条款均为最终条款，恕不议价。",
+    "note": {
+      "en": "Booking a class before 10am? This pack lists a 5-hour cancellation deadline. The studio FAQ lists 10 hours for early classes. Confirm the deadline with the studio.",
+      "zh": "预约上午 10 点前的课程？这份配套列明须提前 5 小时取消，工作室的常见问题则列明早课须提前 10 小时取消。请向工作室确认。"
+    }
+  },
+  "ee5bdc43-20fd-481e-9746-062c16569b11": {
+    "name": "35 + 10 Class Pack",
+    "sourceHash": "a2479c86aa04fc9555acb0373380aed279af0cd52071a59039e3edf147180b35",
+    "zh": "自首次预约起 8 个月内有效，最迟须于 2027 年 1 月 1 日启用。\n到期后可额外免费延期 2 个月，含病假及旅行等原因的延期申请。每次须以整月为单位使用。\n可与另外 2 位朋友共享，共享人一经选定便不可更换。每次最多可同时预约 4 人。\n逾时取消或缺席，每个垫位扣 1 个课时，已扣课时不予退还。",
+    "en": "Valid for 8 months from the first booking. The latest start date is 1 January 2027.\nAn additional 2 months of complimentary extension are available after expiry, including for medical leave or travel. Extensions are used in one-month blocks.\nShare with up to two other friends. Once selected, the people sharing the pack cannot be changed. Up to four people may book together.\nLate cancellations and no-shows cost one credit per mat. Deducted credits are not refunded."
+  },
+  "ac738e44-9135-40af-9bb7-0ab07e88957c": {
+    "name": "60+20 Class Pack",
+    "sourceHash": "b6f3dd044b4b118751e08f530689cf3161587c767369d42a834d737f89ec9580",
+    "zh": "有效期为 12 个月，最迟须于 2027 年 1 月 1 日启用。\n到期后可免费延期 3 个月，含病假及旅行等原因的延期申请。每次须以整月为单位使用。\n可与另外 2 位朋友共享，共享人一经选定便不可更换。每次最多可同时预约 4 人。\n逾时取消或缺席，每个垫位扣 1 个课时，已扣课时不予退还。"
+  }
+}

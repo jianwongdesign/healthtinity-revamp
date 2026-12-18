@@ -95,9 +95,10 @@ export function layout({ path = '', title, description, body, active = '', schem
     image: abs(og.image || photoUrl(`og/share-${t('en', 'zh')}.jpg`)),
     width: og.width || 1200,
     height: og.height || 630,
-    alt: og.alt || t('Healthtinity: coaches who know your name. Yoga, Mat Pilates and Yoga Rehab Therapy at Upper Thomson, Singapore.', 'Healthtinity：用心指导，陪您一起进步。新加坡 Upper Thomson 的瑜伽、垫上普拉提与瑜伽康复疗法。'),
+    alt: og.alt || t('Healthtinity: coaches who know your name. Yoga, Mat Pilates and Intergrative Movement Therapy at Upper Thomson, Singapore.', 'Healthtinity：用心指导，陪您一起进步。新加坡 Upper Thomson 的瑜伽、垫上普拉提与整合运动疗法。'),
     type: og.type || 'website',
   };
+  const fontStyles = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap';
   const langSwitch = (cls = '') => `<div class="lang${cls}" role="group" aria-label="Language / 语言">
         <a href="${enHref || './'}" lang="en" hreflang="en"${isZh() ? '' : ' aria-current="true"'}>EN</a>
         <a href="${zhHref || './'}" lang="zh-Hans" hreflang="zh-Hans"${isZh() ? ' aria-current="true"' : ''}>中文</a>
@@ -134,9 +135,11 @@ export function layout({ path = '', title, description, body, active = '', schem
   <link rel="alternate" hreflang="en" href="${enUrl}">
   <link rel="alternate" hreflang="zh-Hans" href="${zhUrl}">
   <link rel="alternate" hreflang="x-default" href="${enUrl}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+${active === 'home' ? `  <link rel="preload" as="image" type="image/webp" media="(max-width: 640px)" fetchpriority="high" href="${A}${photoUrl('hero-studio-mobile.webp')}">
+` : ''}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="${fontStyles}" rel="stylesheet"${active === 'home' ? ` media="print" onload="this.media='all'">
+  <noscript><link href="${fontStyles}" rel="stylesheet"></noscript>` : '>'}
   <link rel="stylesheet" href="${A}assets/css/styles.css?v=${ver.css}">${active === 'home' ? `
   <link rel="stylesheet" href="${A}assets/css/starter-pack.css?v=${assetVersion('css/starter-pack.css')}">` : ''}${path === 'package/' ? `
   <link rel="stylesheet" href="${A}assets/css/packages.css?v=${assetVersion('css/packages.css')}">` : ''}
@@ -182,7 +185,7 @@ ${body.includes('data-live-list') ? `  <link rel="stylesheet" href="${A}assets/c
         </div>
         <a href="${r}timetable/"${a('timetable')}>${t('Schedule', '课表')}</a>
         <a href="${r}contact-us/"${a('contact')}>${t('Contact Us', '联系我们')}</a>
-        <a href="${r}academy/"${a('academy')}>${t('Training &amp; Education', '培训与进修')}</a>
+        <a href="${r}certification/"${a('certification')}>${t('Certification', '认证课程')}</a>
       </nav>
       <div class="nav__cta">
         ${langSwitch()}
@@ -205,7 +208,7 @@ ${body.includes('data-live-list') ? `  <link rel="stylesheet" href="${A}assets/c
       <a href="${r}membership/">${t('Memberships', '会员')}</a>
       <a href="${r}corporate-wellness/">${t('Corporate Wellness', '企业健康活动')}</a>
       <a href="${r}contact-us/">${t('Contact us', '联系我们')}</a>
-      <a href="${r}academy/"${a('academy')}>${t('Training &amp; Education', '培训与进修')}</a>
+      <a href="${r}certification/"${a('certification')}>${t('Certification', '认证课程')}</a>
       <a href="${r}faqs/">${t('FAQ', '常见问题')}</a>
       <a class="btn btn--primary" href="${site.links.schedule}">${t('Book a class', '预约课程')}</a>
     </div>
@@ -236,7 +239,7 @@ ${ctaBand(r)}
         <a href="${r}about-us/">${t('About Us', '关于我们')}</a>
         <a href="${r}team/">${t('Our team', '我们的团队')}</a>
         <a href="${r}contact-us/">${t('Contact us', '联系我们')}</a>
-        <a href="${r}academy/">${t('Training &amp; Education', '培训与进修')}</a>
+        <a href="${r}certification/">${t('Certification', '认证课程')}</a>
         <a href="${r}faqs/">${t('FAQ', '常见问题')}</a>
       </div>
       <div>

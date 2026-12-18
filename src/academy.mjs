@@ -1,14 +1,13 @@
 import { pageHero, icon, esc, contactFormActions, mobileCarouselControls } from './layout.mjs';
-import { t, ar } from './i18n.mjs';
-import { site } from './data.mjs';
+import { t, ar, isZh } from './i18n.mjs';
+import { site, SITE_URL } from './data.mjs';
 
 // Source: https://ask2929.wixsite.com/my-site-3/courses and its four detail pages.
-// Retrieved 21 Nov 2026. Original intakes were in 2023; fees/durations below are
-// historical reference values, not a current offer. See ACADEMY.md before updates.
+// Course outlines and durations refer to past intakes. The studio supplied the current fees.
 const courses = () => [
   {
     id: 'yoga-200', title: t('200-hour Yoga Teacher Training', '200 小时瑜伽导师培训'),
-    style: t('Hatha & Vinyasa', '哈他瑜伽与流瑜伽'), fee: '3,250', duration: t('10 weeks', '10 周'), image: 'graduation-200-hour.webp',
+    style: t('Hatha & Vinyasa', '哈他瑜伽与流瑜伽'), fee: '3,800', duration: t('10 weeks', '10 周'), image: 'graduation-200-hour.webp',
     alt: t('Graduates holding their yoga teacher certificates in a group photo', '学员们手持瑜伽导师证书合影'),
     caption: t('200-hour graduation', '200 小时培训毕业合影'),
     intro: t('Build a foundation for teaching Hatha and Vinyasa yoga, with guided practice, alignment, anatomy and lesson planning.', '从哈他瑜伽与流瑜伽开始，学习体式练习、身体顺位、解剖知识与课程编排，为瑜伽教学打好基础。'),
@@ -22,7 +21,7 @@ const courses = () => [
   },
   {
     id: 'yoga-300', title: t('300-hour Yoga Teacher Training', '300 小时瑜伽导师培训'),
-    style: t('Multi-style', '多风格进阶培训'), fee: '5,400', duration: t('13 weeks', '13 周'), image: 'teacher-training-practice.webp',
+    style: t('Multi-style', '多风格进阶培训'), fee: '6,000', duration: t('13 weeks', '13 周'), image: 'teacher-training-practice.webp',
     alt: t('Yoga trainees practise balances and a split together outdoors', '瑜伽学员在户外一起练习平衡体式和劈叉'),
     caption: t('Outdoor yoga practice', '户外瑜伽练习'),
     intro: t('For yoga instructors and experienced practitioners who want to deepen their practice and teaching. Explore multiple styles, functional anatomy, sequencing and classroom leadership.', '适合希望深化练习与教学的瑜伽导师及有经验的练习者。内容涵盖多种瑜伽风格、功能解剖学、课程编排与课堂带领技巧。'),
@@ -39,7 +38,7 @@ const courses = () => [
 export function academyPage() {
   const r = '../';
   const yoga = courses();
-  const rehab = { id: 'yoga-rehab-level-1', title: t('50-Hour Yoga Rehab Therapy – Level 1', '50 小时瑜伽康复训练（一级）') };
+  const rehab = { id: 'intergrative-movement-therapy-level-1', title: t('Intergrative Movement Therapy – Level 1', '整合运动疗法（一级）') };
   const learningOutcomes = [
     t('Applied anatomy and biomechanics', '应用解剖学与生物力学'),
     t('Understanding posture and movement patterns', '理解姿势与动作模式'),
@@ -49,6 +48,7 @@ export function academyPage() {
     t('Yoga modifications and therapeutic applications', '瑜伽体式调整及其在康复练习中的应用'),
     t('Mobility, stability and muscular activation', '活动度、稳定性与肌肉激活'),
     t('Safe hands-on adjustments and corrections', '安全的手法辅助与动作纠正'),
+    t('Fundamentals of sports massage', '运动按摩基础'),
     t('Designing personalised movement programmes', '设计个性化运动方案'),
     t('Practical case studies and teaching applications', '案例研习与教学应用'),
   ];
@@ -56,6 +56,7 @@ export function academyPage() {
     t('Certified yoga instructors looking to advance their teaching skills', '希望提升教学能力的持证瑜伽导师'),
     t('Pilates instructors and fitness professionals', '普拉提导师与健身专业人士'),
     t('Personal trainers and movement coaches', '私人教练与运动指导员'),
+    t('Caregivers', '照护者'),
     t('Wellness professionals', '健康与身心保健领域的从业者'),
     t('Yoga practitioners interested in deepening their understanding of anatomy and therapeutic movement', '希望深入了解解剖学与康复运动的瑜伽练习者'),
   ];
@@ -69,23 +70,33 @@ export function academyPage() {
   const photos = [
     ['workshop-demonstration.webp', t('Therapy workshop demonstration', '理疗工作坊动作示范'), t('Participants observe a seated movement demonstration on the studio floor', '学员围坐在工作室内观看动作示范')],
     ['workshop-practice.webp', t('Putting theory into practice', '将理论用于练习'), t('Participants practise in pairs around the studio during a therapy workshop', '理疗工作坊学员在工作室内分组练习')],
-    ['academy-graduates.webp', t('Academy graduates', '学院毕业学员'), t('Five graduates pose together at the studio', '五位毕业学员在工作室合影')],
+    ['academy-graduates.webp', t('Graduates at the studio', '毕业学员在工作室合影'), t('Five graduates pose together at the studio', '五位毕业学员在工作室合影')],
   ];
   const enquire = (c, label = t('Enquire about this course', '咨询此课程')) => `<a class="btn btn--primary" href="#academy-enquiry" data-course-enquiry="${esc(c.title)}">${label} ${icon.arrow}</a>`;
-  const facts = c => `<dl class="academy-facts"><div><dt>${t('Previously listed fee', '原公布学费')}</dt><dd>S$${c.fee}</dd></div><div><dt>${t('Listed duration', '原公布课时安排')}</dt><dd>${c.duration}</dd></div></dl>`;
+  const name = t('Certification', '认证课程');
+  const home = SITE_URL + (isZh() ? 'zh/' : '');
+  const pageUrl = home + 'certification/';
+  const facts = c => `<dl class="academy-facts"><div><dt>${t('Course fee', '课程学费')}</dt><dd>S$${c.fee}</dd></div><div><dt>${t('Previous intake duration', '往期课程时长')}</dt><dd>${c.duration}</dd></div></dl>`;
   return {
-    path: 'academy/', active: 'academy', title: t('200 & 300-Hour Yoga Teacher Training in Singapore', '新加坡 200 与 300 小时瑜伽导师培训'),
-    description: t('Explore 200-hour and 300-hour yoga teacher training, the 50-hour Yoga Rehab Therapy Level 1 foundation course, and continuing education at Healthtinity.', '了解 Healthtinity 学院的 200 与 300 小时瑜伽导师培训、50 小时瑜伽康复训练一级基础课程及进修工作坊。'),
+    path: 'certification/', active: 'certification', title: t('Yoga Teacher Certification in Singapore', '新加坡瑜伽导师认证课程'),
+    description: t('Explore 200-hour and 300-hour yoga teacher certification courses in Singapore, Intergrative Movement Therapy Level 1 and workshops at Healthtinity.', '了解 Healthtinity 在新加坡开设的 200 与 300 小时瑜伽导师认证课程、整合运动疗法（一级）及进修工作坊。'),
+    schema: `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t('Home', '首页'), item: home },
+        { '@type': 'ListItem', position: 2, name, item: pageUrl },
+      ],
+    })}</script>`,
     body: `
-${pageHero({ r, title: t('Training &amp; Education', '培训与进修'), lead: t('Explore yoga teacher training, movement education and rehabilitation-based coaching at Healthtinity Academy.', '在 Healthtinity 学院探索瑜伽导师培训、动作教育与康复运动指导。'), crumbs: [[t('Training & Education', '培训与进修')]], extra: `<div class="actions"><a class="btn btn--primary" href="#academy-courses-nav"><span class="desktop-label">${t('Explore the courses', '浏览课程')}</span><span class="mobile-label">${t('View courses', '浏览课程')}</span></a><a class="btn btn--ghost" href="#academy-enquiry"><span class="desktop-label">${t('Ask about the next intake', '咨询下一期开课安排')}</span><span class="mobile-label">${t('Next intake', '咨询开课')}</span></a></div>` })}
-<nav class="container class-nav academy-nav" id="academy-courses-nav" aria-label="${t('Training programmes', '培训课程')}">
+${pageHero({ r, title: name, lead: t('Explore the 200-hour and 300-hour yoga teacher certification courses at Healthtinity. You can also study Intergrative Movement Therapy or join a continuing education workshop.', '了解 Healthtinity 的 200 与 300 小时瑜伽导师认证课程，也可选修整合运动疗法或参加进修工作坊。'), crumbs: [[name]], extra: `<div class="actions"><a class="btn btn--primary" href="#academy-courses-nav"><span class="desktop-label">${t('Explore the courses', '浏览课程')}</span><span class="mobile-label">${t('View courses', '浏览课程')}</span></a><a class="btn btn--ghost" href="#academy-enquiry"><span class="desktop-label">${t('Ask about the next intake', '咨询下一期开课安排')}</span><span class="mobile-label">${t('Next intake', '咨询开课')}</span></a></div>` })}
+<nav class="container class-nav academy-nav" id="academy-courses-nav" aria-label="${t('Certification courses and workshops', '认证课程与工作坊')}">
   <a href="#yoga-200">${yoga[0].title}</a>
   <a href="#${rehab.id}">${rehab.title}</a>
   <a href="#academy-photos">${t('Continuing Education &amp; Workshops', '持续进修与工作坊')}</a>
 </nav>
 <section class="section section--flush" id="teacher-training">
   <div class="container">
-    <div class="section__head"><h2>${t('Yoga teacher training', '瑜伽导师培训')}</h2><p class="lead">${t('Choose a foundation in Hatha and Vinyasa, or build on your experience with multi-style training.', '从哈他与流瑜伽的基础培训开始，或通过多风格课程深化现有的练习与教学经验。')}</p><p class="academy-note">${t('Fees and durations below are from our previous course listings. Contact us to confirm current fees, course arrangements and the next intake.', '以下学费与课时安排来自以往课程资料。最新费用、课程安排及下一期开课日期，请联系我们确认。')}</p></div>
+    <div class="section__head"><h2>${t('Yoga teacher training', '瑜伽导师培训')}</h2><p class="lead">${t('Choose a foundation in Hatha and Vinyasa, or build on your experience with multi-style training.', '从哈他与流瑜伽的基础培训开始，或通过多风格课程深化现有的练习与教学经验。')}</p><p class="academy-note">${t('The durations shown are from previous intakes. Contact us for the next start date and class schedule.', '下方所列时长参考往期课程。下一期的开课日期与上课时间，请向我们查询。')}</p></div>
     <div class="academy-courses mobile-carousel" id="academy-yoga-cards" data-mobile-carousel tabindex="0" role="region" aria-label="${t('Yoga teacher training courses', '瑜伽导师培训课程')}">
     ${yoga.map(c => `<article class="academy-course" id="${c.id}">
       <figure><img class="academy-course__image" src="${ar(r)}assets/img/academy/${c.image}" alt="${esc(c.alt)}" loading="lazy"><figcaption>${esc(c.caption)}</figcaption></figure>
@@ -99,15 +110,13 @@ ${pageHero({ r, title: t('Training &amp; Education', '培训与进修'), lead: t
     <p class="academy-trainer">${t('Yoga training in the original programme is led by Kai.', '原瑜伽培训课程由 Kai 带领。')} <a class="arrow-link" href="${r}team/kai/">${t('Meet Dr Kai', '认识 Dr Kai')} ${icon.arrow}</a></p>
   </div>
 </section>
-<section class="section section--sand" id="${rehab.id}" aria-labelledby="rehab-course-title">
+<section class="section section--sand" id="yoga-rehab-level-1" aria-labelledby="${rehab.id}">
   <div class="container about-story">
     <div>
-      <p class="eyebrow">${t('Foundation · 50-Hour Professional Training Programme', '基础课程 · 50 小时专业培训')}</p>
-      <h2 id="rehab-course-title">${t('Yoga Rehab Therapy – Level 1', '瑜伽康复训练（一级）')}</h2>
+      <h2 id="${rehab.id}">${rehab.title}</h2>
       <p class="lead">${t('Beyond Yoga. Understanding Movement. Restoring Function.', '超越体式，理解动作，恢复功能。')}</p>
       <h3>${t('Course Information', '课程信息')}</h3>
       <dl class="rehab-course-facts">
-        <dt>${t('Programme', '课程')}</dt><dd>${t('Yoga Rehab Therapy – Level 1', '瑜伽康复训练（一级）')}</dd>
         <dt>${t('Duration', '时数')}</dt><dd>${t('50 hours', '50 小时')}</dd>
         <dt>${t('Format', '形式')}</dt><dd>${t('Theory and practical training', '理论学习与实操训练')}</dd>
         <dt>${t('Venue', '地点')}</dt><dd>${t('Healthtinity, Upper Thomson, Singapore', 'Healthtinity，新加坡 Upper Thomson')}</dd>
@@ -116,7 +125,7 @@ ${pageHero({ r, title: t('Training &amp; Education', '培训与进修'), lead: t
     <div>
       <p>${t('Discover a more purposeful approach to yoga through anatomy, functional movement and rehabilitation principles.', '通过解剖学、功能性动作及康复训练原则，学习更有针对性的瑜伽练习方法。')}</p>
       <p>${t('At Healthtinity, we believe that yoga goes beyond flexibility, strength and physical postures. It is also a powerful movement practice that can support physical recovery, improve movement quality and promote long-term well-being.', '在 Healthtinity，我们相信瑜伽的意义不止于柔韧性、力量与体式。作为一种运动练习，瑜伽也能支持身体恢复、改善动作质量，并促进长期身心健康。')}</p>
-      <p>${t('Drawing on our experience in physio-informed yoga rehabilitation since 2019, this course bridges traditional yoga practices with modern movement science, providing participants with practical knowledge and skills to work with individuals of varying physical abilities and movement limitations.', '本课程结合我们自 2019 年以来借鉴物理治疗知识开展瑜伽康复练习的经验，将传统瑜伽与现代运动科学相结合，帮助您根据练习者不同的能力和动作限制调整指导方式。')}</p>
+      <p>${t('Drawing on our experience since 2019 in adapting yoga for rehabilitation, this course bridges traditional yoga practices with modern movement science, providing participants with practical knowledge and skills to work with individuals of varying physical abilities and movement limitations.', '本课程结合我们自 2019 年以来将瑜伽动作融入康复练习的经验，将传统瑜伽与现代运动科学相结合，帮助您根据练习者不同的能力和动作限制调整指导方式。')}</p>
       <div class="rehab-course-outline">
         <details class="academy-outline"><summary>${t('What You Will Learn', '您将学到什么')}</summary>
           <ul>${learningOutcomes.map(item => `<li>${item}</li>`).join('')}</ul>
@@ -150,7 +159,7 @@ ${pageHero({ r, title: t('Training &amp; Education', '培训与进修'), lead: t
     <h2 id="academy-form-title">${t('Course enquiry', '课程咨询')}</h2>
     <div class="form__row"><label>${t('Name', '姓名')}<input name="name" autocomplete="name" required></label><label>${t('Email address', '电邮地址')}<input name="email" type="email" autocomplete="email" required></label></div>
     <label>${t('Mobile number (optional)', '手机号码（选填）')}<input name="mobile" type="tel" autocomplete="tel" placeholder="+65"></label>
-    <label>${t('Course of interest', '感兴趣的课程')}<select name="subject" required><option value="">${t('Select a course', '请选择课程')}</option>${all.map(c=>`<option value="${esc(c.title)}">${c.title}${c.style ? ' — '+c.style : ''}</option>`).join('')}<option>${t('Continuing Education &amp; Workshops', '持续进修与工作坊')}</option><option>${t('Academy — help me choose', '学院课程 — 请帮我选择')}</option></select></label>
+    <label>${t('Course of interest', '感兴趣的课程')}<select name="subject" required><option value="">${t('Select a course', '请选择课程')}</option>${all.map(c=>`<option value="${esc(c.title)}">${c.title}${c.style ? ' — '+c.style : ''}</option>`).join('')}<option>${t('Continuing Education &amp; Workshops', '持续进修与工作坊')}</option><option>${t('Help me choose a certification course', '请帮我选择认证课程')}</option></select></label>
     <label>${t('Your experience & questions', '您的经验与问题')}<textarea name="message" rows="5" required placeholder="${t('Share your practice or teaching experience, and what you would like to know.', '请简单介绍您的练习或教学经验，以及想了解的课程信息。')}"></textarea></label>
     ${contactFormActions()}
     <p class="fineprint">${t('Your enquiry opens in WhatsApp or your email app for you to send.', '填写后，将打开 WhatsApp 或您的电邮应用，由您确认发送。')}</p>

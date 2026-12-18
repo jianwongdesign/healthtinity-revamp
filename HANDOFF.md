@@ -1,5 +1,11 @@
 # Healthtinity website handoff
 
+## Approved homepage layout — 18 December 2026
+
+The English and Chinese homepages use the centered text layout from before the studio photo edits. The badge, headline, introduction and booking controls follow the original responsive positions. The background uses the top-aligned studio photograph and the approved fade over the floor. The visible crop can vary with the height of the text.
+
+The homepage layout is in `src/assets/css/starter-pack.css`. The hero template is in `src/pages.mjs`. The rebuilt production homepages and their homepage stylesheet matched the live origin at this checkpoint.
+
 ## WordPress security plugin — 17 December 2026
 
 Installed and activated AIOS Free 5.5.1 from WordPress.org. Verified its checksums and enabled automatic updates for AIOS. Its security features use the installation defaults. The other active WordPress plugins are Healthtinity Classes, Comments Off and Promotions.
