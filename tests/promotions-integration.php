@@ -24,6 +24,14 @@ try {
     $assert(htp_state(get_post($id)) === 'Draft' && $find($id) === null, 'Draft leaked into public feed');
     wp_update_post(['ID' => $id, 'post_status' => 'publish']);
     $assert($find($id)['banner'] && $find($id)['popup'], 'Active placements missing');
+    $request->set_param('scope', 'private-1-to-1');
+    $assert(!$find($id), 'Shared promotion on the coaching page');
+    htp_save_meta($id, array_merge($base, ['coaching' => '1', 'popup' => '0', 'url_zh' => 'https://example.com/zh/']));
+    $coaching = $find($id, 'zh');
+    $assert($coaching['banner'] && !$coaching['popup'] && $find($id)['url'] === $base['url'], 'Coaching placement or English link incorrect');
+    $assert($coaching['url'] === 'https://example.com/zh/' && base64_decode($coaching['urlEncoded']) === $coaching['url'], 'Chinese booking link incorrect');
+    $request->set_param('scope', '');
+    $assert(!$find($id), 'Coaching promotion leaked into the shared feed');
     $now = time(); $fmt = function ($ts) { return wp_date('Y-m-d\TH:i', $ts, new DateTimeZone('Asia/Singapore')); };
     htp_save_meta($id, array_merge($base, ['start' => $fmt($now + 3600)]));
     $assert(htp_state(get_post($id)) === 'Scheduled' && !$find($id), 'Future promotion exposed');

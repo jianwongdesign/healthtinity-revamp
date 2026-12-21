@@ -47,19 +47,24 @@ export const pageHero = ({ eyebrow, title, lead, crumbs = [], r, extra = '' }) =
 </section>`;
 
 /** Closing call-to-action band */
-export const ctaBand = (r) => {
-  // Standalone exports use the same dated campaign as the WordPress seed.
+export const ctaBand = (r, coaching = false) => {
+  const api = coaching && promotionsApi
+    ? promotionsApi + (promotionsApi.includes('?') ? '&' : '?') + 'scope=private-1-to-1'
+    : promotionsApi;
+  // Standalone exports use the matching WordPress campaign.
   let fallback = '';
   if (!promotionsApi) {
-    const data = JSON.parse(readFileSync(new URL('../wordpress/healthtinity-promotions/december-2026.json', import.meta.url)));
+    const campaign = coaching ? 'private-1-to-1' : 'december-2026';
+    const data = JSON.parse(readFileSync(new URL(`../wordpress/healthtinity-promotions/${campaign}.json`, import.meta.url)));
     const local = key => t(data[key], data[key + '_zh'] || data[key]);
     const offer = Object.fromEntries(['title', 'badge', 'announcement', 'summary', 'offer', 'saving', 'terms', 'button'].map(key => [key, local(key)]));
-    Object.assign(offer, { id: 'december-2026', banner: true, url: data.url, usualPrice: data.usual_price,
+    Object.assign(offer, { id: campaign, banner: true, url: local('url'), usualPrice: data.usual_price,
       secondaryButton: local('secondary_button'), secondaryUrl: data.secondary_url,
-      startsAt: Date.parse(data.start + '+08:00') / 1000, endsAt: Date.parse(data.end + '+08:00') / 1000 });
+      startsAt: data.start ? Date.parse(data.start + '+08:00') / 1000 : 0,
+      endsAt: data.end ? Date.parse(data.end + '+08:00') / 1000 : null });
     fallback = ` data-static-offer="${esc(JSON.stringify(offer))}"`;
   }
-  return `<section id="studio-offers" class="promotions" data-promotions-api="${esc(promotionsApi)}"${fallback} data-terms-url="${r}terms/terms-and-conditions/" aria-label="${t('Studio promotions', '工作室优惠')}" hidden></section>`;
+  return `<section id="studio-offers" class="promotions" data-promotions-api="${esc(api)}"${fallback} data-terms-url="${r}terms/terms-and-conditions/" aria-label="${t('Studio promotions', '工作室优惠')}" hidden></section>`;
 };
 
 const appStoreLinks = ({ ios, android }) => `<div class="apps">
@@ -73,6 +78,7 @@ export function classMenuLinks(r, path = '') {
 }
 
 export function layout({ path = '', title, description, body, active = '', schema = '', file, og = {} }) {
+  const coaching = path === 'classes/private-1-to-1/';
   const site = L.site();
   const depth = path.split('/').filter(Boolean).length;
   const r = '../'.repeat(depth);
@@ -142,7 +148,8 @@ ${active === 'home' ? `  <link rel="preload" as="image" type="image/webp" media=
   <noscript><link href="${fontStyles}" rel="stylesheet"></noscript>` : '>'}
   <link rel="stylesheet" href="${A}assets/css/styles.css?v=${ver.css}">${active === 'home' ? `
   <link rel="stylesheet" href="${A}assets/css/starter-pack.css?v=${assetVersion('css/starter-pack.css')}">` : ''}${path === 'package/' ? `
-  <link rel="stylesheet" href="${A}assets/css/packages.css?v=${assetVersion('css/packages.css')}">` : ''}
+  <link rel="stylesheet" href="${A}assets/css/packages.css?v=${assetVersion('css/packages.css')}">` : ''}${coaching ? `
+  <link rel="stylesheet" href="${A}assets/css/coaching-offer.css?v=${assetVersion('css/coaching-offer.css')}">` : ''}
 ${body.includes('data-live-list') ? `  <link rel="stylesheet" href="${A}assets/css/live-schedule.css?v=${assetVersion('css/live-schedule.css')}">
   <script src="${A}assets/js/live-schedule.js?v=${assetVersion('js/live-schedule.js')}" defer></script>` : ''}
   <script>document.documentElement.classList.add('js')</script>${active === 'timetable' ? `
@@ -216,7 +223,7 @@ ${body.includes('data-live-list') ? `  <link rel="stylesheet" href="${A}assets/c
 
   <main id="main">
 ${body}
-${ctaBand(r)}
+${ctaBand(r, coaching)}
   </main>
 
   <footer class="footer">

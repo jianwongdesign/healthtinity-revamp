@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Healthtinity Promotions
  * Description: Scheduled bilingual promotions for the Healthtinity site and pop-up.
- * Version: 1.0.0
+ * Version: 1.1.0
  */
 if (!defined('ABSPATH')) { exit; }
 
@@ -13,7 +13,8 @@ function htp_settings() { return wp_parse_args(get_option('htp_settings', []), h
 function htp_fields() {
     return [
         'enabled' => ['checkbox', 'Enable this promotion'],
-        'banner' => ['checkbox', 'Show in the promotion area on every page'],
+        'coaching' => ['checkbox', 'Private 1:1 pages only (leave off for all other pages)'],
+        'banner' => ['checkbox', 'Show in the page promotion area'],
         'popup' => ['checkbox', 'Show in the pop-up'],
         'start' => ['datetime-local', 'Starts (Singapore time)'],
         'end' => ['datetime-local', 'Ends (Singapore time, exclusive)'],
@@ -23,11 +24,11 @@ function htp_fields() {
         'announcement' => ['text', 'Announcement strip'],
         'offer' => ['text', 'Follow-up offer'],
         'usual_price' => ['text', 'Usual price (shown crossed out)'],
-        'saving' => ['text', 'Savings text'],
+        'saving' => ['text', 'Savings or per-session price'],
         'terms' => ['text', 'Promotion conditions'],
         'announcement_zh' => ['text', 'Chinese announcement strip'],
         'offer_zh' => ['text', 'Chinese follow-up offer'],
-        'saving_zh' => ['text', 'Chinese savings text'],
+        'saving_zh' => ['text', 'Chinese savings or per-session price'],
         'terms_zh' => ['text', 'Chinese promotion conditions'],
         'image' => ['image', 'Promotion image'],
         'mobile_image' => ['image', 'Optional portrait / mobile image'],
@@ -42,6 +43,7 @@ function htp_fields() {
         'summary_zh' => ['textarea', 'Chinese description (optional)'],
         'alt_zh' => ['text', 'Chinese image description (optional)'],
         'button_zh' => ['text', 'Chinese primary button label (optional)'],
+        'url_zh' => ['url', 'Chinese primary button URL (optional)'],
         'secondary_button_zh' => ['text', 'Chinese second button label (optional)'],
     ];
 }
@@ -186,6 +188,7 @@ add_action('manage_ht_promotion_posts_custom_column', function ($column, $id) {
     if ($column === 'htp_placements') {
         $places = [];
         foreach (['banner' => 'Page area', 'popup' => 'Pop-up'] as $key => $label) { if (get_post_meta($id, '_htp_' . $key, true) === '1') { $places[] = $label; } }
+        if ($places && get_post_meta($id, '_htp_coaching', true) === '1') { $places[] = 'Private 1:1 only'; }
         echo esc_html(implode(', ', $places) ?: 'None');
     }
     if ($column === 'htp_dates') { echo esc_html((get_post_meta($id, '_htp_start', true) ?: 'Any time') . ' → ' . (get_post_meta($id, '_htp_end', true) ?: 'No end date')); }
@@ -204,9 +207,11 @@ function htp_image($id) {
 }
 function htp_feed($request) {
     $settings = htp_settings(); $now = time(); $items = [];
+    $coaching = $request->get_param('scope') === 'private-1-to-1';
     if ($settings['enabled']) {
         $posts = get_posts(['post_type' => 'ht_promotion', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'ASC']);
         foreach ($posts as $post) {
+            if ($coaching !== (get_post_meta($post->ID, '_htp_coaching', true) === '1')) { continue; }
             if (htp_state($post, $now) !== 'Active') { continue; }
             $meta = [];
             foreach (htp_fields() as $key => $_) { $meta[$key] = get_post_meta($post->ID, '_htp_' . $key, true); }
@@ -220,8 +225,8 @@ function htp_feed($request) {
                 'saving' => $text('saving'), 'terms' => $text('terms'), 'summary' => $text('summary'), 'badge' => $text('badge'), 'alt' => $text('alt'),
                 // Hostinger's preview proxy rewrites absolute URLs in JSON responses.
                 // Encoded companions preserve the original booking destination.
-                'urlEncoded' => base64_encode($meta['url']), 'secondaryUrlEncoded' => base64_encode($meta['secondary_url']),
-                'button' => $text('button'), 'url' => $meta['url'], 'secondaryButton' => $text('secondary_button'), 'secondaryUrl' => $meta['secondary_url'],
+                'urlEncoded' => base64_encode($text('url')), 'secondaryUrlEncoded' => base64_encode($meta['secondary_url']),
+                'button' => $text('button'), 'url' => $text('url'), 'secondaryButton' => $text('secondary_button'), 'secondaryUrl' => $meta['secondary_url'],
                 'image' => htp_image((int)$meta['image']), 'mobileImage' => htp_image((int)$meta['mobile_image']), 'imageFit' => $meta['image_fit'] === 'cover' ? 'cover' : 'contain',
                 'banner' => $banner, 'popup' => $popup, 'order' => (int)$meta['order'], 'endsAt' => htp_timestamp($meta['end'])];
         }

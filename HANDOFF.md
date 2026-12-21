@@ -1,5 +1,11 @@
 # Healthtinity website handoff
 
+## Private 1:1 introductory offer — 21 December 2026
+
+The [English](https://healthtinity.com/classes/private-1-to-1/#studio-offers) and [Chinese](https://healthtinity.com/zh/classes/private-1-to-1/#studio-offers) cards are live. WordPress promotion 18 offers three 45-minute sessions for $288 ($96 per session) to first-time coaching clients. It has no expiry or pop-up. The booking button opens a prefilled WhatsApp enquiry. Promotion 5 remains on other pages. See [PROMOTIONS.md](PROMOTIONS.md) for editing and rollback instructions. No deployment or reseeding is needed after restart.
+
+Verified both languages in Chromium and WebKit across 18 widths from 320 to 1440 pixels. Checked the WhatsApp destination without sending a message and confirmed the Yoga page still shows the group banner and pop-up. Saved [mobile](output/coaching-offer/mobile.png), [tablet](output/coaching-offer/tablet.png) and [desktop](output/coaching-offer/desktop.png) screenshots.
+
 ## Approved homepage layout — 18 December 2026
 
 The English and Chinese homepages use the centered text layout from before the studio photo edits. The badge, headline, introduction and booking controls follow the original responsive positions. The background uses the top-aligned studio photograph and the approved fade over the floor. The visible crop can vary with the height of the text.

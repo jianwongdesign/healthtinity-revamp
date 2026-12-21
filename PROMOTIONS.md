@@ -6,6 +6,20 @@ The `promo=1` review link opens eligible pop-ups immediately, even if previously
 dismissed. Normal visits retain the configured delay and frequency. It never
 bypasses enable switches, draft status or schedule dates.
 
+## Private 1:1 introductory offer
+
+The [English](https://healthtinity.com/classes/private-1-to-1/#studio-offers)
+and [Chinese](https://healthtinity.com/zh/classes/private-1-to-1/#studio-offers)
+coaching pages have their own promotions. Edit [the trial offer in WordPress](https://healthtinity.com/wp-admin/post.php?post=18&action=edit).
+Keep **Private 1:1 pages only** checked for this offer. Leaving this box
+unchecked puts a promotion on the other pages and excludes both coaching pages.
+The selection applies to the announcement strip, page area and pop-up.
+
+The offer published on 21 December 2026 appears in the page area only, with no
+end date. The first three 45-minute sessions cost $288 in total. The per-session
+field shows $96. If prices change, update both languages and the prefilled
+WhatsApp messages in both primary button URLs. The site adds the terms link.
+
 ## Add or change a promotion
 
 1. Choose **Promotions → Add promotion**, or open an existing promotion.
@@ -14,9 +28,9 @@ bypasses enable switches, draft status or schedule dates.
    image is optional. Add an image description for accessibility.
 4. Use **Show full artwork** for posters with text. **Fill image area** is suitable
    for photographs where some cropping is acceptable.
-5. Add a primary button label and full HTTPS link. A second button is optional.
+5. Add a primary button label and full HTTPS link. You can add a Chinese primary URL and a second button.
 6. Select **Enable this promotion** and choose the page area, pop-up, or both.
-7. Enter optional start and end dates in **Singapore time (UTC+8)**. A blank start
+7. Check the page selection and enter optional start and end dates in **Singapore time (UTC+8)**. A blank start
    means immediately eligible; a blank end means no expiry. End time is exclusive.
 8. Set display order: lower numbers appear first. Add optional Chinese copy;
    empty Chinese fields use English.
@@ -52,6 +66,13 @@ Only this promotion is saved; additional QA cards were browser test fixtures.
 ## Implementation and maintenance
 
 - Plugin: `wordpress/healthtinity-promotions/` → WordPress plugin folder of the same name.
+- The Private 1:1 templates request `scope=private-1-to-1` and load `assets/css/coaching-offer.css`.
+  The original coaching copy is in `wordpress/healthtinity-promotions/private-1-to-1.json`
+  for standalone builds. WordPress owns the live copy.
+- The 21 December backup is `~/healthtinity-backups/coaching-intro-gibaNgSJ/` on the host.
+  To roll back, move promotion 18 to draft first, then restore `previous.tgz`
+  at the site root. Earlier plugin versions ignore the Private 1:1 selection.
+  The new stylesheet is unused once the previous templates are restored.
 - Shared placement: `src/layout.mjs`; behaviour: `src/assets/js/promotions.js`.
 - Staging builds automatically use `/index.php?rest_route=/healthtinity/v1/promotions`.
 - A production static build must explicitly set
