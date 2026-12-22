@@ -13,7 +13,7 @@ try {
     $assert(count(htc_payload('yoga')['types']) >= 1, 'Yoga types are available');
     $assert(is_wp_error(htc_payload('unknown')), 'Unknown categories rejected');
     $input = ['intro' => '<b>Test introduction</b>', 'expect' => "First line\nSecond line", 'image_id' => -999999,
-        'types' => [['name' => '<b>Test class</b>', 'name_zh' => '测试课程', 'description' => '<img src=x onerror=alert(1)>Plain description', 'duration' => '60 minutes', 'level' => 'All levels'], ['name' => ''], 'invalid']];
+        'types' => [['name' => '<b>Test class</b>', 'name_zh' => '测试课程', 'description' => '<img src=x onerror=alert(1)>Plain description', "notice" => "Studio notice\nSecond point", "notice_zh" => '学员须知', 'intensity' => '4', 'sweat' => '6', 'duration' => '60 minutes', 'level' => 'All levels'], ['name' => ''], 'invalid']];
     $clean = htc_clean($input);
     $assert($clean['intro'] === 'Test introduction', 'Intro markup sanitized');
     $assert($clean['expect'] === "First line\nSecond line", 'Paragraph line breaks preserved');
@@ -41,6 +41,13 @@ try {
     $assert(htc_payload('yoga')['directory_heading'] === '' && htc_payload('yoga')['directory_copy'] !== '', 'Explicit clear restores default while omitted fields retain saved text');
     $en = htc_payload('yoga'); $zh = htc_payload('yoga', 'zh');
     $assert($en['intro'] === 'Test introduction' && $en['types'][0]['duration'] === '60 minutes', 'Saved editor content reaches public payload');
+    $assert($en['types'][0]['intensity'] === 4 && $en['types'][0]['sweat'] === 6, 'Scores include the supplied above-scale sweat rating');
+    $assert($en['types'][0]['notice'] === "Studio notice\nSecond point" && $zh['types'][0]['notice'] === '学员须知', 'Notices preserve lines and language');
+    $assert(htc_rating('__/5', 'sweat') === null && htc_rating(6, 'intensity') === null, 'Placeholders and invalid scores are unrated');
+    $legacy = htc_clean(['types' => [['name' => 'Test class']]], $clean['types']);
+    $assert($legacy['types'][0]['sweat'] === 6, 'An older form preserves omitted ratings');
+    $clear = htc_clean(['types' => [['name' => 'Test class', 'sweat' => '']]], $clean['types']);
+    $assert($clear['types'][0]['sweat'] === null, 'An explicit blank clears a score');
     $assert($zh['types'][0]['name'] === '测试课程', 'Chinese translation selected');
     $assert($zh['intro'] === $en['intro'], 'Blank Chinese fields fall back to English');
     $input['types'] = [];

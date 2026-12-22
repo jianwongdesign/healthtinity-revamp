@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Healthtinity Classes
  * Description: Bilingual introductions and class types for Healthtinity service pages.
- * Version: 1.2.0
+ * Version: 1.3.0
  */
 if (!defined('ABSPATH')) { exit; }
 
@@ -22,7 +22,12 @@ function htc_content($slug) {
 register_activation_hook(__FILE__, function () {
     foreach (htc_defaults() as $slug => $data) { add_option('htc_' . $slug, $data, '', false); }
 });
-function htc_clean($input) {
+function htc_rating($value, $key) {
+    $max = $key === 'sweat' ? 6 : 5;
+    if (!is_int($value) && !is_string($value)) { return null; }
+    return in_array((string)$value, array_map('strval', range(1, $max)), true) ? (int)$value : null;
+}
+function htc_clean($input, $previous_types = []) {
     $input = is_array($input) ? $input : [];
     $clean = [];
     foreach (['intro', 'intro_zh', 'expect', 'expect_zh', 'image_alt', 'image_alt_zh'] as $key) {
@@ -37,12 +42,19 @@ function htc_clean($input) {
     $id = isset($input['image_id']) && is_scalar($input['image_id']) ? absint($input['image_id']) : 0;
     $clean['image_id'] = $id && wp_attachment_is_image($id) ? $id : 0;
     $clean['types'] = [];
+    $by_name = array_column($previous_types, null, 'name');
     foreach (array_slice(is_array($input['types'] ?? null) ? $input['types'] : [], 0, 40) as $type) {
         if (!is_array($type)) { continue; }
+        // Older editor forms do not submit rating or notice fields.
+        $old = is_string($type['name'] ?? null) ? ($by_name[$type['name']] ?? []) : [];
+        $type += array_intersect_key($old, array_flip(['intensity', 'sweat', 'notice', 'notice_zh']));
         $row = [];
-        foreach (['name', 'name_zh', 'description', 'description_zh', 'level', 'level_zh', 'duration', 'duration_zh'] as $key) {
+        foreach (['name', 'name_zh', 'description', 'description_zh', 'level', 'level_zh', 'duration', 'duration_zh', 'notice', 'notice_zh'] as $key) {
             $value = isset($type[$key]) && is_scalar($type[$key]) ? (string)$type[$key] : '';
-            $row[$key] = str_starts_with($key, 'description') ? sanitize_textarea_field($value) : sanitize_text_field($value);
+            $row[$key] = (str_starts_with($key, 'description') || str_starts_with($key, 'notice')) ? sanitize_textarea_field($value) : sanitize_text_field($value);
+        }
+        foreach (['intensity', 'sweat'] as $key) {
+            $row[$key] = htc_rating($type[$key] ?? null, $key);
         }
         if ($row['name'] !== '') { $clean['types'][] = $row; }
     }
@@ -53,7 +65,7 @@ function htc_store($slug, $input, $nonce) {
     if (!isset(htc_defaults()[$slug])) { return new WP_Error('invalid_class', 'Unknown class page.'); }
     if (!wp_verify_nonce($nonce, 'htc_save_' . $slug)) { return new WP_Error('invalid_nonce', 'The editing session expired. Reload and try again.'); }
     $saved = get_option('htc_' . $slug, []);
-    update_option('htc_' . $slug, array_merge($saved, htc_clean($input)), false);
+    update_option('htc_' . $slug, array_merge($saved, htc_clean($input, $saved['types'] ?? [])), false);
     return true;
 }
 add_action('admin_post_htc_save', function () {
@@ -85,8 +97,15 @@ function htc_field($key, $label, $value, $multiline = false, $prefix = 'htc', $p
 }
 function htc_type_fields($row, $index) {
     echo '<details class="htc-type"><summary><strong data-htc-title>' . esc_html($row['name'] ?? 'New entry') . '</strong> <span class="description" data-htc-missing' . (trim($row['description'] ?? '') !== '' ? ' hidden' : '') . '> · Uses contact message</span></summary><div class="htc-entry"><div class="htc-columns">';
-    foreach (['name' => 'Name (English)', 'name_zh' => 'Name (Chinese, optional)', 'description' => 'Description (English)', 'description_zh' => 'Description (Chinese, optional)', 'level' => 'Level / suitable for (English)', 'level_zh' => 'Level / suitable for (Chinese)', 'duration' => 'Duration (English)', 'duration_zh' => 'Duration (Chinese)'] as $key => $label) {
-        htc_field($key, $label, $row[$key] ?? '', str_starts_with($key, 'description'), 'htc[types][' . $index . ']', str_starts_with($key, 'description') ? 'Describe the class, its focus and what participants can expect.' : '');
+    foreach (['name' => 'Name (English)', 'name_zh' => 'Name (Chinese, optional)', 'description' => 'Description (English)', 'description_zh' => 'Description (Chinese, optional)', 'level' => 'Level / suitable for (English)', 'level_zh' => 'Level / suitable for (Chinese)', 'duration' => 'Duration (English)', 'duration_zh' => 'Duration (Chinese)', 'notice' => 'Important notice (English, one point per line)', 'notice_zh' => 'Important notice (Chinese, one point per line)'] as $key => $label) {
+        htc_field($key, $label, $row[$key] ?? '', str_starts_with($key, 'description') || str_starts_with($key, 'notice'), 'htc[types][' . $index . ']', str_starts_with($key, 'description') ? 'Describe the class, its focus and what participants can expect.' : '');
+    }
+    foreach (['intensity' => 'Intensity', 'sweat' => 'Sweat'] as $key => $label) {
+        echo '<label class="htc-field"><strong>' . $label . '</strong><select name="' . esc_attr('htc[types][' . $index . '][' . $key . ']') . '"><option value="">No rating supplied</option>';
+        foreach (range(1, $key === 'sweat' ? 6 : 5) as $n) {
+            echo '<option value="' . $n . '"' . selected($row[$key] ?? '', $n, false) . '>' . $n . ' / 5</option>';
+        }
+        echo '</select></label>';
     }
     echo '</div><p><button type="button" class="button" data-htc-up>Move up</button> <button type="button" class="button" data-htc-down>Move down</button> <button type="button" class="button" data-htc-remove>Remove entry</button></p></div></details>';
 }
@@ -116,6 +135,13 @@ function htc_admin() {
     foreach (['intro' => 'Introduction (English)', 'intro_zh' => 'Introduction (Chinese)', 'expect' => 'What to expect (English, optional)', 'expect_zh' => 'What to expect (Chinese, optional)'] as $key => $label) { htc_field($key, $label, $data[$key], true); }
     echo '</div><h2>Page photo</h2><p>Optional: replace the existing class photo. Removing your selection restores the original photo.</p><div data-htc-media><input type="hidden" name="htc[image_id]" value="' . absint($data['image_id']) . '"><div data-htc-preview>';
     if ($data['image_id']) { echo wp_get_attachment_image($data['image_id'], 'medium'); }
+    foreach (['intensity' => 'Intensity', 'sweat' => 'Sweat'] as $key => $label) {
+        echo '<label class="htc-field"><strong>' . $label . '</strong><select name="' . esc_attr('htc[types][' . $index . '][' . $key . ']') . '"><option value="">No rating supplied</option>';
+        foreach (range(1, $key === 'sweat' ? 6 : 5) as $n) {
+            echo '<option value="' . $n . '"' . selected($row[$key] ?? '', $n, false) . '>' . $n . ' / 5</option>';
+        }
+        echo '</select></label>';
+    }
     echo '</div><p><button type="button" class="button" data-htc-image>Choose image</button> <button type="button" class="button" data-htc-reset>Use original photo</button></p></div><div class="htc-columns">';
     htc_field('image_alt', 'Photo description (English)', $data['image_alt']); htc_field('image_alt_zh', 'Photo description (Chinese)', $data['image_alt_zh']);
     echo '</div></details>';
@@ -133,7 +159,8 @@ function htc_payload($slug, $lang = 'en') {
     }
     return ['slug' => $slug, 'intro' => $pick($data, 'intro'), 'expect' => $pick($data, 'expect'), 'image' => $image,
         'directory_heading' => $pick($data, 'directory_heading'), 'directory_copy' => $pick($data, 'directory_copy'),
-        'types' => array_map(function ($row) use ($pick) { return ['name' => $pick($row, 'name'), 'description' => $pick($row, 'description'), 'level' => $pick($row, 'level'), 'duration' => $pick($row, 'duration')]; }, $data['types'])];
+        'types' => array_map(function ($row) use ($pick) { return ['name' => $pick($row, 'name'), 'description' => $pick($row, 'description'), 'level' => $pick($row, 'level'), 'duration' => $pick($row, 'duration'),
+            'intensity' => htc_rating($row['intensity'] ?? null, 'intensity'), 'sweat' => htc_rating($row['sweat'] ?? null, 'sweat'), 'notice' => $pick($row, 'notice')]; }, $data['types'])];
 }
 add_action('rest_api_init', function () {
     register_rest_route('healthtinity/v1', '/classes/(?P<slug>[a-z0-9-]+)', [

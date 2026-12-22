@@ -1,5 +1,27 @@
 # Healthtinity website handoff
 
+## Restart checkpoint — 22 December 2026
+
+The homepage spacing fix and both language versions of the class directory are live. WordPress already holds 35 group classes, including 33 supplied write-ups and 30 pairs of ratings. After restarting, staff can continue editing in **Classes & services**. No production upload or content import is pending. See [CLASSES.md](CLASSES.md) for the editor and [the live class directory](https://healthtinity.com/classes/mat-pilates/#class-directory) for the visitor view.
+
+## Mobile homepage hero spacing — 22 December 2026
+
+The mobile hero now lays out the introduction and class photos in normal flow. The 390px English layout has 16px between the starter offer link and the first card. Phones have a swipeable strip containing the four original links, and tablets from 700px through 959px place all four cards in a row. The floating WhatsApp link returns after the hero scrolls out of view. Both homepages use the same component. The older desktop photo treatment remains in the 18 December checkpoint below.
+
+The GitHub Pages release is `48914fb`. The production rollback archive is `~/healthtinity-backups/mobile-hero-spacing-kH9kE8Kj/before.tgz`.
+
+## Compact group class directory — 22 December 2026
+
+The three group directories now show five classes per comparison page on wider screens, with Intensity and Sweat in aligned columns and a single selected class profile. Narrow screens use the native picker. Notices expand within the profile. Links to `#class-directory` jump to the chooser. The design uses the existing WordPress classes feed and the static and server-rendered fallback entries.
+
+At a 1440-pixel viewport, the English Mat Pilates directory section measured 671 pixels tall on initial load, down from 1,171. The Yoga section measured 660 pixels, down from 1,780. The private host backup is `~/healthtinity-backups/class-directory-layout-jHFcDSjE/before.tgz`. Restore this archive in the production document root to revert this layout.
+
+## Group class write-ups and ratings — 22 December 2026
+
+Published the studio’s class descriptions across the three bilingual group directories. The document covers 33 classes, including ten additions. Warm Mat Pilates and Warm Tone & Sculpt retain the previous descriptions. Yin Yang Yoga, Barefoot Flow, Therapy: Upper Body Stretch and the two retained classes have no supplied scores. Hot Flow + Recovery has a studio-supplied Sweat rating of 6/5.
+
+Staff can edit the two scores and bilingual notices under **Classes & services**. Verified the public WordPress feeds, expanded desktop and tablet rows, mobile class selector and no-JavaScript pages in both languages. The private host backup is `~/healthtinity-backups/class-writeups-1gNxGSWI/`. It holds the previous public files, three original WordPress options and the release manifest.
+
 ## Private 1:1 introductory offer — 21 December 2026
 
 The [English](https://healthtinity.com/classes/private-1-to-1/#studio-offers) and [Chinese](https://healthtinity.com/zh/classes/private-1-to-1/#studio-offers) cards are live. WordPress promotion 18 offers three 45-minute sessions for $288 ($96 per session) to first-time coaching clients. It has no expiry or pop-up. The booking button opens a prefilled WhatsApp enquiry. Promotion 5 remains on other pages. See [PROMOTIONS.md](PROMOTIONS.md) for editing and rollback instructions. No deployment or reseeding is needed after restart.

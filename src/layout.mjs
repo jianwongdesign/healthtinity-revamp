@@ -7,7 +7,7 @@ import { bookingWidget } from './booking.mjs';
 // Content hash per asset, so each deploy busts browser/CDN caches when a file changes
 export const assetVersion = (f) => createHash('md5').update(readFileSync(new URL(`./assets/${f}`, import.meta.url))).digest('hex').slice(0, 8);
 export const photoUrl = file => `assets/img/${file}?v=${assetVersion('img/' + file)}`;
-const ver = { css: assetVersion('css/styles.css'), js: assetVersion('js/main.js'), promos: assetVersion('js/promotions.js'), classes: assetVersion('js/classes.js'), booking: assetVersion('js/booking.js') };
+const ver = { css: assetVersion('css/styles.css'), js: assetVersion('js/main.js'), promos: assetVersion('js/promotions.js'), classes: assetVersion('js/class-directory.js'), booking: assetVersion('js/booking.js') };
 const promotionsApi = process.env.PROMOTIONS_API ?? (process.env.STAGING === '1'
   ? '/index.php?rest_route=/healthtinity/v1/promotions'
   : 'https://welcome-lightsteelblue-mosquito-41.hostingersite.com/index.php?rest_route=/healthtinity/v1/promotions');
@@ -148,7 +148,8 @@ ${active === 'home' ? `  <link rel="preload" as="image" type="image/webp" media=
   <noscript><link href="${fontStyles}" rel="stylesheet"></noscript>` : '>'}
   <link rel="stylesheet" href="${A}assets/css/styles.css?v=${ver.css}">${active === 'home' ? `
   <link rel="stylesheet" href="${A}assets/css/starter-pack.css?v=${assetVersion('css/starter-pack.css')}">` : ''}${path === 'package/' ? `
-  <link rel="stylesheet" href="${A}assets/css/packages.css?v=${assetVersion('css/packages.css')}">` : ''}${coaching ? `
+  <link rel="stylesheet" href="${A}assets/css/packages.css?v=${assetVersion('css/packages.css')}">` : ''}${active === 'classes' && !coaching ? `
+  <link rel="stylesheet" href="${A}assets/css/class-ratings.css?v=${assetVersion('css/class-ratings.css')}">` : ''}${coaching ? `
   <link rel="stylesheet" href="${A}assets/css/coaching-offer.css?v=${assetVersion('css/coaching-offer.css')}">` : ''}
 ${body.includes('data-live-list') ? `  <link rel="stylesheet" href="${A}assets/css/live-schedule.css?v=${assetVersion('css/live-schedule.css')}">
   <script src="${A}assets/js/live-schedule.js?v=${assetVersion('js/live-schedule.js')}" defer></script>` : ''}
@@ -295,7 +296,7 @@ ${ctaBand(r, coaching)}
 ${inlineBooking ? '' : bookingWidget('timetable', true)}
   <script src="${A}assets/js/main.js?v=${ver.js}" defer></script>
   ${path === 'package/' ? `<script src="${A}assets/js/packages.js?v=${assetVersion('js/packages.js')}" defer></script>` : `<script src="${A}assets/js/booking.js?v=${ver.booking}" defer></script>`}
-${active === 'classes' || active === 'timetable' ? `  <script src="${A}assets/js/classes.js?v=${ver.classes}" defer></script>` : ''}
+${active === 'classes' || active === 'timetable' ? `  <script type="module" src="${A}assets/js/class-directory.js?v=${ver.classes}"></script>` : ''}
   <script src="${A}assets/js/promotions.js?v=${ver.promos}" defer></script>
 </body>
 </html>
