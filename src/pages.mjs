@@ -148,6 +148,13 @@ function home() {
     </div>
   </div>
 </section>
+<script>
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([hero]) => {
+      document.body.classList.toggle('home-hero-visible', hero.isIntersecting);
+    }).observe(document.querySelector('.hero'));
+  }
+</script>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">

@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../assets/css/styles.css?v=08566ba6">
-  <link rel="stylesheet" href="../assets/css/starter-pack.css?v=69ae3768">
+  <link rel="stylesheet" href="../assets/css/starter-pack.css?v=c575e633">
   <link rel="stylesheet" href="../assets/css/live-schedule.css?v=dd2493c2">
   <script src="../assets/js/live-schedule.js?v=bdb54ec1" defer></script>
   <script>document.documentElement.classList.add('js')</script>
@@ -149,6 +149,13 @@
     </div>
   </div>
 </section>
+<script>
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([hero]) => {
+      document.body.classList.toggle('home-hero-visible', hero.isIntersecting);
+    }).observe(document.querySelector('.hero'));
+  }
+</script>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
